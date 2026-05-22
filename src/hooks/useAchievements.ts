@@ -1,0 +1,157 @@
+import { useEffect, useMemo, useState } from 'react';
+import { collection, onSnapshot } from 'firebase/firestore';
+import { db, COLLECTIONS } from '@/config/firebase';
+import {
+  buildAchievementStatuses,
+  computeTotalXp,
+  dayHasAllSeven,
+  detectNewUnlocks,
+  persistUnlock,
+  type AchievementStatus
+} from '@/lib/achievements';
+import { levelFromXp, xpForLevel } from '@/lib/utils';
+import type { Achievement, DayLog, UserProfile } from '@/types';
+import type { UseStatsReturn } from './useStats';
+
+interface UseAchievementsInput {
+  uid: string | null;
+  profile: UserProfile | null;
+  stats: UseStatsReturn;
+  todayLog: DayLog | null;
+  friendsCount: number;
+}
+
+export interface UseAchievementsReturn {
+  statuses: AchievementStatus[];
+  unlocked: Achievement[];
+  /** Statuses that just transitioned from locked → unlocked (since last fetch) */
+  newUnlocks: AchievementStatus[];
+  /** Acknowledge that the celebration has been shown */
+  acknowledgeNew: (id: string) => void;
+  totalXp: number;
+  level: number;
+  xpInLevel: number;
+  xpForNextLevel: number;
+  levelProgress: number; // 0..1
+}
+
+export function useAchievements(input: UseAchievementsInput): UseAchievementsReturn {
+  const { uid, profile, stats, todayLog, friendsCount } = input;
+
+  const [saved, setSaved] = useState<Record<string, Achievement>>({});
+  const [acknowledged, setAcknowledged] = useState<Set<string>>(new Set());
+
+  // Subscribe to unlocked achievements
+  useEffect(() => {
+    if (!uid) {
+      setSaved({});
+      return;
+    }
+    const unsub = onSnapshot(
+      collection(db, COLLECTIONS.achievements(uid)),
+      (snap) => {
+        const map: Record<string, Achievement> = {};
+        snap.docs.forEach((d) => {
+          const data = d.data() as Achievement;
+          map[data.id] = data;
+        });
+        setSaved(map);
+      },
+      (err) => console.warn('useAchievements err:', err)
+    );
+    return unsub;
+  }, [uid]);
+
+  // Build statuses
+  const statuses = useMemo<AchievementStatus[]>(() => {
+    if (!profile) return [];
+
+    // Find best-day "all seven" by scanning logs (cheap: O(days * 7))
+    let hasAllSeven = false;
+    for (const log of Object.values(stats.logs)) {
+      if (dayHasAllSeven(log)) {
+        hasAllSeven = true;
+        break;
+      }
+    }
+
+    const hasCustomFood = (todayLog?.foodEntries ?? []).some((e) => !e.foodId);
+
+    return buildAchievementStatuses(
+      {
+        currentStreak: stats.currentStreak,
+        bestStreak: stats.bestStreak,
+        totalReps: stats.totalReps,
+        totalCompletedDays: stats.completedDays,
+        totalActiveDays: stats.activeDays,
+        perExercise: stats.perExercise,
+        friendsCount,
+        hasAllSeven,
+        hasCustomFood,
+        profile
+      },
+      saved
+    );
+  }, [profile, stats, todayLog?.foodEntries, friendsCount, saved]);
+
+  // Auto-persist new unlocks
+  useEffect(() => {
+    if (!uid || statuses.length === 0) return;
+    const newOnes = detectNewUnlocks(statuses);
+    newOnes.forEach((s) => {
+      persistUnlock(uid, s.def).catch((err) =>
+        console.warn('persistUnlock err:', s.def.id, err)
+      );
+    });
+  }, [uid, statuses]);
+
+  // Compute XP / level
+  const unlockedArr = useMemo(() => Object.values(saved), [saved]);
+  const totalXp = useMemo(
+    () =>
+      computeTotalXp(
+        {
+          totalReps: stats.totalReps,
+          totalCompletedDays: stats.completedDays,
+          bestStreak: stats.bestStreak
+        },
+        unlockedArr
+      ),
+    [stats.totalReps, stats.completedDays, stats.bestStreak, unlockedArr]
+  );
+
+  const level = levelFromXp(totalXp);
+  const xpForCurrentLevel = xpForLevel(level);
+  const xpForNext = xpForLevel(level + 1);
+  const xpInLevel = totalXp - xpForCurrentLevel;
+  const xpForNextLevel = xpForNext - xpForCurrentLevel;
+  const levelProgress = xpForNextLevel > 0 ? xpInLevel / xpForNextLevel : 0;
+
+  // Detect unacknowledged new unlocks (for celebration UI)
+  const newUnlocks = useMemo(() => {
+    return statuses.filter(
+      (s) =>
+        s.unlocked !== null &&
+        !acknowledged.has(s.def.id) &&
+        // Only show if unlocked recently (within last 24h)
+        Date.now() - (s.unlocked?.unlockedAt ?? 0) < 24 * 60 * 60 * 1000
+    );
+  }, [statuses, acknowledged]);
+
+  return {
+    statuses,
+    unlocked: unlockedArr,
+    newUnlocks,
+    acknowledgeNew: (id) =>
+      setAcknowledged((prev) => {
+        const next = new Set(prev);
+        next.add(id);
+        return next;
+      }),
+    totalXp,
+    level,
+    xpInLevel,
+    xpForNextLevel,
+    levelProgress
+  };
+}

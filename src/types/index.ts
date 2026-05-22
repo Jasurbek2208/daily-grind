@@ -1,0 +1,311 @@
+// ═══════════════════════════════════════
+// EXERCISE TYPES
+// ═══════════════════════════════════════
+export type ExerciseId =
+  | 'pushup'
+  | 'squat'
+  | 'situp'
+  | 'burpee'
+  | 'jumpjack'
+  | 'lunge'
+  | 'plank';
+
+export interface Exercise {
+  id: ExerciseId;
+  name: string;
+  emoji: string;
+  /** Default daily target */
+  target: number;
+  /** Hex color */
+  color: string;
+  /** Muscles worked (Uzbek) */
+  muscles: string;
+  /** Unit ('ta' by default, 'sek' for plank) */
+  unit?: 'ta' | 'sek';
+  /** Step-by-step proper form tips */
+  formTips: string[];
+  /** Brief description */
+  description: string;
+  /** For AI/NLU — keywords that mean this exercise */
+  keywords: string[];
+}
+
+// ═══════════════════════════════════════
+// DAILY LOG
+// ═══════════════════════════════════════
+export interface DayLog {
+  /** YYYY-MM-DD */
+  date: string;
+  /** Reps per exercise */
+  exercises: Partial<Record<ExerciseId, number>>;
+  /** Logged food entries for the day */
+  foodEntries?: FoodEntry[];
+  /** Optional user note */
+  notes?: string;
+  /** When the day was fully completed (all main 3 exercises) */
+  completedAt?: number;
+  /** Last update timestamp */
+  updatedAt: number;
+}
+
+// ═══════════════════════════════════════
+// USER PROFILE
+// ═══════════════════════════════════════
+export interface UserProfile {
+  uid: string;
+  displayName: string;
+  email: string | null;
+  photoURL: string | null;
+  /** Body weight in kg */
+  weight: number;
+  /** Height in cm */
+  height: number;
+  age?: number;
+  goal: FitnessGoal;
+  createdAt: number;
+  settings: UserSettings;
+  stats: UserStats;
+  /** Unique searchable handle (for friend search) */
+  handle: string;
+}
+
+export type FitnessGoal = 'strength' | 'endurance' | 'weight_loss' | 'general';
+
+export interface UserSettings {
+  theme: 'dark' | 'light' | 'auto';
+  notifications: boolean;
+  /** HH:MM format */
+  reminderTime?: string;
+  language: 'uz' | 'en' | 'ru';
+  /** Override default exercise targets */
+  customTargets?: Partial<Record<ExerciseId, number>>;
+  /** Which exercises are active for the user */
+  activeExercises: ExerciseId[];
+  /** Protein per kg of bodyweight (default 2.2) */
+  proteinMultiplier: number;
+}
+
+export interface UserStats {
+  totalReps: number;
+  totalActiveDays: number;
+  totalCompletedDays: number;
+  currentStreak: number;
+  bestStreak: number;
+  xp: number;
+  level: number;
+  perExercise: Partial<Record<ExerciseId, ExerciseStats>>;
+}
+
+export interface ExerciseStats {
+  totalReps: number;
+  bestDay: number;
+  daysCompleted: number;
+  daysActive: number;
+}
+
+// ═══════════════════════════════════════
+// FRIENDS / SOCIAL
+// ═══════════════════════════════════════
+export interface Friendship {
+  /** Sorted pair of UIDs joined by `_` */
+  id: string;
+  users: [string, string];
+  status: 'pending' | 'accepted' | 'blocked';
+  initiator: string;
+  createdAt: number;
+  updatedAt: number;
+
+  // ── Denormalized fields for UI (avoid extra queries) ──
+  initiatorName?: string;
+  initiatorPhoto?: string | null;
+  initiatorHandle?: string;
+  receiverName?: string;
+  receiverPhoto?: string | null;
+  receiverHandle?: string;
+}
+
+export interface FriendActivity {
+  id: string;
+  userId: string;
+  userDisplayName: string;
+  userPhoto: string | null;
+  type: ActivityType;
+  data: ActivityData;
+  timestamp: number;
+}
+
+export type ActivityType =
+  | 'completed_day'
+  | 'streak_milestone'
+  | 'personal_record'
+  | 'level_up'
+  | 'achievement_unlocked';
+
+export interface ActivityData {
+  totalReps?: number;
+  streak?: number;
+  exerciseId?: ExerciseId;
+  recordValue?: number;
+  level?: number;
+  achievementId?: string;
+}
+
+export interface LeaderboardEntry {
+  uid: string;
+  displayName: string;
+  photoURL: string | null;
+  /** Sum of all reps in the period */
+  totalReps: number;
+  /** Days fully completed */
+  completedDays: number;
+  streak: number;
+  rank: number;
+}
+
+export interface LeaderboardPeriod {
+  /** week_2026_03, month_2026_01 */
+  id: string;
+  type: 'weekly' | 'monthly' | 'all_time';
+  startDate: string;
+  endDate: string;
+  entries: LeaderboardEntry[];
+  updatedAt: number;
+}
+
+// ═══════════════════════════════════════
+// NUTRITION
+// ═══════════════════════════════════════
+export interface Food {
+  id: string;
+  name: string;
+  /** Per default serving (size described in `serving`) */
+  protein: number;
+  carbs: number;
+  fat: number;
+  kcal: number;
+  /** e.g. '100g', '1 ta', '200ml' */
+  serving: string;
+  emoji?: string;
+  category: FoodCategory;
+}
+
+export type FoodCategory = 'meat' | 'dairy' | 'plant' | 'grain' | 'supplement' | 'other';
+
+export interface FoodEntry {
+  id: string;
+  /** Source food id (omitted for custom entries) */
+  foodId?: string;
+  name: string;
+  /** Multiplier on the food's default serving (e.g. 2 means double portion) */
+  servings: number;
+  /** Macros for THIS entry (already multiplied by servings) */
+  protein: number;
+  carbs: number;
+  fat: number;
+  kcal: number;
+  emoji?: string;
+  /** When the food was logged */
+  timestamp: number;
+}
+
+// ═══════════════════════════════════════
+// AI COACH
+// ═══════════════════════════════════════
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  timestamp: number;
+  /** If assistant suggests a structured action */
+  action?: ChatAction;
+  /** Token usage (for cost tracking) */
+  usage?: { input: number; output: number };
+}
+
+export type ChatActionType =
+  | 'add_reps'
+  | 'set_target'
+  | 'show_stats'
+  | 'create_plan'
+  | 'remind'
+  | 'log_food';
+
+export interface ChatAction {
+  type: ChatActionType;
+  payload: Record<string, unknown>;
+  /** Human-readable explanation of the action */
+  description: string;
+  /** Whether action was confirmed by user */
+  confirmed?: boolean;
+}
+
+/** Intent detected by NLU classifier */
+export interface NLUIntent {
+  intent:
+    | 'log_exercise'
+    | 'ask_progress'
+    | 'ask_advice'
+    | 'set_goal'
+    | 'log_food'
+    | 'ask_form'
+    | 'small_talk'
+    | 'unknown';
+  confidence: number;
+  entities: NLUEntity[];
+}
+
+export interface NLUEntity {
+  type: 'exercise' | 'number' | 'time' | 'food' | 'duration';
+  value: string | number;
+  raw: string;
+}
+
+// ═══════════════════════════════════════
+// ACHIEVEMENTS
+// ═══════════════════════════════════════
+export interface Achievement {
+  id: string;
+  name: string;
+  description: string;
+  emoji: string;
+  xp: number;
+  /** Predicate type — checked against UserStats */
+  condition: AchievementCondition;
+}
+
+export interface AchievementCondition {
+  type: 'streak' | 'total_reps' | 'days_completed' | 'exercise_total' | 'level';
+  value: number;
+  exerciseId?: ExerciseId;
+}
+
+export interface UnlockedAchievement {
+  achievementId: string;
+  unlockedAt: number;
+}
+
+// ═══════════════════════════════════════
+// SYNC / OFFLINE
+// ═══════════════════════════════════════
+export interface PendingSync {
+  id: string;
+  type: 'add_reps' | 'update_log' | 'set_profile';
+  payload: unknown;
+  timestamp: number;
+  retries: number;
+}
+
+// ═══════════════════════════════════════
+// INSIGHTS (for stats screen)
+// ═══════════════════════════════════════
+export interface Insight {
+  id: string;
+  icon: string;
+  title: string;
+  /** Markdown-supported text */
+  body: string;
+  /** Importance for sorting */
+  priority: number;
+  /** Sentiment for coloring */
+  tone: 'positive' | 'neutral' | 'warning' | 'celebrate';
+}

@@ -1,0 +1,166 @@
+import { useState, type FormEvent } from 'react';
+import { motion } from 'framer-motion';
+import type { User as FirebaseUser } from 'firebase/auth';
+import type { FitnessGoal } from '@/types';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { useUserStore } from '@/store/userStore';
+import { useUIStore } from '@/store/uiStore';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  user: FirebaseUser;
+}
+
+const GOALS: { id: FitnessGoal; label: string; emoji: string; desc: string }[] = [
+  { id: 'general',     label: "Umumiy sog'lik",  emoji: '🌱', desc: "Doimiy harakat, sog'lom hayot" },
+  { id: 'strength',    label: 'Kuch ortishi',    emoji: '💪', desc: 'Mushak hajmi va kuchni oshirish' },
+  { id: 'endurance',   label: 'Chidamlilik',     emoji: '🏃', desc: "Yurak-tomir va o'sib boruvchi chidam" },
+  { id: 'weight_loss', label: 'Ozish',           emoji: '🔥', desc: "Yog' yoqish, vazn kamaytirish" }
+];
+
+export function OnboardingProfile({ user }: Props) {
+  const create = useUserStore((s) => s.create);
+  const pushToast = useUIStore((s) => s.pushToast);
+
+  const [name, setName] = useState(user.displayName || '');
+  const [weight, setWeight] = useState('');
+  const [height, setHeight] = useState('');
+  const [age, setAge] = useState('');
+  const [goal, setGoal] = useState<FitnessGoal>('general');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  function validate(): string | null {
+    if (!name.trim()) return 'Ismingizni kiriting';
+    const w = parseFloat(weight);
+    if (!w || w < 30 || w > 300) return "Og'irlikni 30–300 kg oralig'ida kiriting";
+    const h = parseFloat(height);
+    if (!h || h < 100 || h > 250) return "Bo'yni 100–250 cm oralig'ida kiriting";
+    if (age) {
+      const a = parseInt(age);
+      if (a < 10 || a > 100) return "Yoshni 10–100 oralig'ida kiriting";
+    }
+    return null;
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const err = validate();
+    if (err) { setError(err); return; }
+    setError(null);
+    setSubmitting(true);
+    try {
+      await create(user.uid, {
+        displayName: name.trim(),
+        email: user.email,
+        photoURL: user.photoURL,
+        weight: parseFloat(weight),
+        height: parseFloat(height),
+        age: age ? parseInt(age) : undefined,
+        goal
+      });
+      pushToast({ message: 'Xush kelibsiz!', type: 'celebrate', emoji: '🎉' });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Saqlash xatosi');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-app overflow-y-auto">
+      <div className="max-w-md mx-auto px-5 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6 text-center"
+        >
+          <div className="font-display text-4xl tracking-wider leading-none mb-2">
+            Salom <span className="text-primary">{user.displayName?.split(' ')[0] || "do'st"}!</span>
+          </div>
+          <p className="text-dim text-sm">
+            Birinchi marta kelganga o'xshaysiz. Profilni to'ldiring.
+          </p>
+        </motion.div>
+
+        <form onSubmit={handleSubmit} className="card p-5 flex flex-col gap-4">
+          <Input
+            label="Ismingiz"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Jasur"
+            required
+          />
+
+          <div className="grid grid-cols-2 gap-3">
+            <Input
+              label="Og'irlik"
+              type="number"
+              inputMode="decimal"
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+              placeholder="58"
+              rightAddon="kg"
+              required
+            />
+            <Input
+              label="Bo'y"
+              type="number"
+              inputMode="numeric"
+              value={height}
+              onChange={(e) => setHeight(e.target.value)}
+              placeholder="179"
+              rightAddon="cm"
+              required
+            />
+          </div>
+
+          <Input
+            label="Yosh (ixtiyoriy)"
+            type="number"
+            inputMode="numeric"
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
+            placeholder="25"
+          />
+
+          <div>
+            <label className="text-sm font-medium text-dim mb-2 block">Maqsadingiz</label>
+            <div className="grid grid-cols-1 gap-2">
+              {GOALS.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setGoal(g.id)}
+                  className={cn('flex items-center gap-3 p-3 rounded-xl text-left active:scale-[0.98] transition-transform')}
+                  style={{
+                    background: goal === g.id ? 'var(--primary-soft)' : 'var(--dim)',
+                    border: `1.5px solid ${goal === g.id ? 'var(--primary)' : 'var(--border)'}`
+                  }}
+                >
+                  <span className="text-2xl">{g.emoji}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold text-sm">{g.label}</div>
+                    <div className="text-xs text-faint">{g.desc}</div>
+                  </div>
+                  {goal === g.id && <span className="text-primary text-lg">✓</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {error && (
+            <div className="text-sm px-3 py-2 rounded-lg" style={{ background: '#ef444422', color: '#ef4444' }}>
+              {error}
+            </div>
+          )}
+
+          <Button type="submit" size="lg" fullWidth loading={submitting}>
+            Boshlash 🚀
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}
