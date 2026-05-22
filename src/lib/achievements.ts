@@ -54,7 +54,7 @@ export async function persistUnlock(uid: string, def: AchievementDef): Promise<v
 }
 
 /** Check whether the day log has all 7 exercises completed */
-export function dayHasAllSeven(log: DayLog | undefined): boolean {
+export function dayHasAllSeven(log: DayLog | null | undefined): boolean {
   if (!log?.exercises) return false;
   return EXERCISES.every((ex) => (log.exercises[ex.id] ?? 0) >= ex.target);
 }

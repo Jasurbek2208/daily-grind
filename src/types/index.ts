@@ -1,14 +1,7 @@
 // ═══════════════════════════════════════
 // EXERCISE TYPES
 // ═══════════════════════════════════════
-export type ExerciseId =
-  | 'pushup'
-  | 'squat'
-  | 'situp'
-  | 'burpee'
-  | 'jumpjack'
-  | 'lunge'
-  | 'plank';
+export type ExerciseId = "pushup" | "squat" | "situp" | "burpee" | "jumpjack" | "lunge" | "plank";
 
 export interface Exercise {
   id: ExerciseId;
@@ -21,7 +14,7 @@ export interface Exercise {
   /** Muscles worked (Uzbek) */
   muscles: string;
   /** Unit ('ta' by default, 'sek' for plank) */
-  unit?: 'ta' | 'sek';
+  unit?: "ta" | "sek";
   /** Step-by-step proper form tips */
   formTips: string[];
   /** Brief description */
@@ -69,14 +62,14 @@ export interface UserProfile {
   handle: string;
 }
 
-export type FitnessGoal = 'strength' | 'endurance' | 'weight_loss' | 'general';
+export type FitnessGoal = "strength" | "endurance" | "weight_loss" | "general";
 
 export interface UserSettings {
-  theme: 'dark' | 'light' | 'auto';
+  theme: "dark" | "light" | "auto";
   notifications: boolean;
   /** HH:MM format */
   reminderTime?: string;
-  language: 'uz' | 'en' | 'ru';
+  language: "uz" | "en" | "ru";
   /** Override default exercise targets */
   customTargets?: Partial<Record<ExerciseId, number>>;
   /** Which exercises are active for the user */
@@ -110,7 +103,7 @@ export interface Friendship {
   /** Sorted pair of UIDs joined by `_` */
   id: string;
   users: [string, string];
-  status: 'pending' | 'accepted' | 'blocked';
+  status: "pending" | "accepted" | "blocked";
   initiator: string;
   createdAt: number;
   updatedAt: number;
@@ -134,12 +127,7 @@ export interface FriendActivity {
   timestamp: number;
 }
 
-export type ActivityType =
-  | 'completed_day'
-  | 'streak_milestone'
-  | 'personal_record'
-  | 'level_up'
-  | 'achievement_unlocked';
+export type ActivityType = "completed_day" | "streak_milestone" | "personal_record" | "level_up" | "achievement_unlocked";
 
 export interface ActivityData {
   totalReps?: number;
@@ -165,7 +153,7 @@ export interface LeaderboardEntry {
 export interface LeaderboardPeriod {
   /** week_2026_03, month_2026_01 */
   id: string;
-  type: 'weekly' | 'monthly' | 'all_time';
+  type: "weekly" | "monthly" | "all_time";
   startDate: string;
   endDate: string;
   entries: LeaderboardEntry[];
@@ -189,7 +177,7 @@ export interface Food {
   category: FoodCategory;
 }
 
-export type FoodCategory = 'meat' | 'dairy' | 'plant' | 'grain' | 'supplement' | 'other';
+export type FoodCategory = "meat" | "dairy" | "plant" | "grain" | "supplement" | "other";
 
 export interface FoodEntry {
   id: string;
@@ -213,22 +201,17 @@ export interface FoodEntry {
 // ═══════════════════════════════════════
 export interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant' | 'system';
+  role: "user" | "assistant" | "system";
   content: string;
   timestamp: number;
+  intent?: NLUIntent;
   /** If assistant suggests a structured action */
   action?: ChatAction;
   /** Token usage (for cost tracking) */
   usage?: { input: number; output: number };
 }
 
-export type ChatActionType =
-  | 'add_reps'
-  | 'set_target'
-  | 'show_stats'
-  | 'create_plan'
-  | 'remind'
-  | 'log_food';
+export type ChatActionType = "add_reps" | "set_target" | "show_stats" | "create_plan" | "remind" | "log_food";
 
 export interface ChatAction {
   type: ChatActionType;
@@ -241,21 +224,32 @@ export interface ChatAction {
 
 /** Intent detected by NLU classifier */
 export interface NLUIntent {
-  intent:
-    | 'log_exercise'
-    | 'ask_progress'
-    | 'ask_advice'
-    | 'set_goal'
-    | 'log_food'
-    | 'ask_form'
-    | 'small_talk'
-    | 'unknown';
-  confidence: number;
-  entities: NLUEntity[];
+  type: "log_exercise" | "ask_progress" | "ask_advice" | "set_goal" | "log_food" | "ask_form" | "small_talk" | "unknown";
+  entities?: {
+    exerciseId?: ExerciseId;
+    count?: number;
+    foodId?: string;
+    grams?: number;
+    timeframe?: "today" | "yesterday" | "week" | "month";
+  };
+  confidence?: number;
 }
+// export interface NLUIntent {
+//   intent:
+//     | 'log_exercise'
+//     | 'ask_progress'
+//     | 'ask_advice'
+//     | 'set_goal'
+//     | 'log_food'
+//     | 'ask_form'
+//     | 'small_talk'
+//     | 'unknown';
+//   confidence: number;
+//   entities: NLUEntity[];
+// }
 
 export interface NLUEntity {
-  type: 'exercise' | 'number' | 'time' | 'food' | 'duration';
+  type: "exercise" | "number" | "time" | "food" | "duration";
   value: string | number;
   raw: string;
 }
@@ -265,16 +259,16 @@ export interface NLUEntity {
 // ═══════════════════════════════════════
 export interface Achievement {
   id: string;
-  name: string;
+  title: string;
   description: string;
   emoji: string;
   xp: number;
-  /** Predicate type — checked against UserStats */
-  condition: AchievementCondition;
+  category: "streak" | "reps" | "days" | "exercise" | "social" | "misc";
+  unlockedAt: number;
 }
 
 export interface AchievementCondition {
-  type: 'streak' | 'total_reps' | 'days_completed' | 'exercise_total' | 'level';
+  type: "streak" | "total_reps" | "days_completed" | "exercise_total" | "level";
   value: number;
   exerciseId?: ExerciseId;
 }
@@ -289,7 +283,7 @@ export interface UnlockedAchievement {
 // ═══════════════════════════════════════
 export interface PendingSync {
   id: string;
-  type: 'add_reps' | 'update_log' | 'set_profile';
+  type: "add_reps" | "update_log" | "set_profile";
   payload: unknown;
   timestamp: number;
   retries: number;
@@ -307,5 +301,5 @@ export interface Insight {
   /** Importance for sorting */
   priority: number;
   /** Sentiment for coloring */
-  tone: 'positive' | 'neutral' | 'warning' | 'celebrate';
+  tone: "positive" | "neutral" | "warning" | "celebrate";
 }

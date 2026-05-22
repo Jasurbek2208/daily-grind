@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Search, UserPlus, X, Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
-import { Spinner } from '@/components/ui/Spinner';
 import { findUserByHandle, sendFriendRequest } from '@/lib/friends';
 import { useUserStore } from '@/store/userStore';
 import { useUIStore } from '@/store/uiStore';

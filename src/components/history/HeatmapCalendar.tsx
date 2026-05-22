@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { startOfWeek, addDays, isSameDay, isFuture, format } from 'date-fns';
-import { toDateKey, fromDateKey } from '@/lib/dates';
+import { toDateKey } from '@/lib/dates';
 import { totalRepsForDay } from '@/lib/stats';
 import { EXERCISES } from '@/config/exercises';
 import type { DayLog } from '@/types';
