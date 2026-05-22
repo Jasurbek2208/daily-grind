@@ -14,7 +14,8 @@ export function AchievementUnlockCelebration({ status, onClose }: Props) {
     <AnimatePresence>
       {open && status && (
         <>
-          <Confetti count={50} duration={3000} />
+          {/* <Confetti count={50} duration={3000} /> */}
+          <Confetti count={50} />
 
           <motion.div
             initial={{ opacity: 0 }}

@@ -18,7 +18,7 @@ import { classifyIntent } from '@/lib/nlu';
 import { EXERCISE_MAP } from '@/config/exercises';
 import { FOOD_MAP } from '@/config/foods';
 import { nanoId } from '@/lib/utils';
-import type { ChatMessage, DayLog, UserProfile, NLUIntent } from '@/types';
+import type { ChatMessage, UserProfile, NLUIntent } from '@/types';
 import type { UseStatsReturn } from './useStats';
 import type { UseTodayLogReturn } from './useTodayLog';
 

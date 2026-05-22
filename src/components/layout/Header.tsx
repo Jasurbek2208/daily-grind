@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Settings, Wifi, WifiOff, RefreshCw, Cloud, CloudOff } from 'lucide-react';
+import { Settings, RefreshCw, Cloud, CloudOff } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
 import { useUIStore } from '@/store/uiStore';
 

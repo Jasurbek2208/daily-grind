@@ -9,7 +9,6 @@ import {
   serverTimestamp,
   getDocs,
   limit,
-  or
 } from 'firebase/firestore';
 import { db, COLLECTIONS } from '@/config/firebase';
 import type { Friendship, UserProfile } from '@/types';

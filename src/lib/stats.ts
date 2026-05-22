@@ -11,7 +11,7 @@ const REQUIRED_FOR_COMPLETION: ExerciseId[] = ['pushup', 'squat', 'situp'];
 
 /** Check if a day meets the completion criteria */
 export function isDayCompleted(
-  log: DayLog | undefined,
+  log: DayLog | null | undefined,
   required: ExerciseId[] = REQUIRED_FOR_COMPLETION
 ): boolean {
   if (!log) return false;
@@ -23,7 +23,7 @@ export function isDayCompleted(
 
 /** Total reps across active exercises for a single day */
 export function totalRepsForDay(
-  log: DayLog | undefined,
+  log: DayLog | null | undefined,
   activeExercises: readonly ExerciseId[] = DEFAULT_ACTIVE
 ): number {
   if (!log) return 0;
