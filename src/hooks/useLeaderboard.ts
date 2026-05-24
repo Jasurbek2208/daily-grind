@@ -7,6 +7,10 @@ export interface UseLeaderboardReturn {
   entries: LeaderboardEntry[];
   /** Current user's rank within the leaderboard (1-indexed) */
   myRank: number | null;
+  /** The entry ranked directly above the current user (their rival to beat) */
+  rival: LeaderboardEntry | null;
+  /** Gap in the active sort metric between user and their rival */
+  gapToRival: number;
   loading: boolean;
 }
 
@@ -87,6 +91,18 @@ export function useLeaderboard(
       ? entries.find((e) => e.uid === myProfile.uid)?.rank ?? null
       : null;
 
-    return { entries, myRank, loading };
+    const myEntry = myProfile ? entries.find((e) => e.uid === myProfile.uid) : null;
+    const rival = myRank && myRank > 1
+      ? entries.find((e) => e.rank === myRank - 1) ?? null
+      : null;
+
+    let gapToRival = 0;
+    if (rival && myEntry) {
+      if (sortBy === 'streak') gapToRival = rival.streak - myEntry.streak;
+      else if (sortBy === 'totalReps') gapToRival = rival.totalReps - myEntry.totalReps;
+      else gapToRival = rival.completedDays - myEntry.completedDays;
+    }
+
+    return { entries, myRank, rival, gapToRival, loading };
   }, [myProfile, friendProfiles, sortBy, loading]);
 }

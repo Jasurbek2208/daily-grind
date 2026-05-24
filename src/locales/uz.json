@@ -326,9 +326,14 @@
       "empty": "Hali do'stlar yo'q",
       "emptyHint": "Do'stlar qo'shing va birgalikda raqobatlashing",
       "you": "Siz",
+      "rival": "Raqib",
       "metricStreak": "{{value}} kun",
       "metricReps": "{{value}} ta",
-      "metricDays": "{{value}} kun"
+      "metricDays": "{{value}} kun",
+      "banner_first": "Siz birinchisiz! Streakni saqlab boring 🔥",
+      "banner_second": "1-o'ringa juda yaqin — yana bir kuch bering!",
+      "banner_behind": "{{name}}'dan {{gap}} {{unit}} orqadasiz — ko'proq harakat!",
+      "banner_solo": "Raqobat uchun do'stlar qo'shing"
     },
     "list": {
       "title": "Do'stlar ({{count}})",

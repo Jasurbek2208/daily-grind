@@ -125,6 +125,8 @@ export interface FriendActivity {
   type: ActivityType;
   data: ActivityData;
   timestamp: number;
+  /** UIDs of users who gave kudos to this activity */
+  kudosGivers?: string[];
 }
 
 export type ActivityType = "completed_day" | "streak_milestone" | "personal_record" | "level_up" | "achievement_unlocked";

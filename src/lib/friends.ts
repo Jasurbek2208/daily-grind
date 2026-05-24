@@ -9,6 +9,8 @@ import {
   serverTimestamp,
   getDocs,
   limit,
+  arrayUnion,
+  arrayRemove,
 } from 'firebase/firestore';
 import { db, COLLECTIONS } from '@/config/firebase';
 import type { Friendship, UserProfile } from '@/types';
@@ -128,6 +130,18 @@ export function otherUserInfo(
     photo: (meIsInitiator ? friendship.receiverPhoto : friendship.initiatorPhoto) ?? null,
     handle: (meIsInitiator ? friendship.receiverHandle : friendship.initiatorHandle) ?? ''
   };
+}
+
+/** Add current user's UID to an activity's kudosGivers array */
+export async function giveKudos(activityId: string, myUid: string): Promise<void> {
+  const ref = doc(db, COLLECTIONS.activities, activityId);
+  await updateDoc(ref, { kudosGivers: arrayUnion(myUid) });
+}
+
+/** Remove current user's UID from an activity's kudosGivers array */
+export async function removeKudos(activityId: string, myUid: string): Promise<void> {
+  const ref = doc(db, COLLECTIONS.activities, activityId);
+  await updateDoc(ref, { kudosGivers: arrayRemove(myUid) });
 }
 
 export { MAX_FRIENDS };

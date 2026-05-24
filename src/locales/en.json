@@ -328,9 +328,14 @@
       "empty": "No friends yet",
       "emptyHint": "Add friends and compete together",
       "you": "You",
+      "rival": "Rival",
       "metricStreak": "{{value}} days",
       "metricReps": "{{value}} reps",
-      "metricDays": "{{value}} days done"
+      "metricDays": "{{value}} days done",
+      "banner_first": "You're leading the pack! Keep that streak alive 🔥",
+      "banner_second": "So close to #1 — just one more push!",
+      "banner_behind": "{{gap}} {{unit}} behind {{name}} — grind harder!",
+      "banner_solo": "Add friends to start competing"
     },
     "list": {
       "title": "Friends ({{count}})",
