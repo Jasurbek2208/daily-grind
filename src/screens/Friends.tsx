@@ -109,6 +109,9 @@ export function Friends() {
                 myUid={myUid}
                 sortBy={sortBy}
                 onSortChange={setSortBy}
+                rival={lb.rival}
+                gapToRival={lb.gapToRival}
+                myRank={lb.myRank}
               />
 
               {friends.accepted.length === 0 && (
@@ -267,7 +270,7 @@ export function Friends() {
                 ) : (
                   <div className="space-y-2">
                     {feed.activities.map((a) => (
-                      <ActivityItem key={a.id} activity={a} />
+                      <ActivityItem key={a.id} activity={a} myUid={myUid} />
                     ))}
                   </div>
                 )}

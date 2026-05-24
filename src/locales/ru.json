@@ -327,9 +327,14 @@
       "empty": "Пока нет друзей",
       "emptyHint": "Добавьте друзей и соревнуйтесь",
       "you": "Вы",
+      "rival": "Соперник",
       "metricStreak": "{{value}} дн.",
       "metricReps": "{{value}} раз",
-      "metricDays": "{{value}} дн."
+      "metricDays": "{{value}} дн.",
+      "banner_first": "Вы лидируете! Держите серию 🔥",
+      "banner_second": "Совсем близко к 1-му месту — ещё чуть-чуть!",
+      "banner_behind": "{{gap}} {{unit}} позади {{name}} — жми сильнее!",
+      "banner_solo": "Добавьте друзей и начните соревноваться"
     },
     "list": {
       "title": "Друзья ({{count}})",
