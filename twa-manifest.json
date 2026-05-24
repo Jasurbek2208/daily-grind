@@ -1,0 +1,90 @@
+{
+  "packageId": "app.web.daily_grind_f3ad6.twa",
+  "host": "daily-grind-f3ad6.web.app",
+  "name": "Daily Grind — Mashq Tracker",
+  "launcherName": "Daily Grind",
+  "display": "fullscreen",
+  "themeColor": "#00E5A0",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#07071A",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-512x512.svg",
+  "maskableIconUrl": "https://daily-grind-f3ad6.web.app/icons/maskable-icon-512x512.svg",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:\\Users\\user\\Downloads\\daily-grind\\daily-grind\\android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Today",
+      "shortName": "Today",
+      "url": "/?screen=today&source=shortcut",
+      "chosenIconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg",
+      "iconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg"
+    },
+    {
+      "name": "Stats",
+      "shortName": "Stats",
+      "url": "/stats?source=shortcut",
+      "chosenIconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg",
+      "iconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg"
+    },
+    {
+      "name": "Nutrition",
+      "shortName": "Food",
+      "url": "/nutrition?source=shortcut",
+      "chosenIconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg",
+      "iconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg"
+    },
+    {
+      "name": "AI Coach",
+      "shortName": "Coach",
+      "url": "/coach?source=shortcut",
+      "chosenIconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg",
+      "iconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg"
+    },
+    {
+      "name": "Friends",
+      "shortName": "Friends",
+      "url": "/friends?source=shortcut",
+      "chosenIconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg",
+      "iconUrl": "https://daily-grind-f3ad6.web.app/icons/pwa-192x192.svg"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://daily-grind-f3ad6.web.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    },
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://daily-grind-f3ad6.web.app/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1"
+}

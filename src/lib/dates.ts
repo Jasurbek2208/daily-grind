@@ -1,4 +1,21 @@
 import { format, startOfWeek, endOfWeek, subDays, parseISO, differenceInDays } from 'date-fns';
+import { uz } from 'date-fns/locale/uz';
+import { ru } from 'date-fns/locale/ru';
+import { enUS } from 'date-fns/locale/en-US';
+import type { Locale } from 'date-fns';
+import i18n from './i18n';
+
+/** Get the current date-fns Locale based on i18n language */
+export function getDateFnsLocale(): Locale {
+  switch (i18n.language?.split('-')[0]) {
+    case 'uz':
+      return uz;
+    case 'ru':
+      return ru;
+    default:
+      return enUS;
+  }
+}
 
 /** YYYY-MM-DD for a given Date (defaults to today) */
 export function toDateKey(date: Date = new Date()): string {
@@ -19,19 +36,28 @@ export function lastNDays(n: number): string[] {
   return days;
 }
 
-/** Day-of-week as short Uzbek (Du, Se, Ch...) */
+/** Day-of-week short form, locale-aware */
 export function shortDay(date: Date | string): string {
   const d = typeof date === 'string' ? fromDateKey(date) : date;
-  return ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'][d.getDay()]!;
+  const lang = i18n.language?.split('-')[0] ?? 'en';
+  if (lang === 'uz') {
+    return ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'][d.getDay()]!;
+  }
+  // Use date-fns format with locale for en/ru
+  return format(d, 'EEEEEE', { locale: getDateFnsLocale() });
 }
 
-/** Full day name in Uzbek */
+/** Full day name, locale-aware */
 export function fullDay(date: Date | string): string {
   const d = typeof date === 'string' ? fromDateKey(date) : date;
-  return [
-    'Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba',
-    'Payshanba', 'Juma', 'Shanba'
-  ][d.getDay()]!;
+  const lang = i18n.language?.split('-')[0] ?? 'en';
+  if (lang === 'uz') {
+    return [
+      'Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba',
+      'Payshanba', 'Juma', 'Shanba'
+    ][d.getDay()]!;
+  }
+  return format(d, 'EEEE', { locale: getDateFnsLocale() });
 }
 
 /** Week id (e.g. "week_2026_03") for leaderboards */
@@ -59,16 +85,16 @@ export function daysSince(key: string): number {
   return differenceInDays(new Date(), fromDateKey(key));
 }
 
-/** Human readable relative time */
+/** Human readable relative time, locale-aware */
 export function relativeTime(timestamp: number): string {
   const now = Date.now();
   const diff = now - timestamp;
   const min = Math.floor(diff / 60000);
   const hr = Math.floor(diff / 3600000);
   const day = Math.floor(diff / 86400000);
-  if (min < 1) return 'hozir';
-  if (min < 60) return `${min} daqiqa oldin`;
-  if (hr < 24) return `${hr} soat oldin`;
-  if (day < 7) return `${day} kun oldin`;
-  return format(new Date(timestamp), 'd MMM');
+  if (min < 1) return i18n.t('time.now');
+  if (min < 60) return i18n.t('time.minutesAgo', { count: min });
+  if (hr < 24) return i18n.t('time.hoursAgo', { count: hr });
+  if (day < 7) return i18n.t('time.daysAgo', { count: day });
+  return format(new Date(timestamp), 'd MMM', { locale: getDateFnsLocale() });
 }

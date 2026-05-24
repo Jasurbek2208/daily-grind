@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export function CoachFab() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -17,7 +19,7 @@ export function CoachFab() {
         background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
         boxShadow: '0 8px 24px rgba(139, 92, 246, 0.45), 0 2px 6px rgba(0,0,0,0.2)'
       }}
-      aria-label="AI Murabbiy"
+      aria-label={t('coach.title')}
     >
       {/* Pulse ring */}
       <motion.div

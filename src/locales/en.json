@@ -1,0 +1,781 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Try again",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "reset": "Reset",
+    "submit": "Submit",
+    "optional": "Optional",
+    "later": "Later",
+    "continue": "Continue",
+    "skip": "Skip",
+    "share": "Share",
+    "total": "Total",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "days": "days",
+    "reps": "reps",
+    "grams": "g",
+    "kg": "kg",
+    "cm": "cm",
+    "kcal": "kcal",
+    "perDay": "per day",
+    "remaining": "remaining",
+    "completed": "completed",
+    "notFound": "Not found",
+    "xp": "XP",
+    "hello": "Hello",
+    "friend": "friend",
+    "themeToggle": "Toggle theme",
+    "saveError": "Save error",
+    "permissionDenied": "Permission denied",
+    "welcome": "Welcome!",
+    "today": "Today",
+    "best": "Best",
+    "record": "Record"
+  },
+  "nav": {
+    "today": "Today",
+    "history": "History",
+    "stats": "Stats",
+    "nutrition": "Nutrition",
+    "friends": "Friends"
+  },
+  "auth": {
+    "signIn": "Sign in with Google",
+    "welcome": "Welcome to Daily Grind",
+    "tagline": "Build daily habits. Track progress. Stay consistent.",
+    "tagline2": "Consistent small action — big results.",
+    "features": {
+      "title": "What we offer",
+      "streak": "Daily streak tracking",
+      "ai": "AI coaching in your language",
+      "friends": "Compete with friends",
+      "offline": "Works offline",
+      "exercises": "7 exercises · every day",
+      "stats": "Smart statistics & analytics",
+      "protein": "Protein tracking",
+      "reminders": "Reminders & offline mode"
+    },
+    "signing_in": "Signing in...",
+    "dataSecure": "Your data is securely stored."
+  },
+  "onboarding": {
+    "title": "Set up your profile",
+    "subtitle": "We'll personalize your targets",
+    "greeting": "Hi {{name}}!",
+    "intro": "Looks like it's your first time. Let's fill in your profile.",
+    "name": "Your name",
+    "namePlaceholder": "John",
+    "weight": "Weight",
+    "weightPlaceholder": "70",
+    "height": "Height",
+    "heightPlaceholder": "175",
+    "age": "Age",
+    "ageOptional": "Age (optional)",
+    "agePlaceholder": "25",
+    "goalLabel": "Your goal",
+    "goal": "Goal",
+    "goals": {
+      "general": "General fitness",
+      "generalDesc": "Daily movement, healthy life",
+      "strength": "Strength & muscle",
+      "strengthDesc": "Build muscle mass and strength",
+      "endurance": "Endurance",
+      "enduranceDesc": "Cardio and growing stamina",
+      "weight_loss": "Weight loss",
+      "weight_lossDesc": "Burn fat, lose weight"
+    },
+    "weightHint": "Used to calculate protein target",
+    "ageHint": "Optional",
+    "start": "Get started",
+    "startEmoji": "Get started 🚀",
+    "step": "Step {{current}} of {{total}}",
+    "errors": {
+      "nameRequired": "Enter your name",
+      "weightRange": "Enter weight between 30-300 kg",
+      "heightRange": "Enter height between 100-250 cm",
+      "ageRange": "Enter age between 10-100"
+    }
+  },
+  "today": {
+    "title": "Today",
+    "subtitle": "{{day}} · {{reps}} reps done",
+    "greeting": "Hi, {{name}}",
+    "streakCard": {
+      "current": "Current streak",
+      "best": "Best streak",
+      "days": "{{count}} day",
+      "days_plural": "{{count}} days"
+    },
+    "summary": {
+      "progress": "{{done}} of {{total}} exercises done",
+      "totalReps": "{{count}} reps today",
+      "keepGoing": "Keep going!",
+      "almostThere": "Almost there!",
+      "greatJob": "Great job!",
+      "halfwayThere": "Halfway there!",
+      "justStarted": "Just getting started!",
+      "perfect": "Perfect day! 🎉"
+    },
+    "exercise": {
+      "done": "Done",
+      "target": "Target: {{target}}",
+      "formTips": "Form tips",
+      "customInput": "Custom amount",
+      "addReps": "Add reps"
+    },
+    "celebration": {
+      "title": "Day completed!",
+      "streak": "🔥 {{count}} day streak",
+      "totalReps": "{{count}} total reps"
+    },
+    "note": "Add a note for today",
+    "guide": "Guide",
+    "tip": "Tip:",
+    "tipBody": "Hold the +1 button to add quickly. Tap \"Form tips\" to see proper technique."
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "Your workout history",
+    "streak": {
+      "current": "Current streak",
+      "best": "Best streak",
+      "last28": "Last 28 days: {{done}}/28",
+      "label": "Streak",
+      "days": "DAYS"
+    },
+    "heatmap": {
+      "title": "28-day map",
+      "subtitle": "Darker = more reps",
+      "total": "{{count}} reps",
+      "less": "Less",
+      "more": "More"
+    },
+    "lastDays": "Last 7 days",
+    "today": "Today",
+    "noActivity": "No activity",
+    "dayLabel": "{{day}}-day",
+    "totalShort": "total",
+    "dayDetail": {
+      "total": "{{count}} reps",
+      "completed": "COMPLETED",
+      "noActivity": "No workouts done",
+      "note": "Note"
+    },
+    "hint": "Tap any day to see details"
+  },
+  "stats": {
+    "title": "Statistics",
+    "subtitle": "Detailed analytics",
+    "overview": {
+      "streak": "Streak",
+      "streakUnit": "days",
+      "bestStreak": "Best streak",
+      "completionRate": "Success rate",
+      "activeDays": "Active days"
+    },
+    "totalReps": {
+      "label": "Total completed",
+      "sublabel": "reps · last 90 days"
+    },
+    "trend": {
+      "title": "Trend",
+      "subtitle": "Daily total reps",
+      "selector": {
+        "week": "7d",
+        "twoWeeks": "14d",
+        "month": "30d"
+      }
+    },
+    "insights": {
+      "title": "Smart insights",
+      "welcome": { "title": "Time to start", "body": "No data yet. Start your first exercise today!" },
+      "bestExercise": { "title": "Your strongest exercise", "body": "**{{name}}** — {{rate}}% success rate" },
+      "worstExercise": { "title": "Pay attention", "body": "**{{name}}** needs more practice ({{rate}}%)" },
+      "trendUp": { "title": "Upward trend", "body": "**+{{change}}%** more reps than last week! Great work!" },
+      "trendDown": { "title": "Slowing down", "body": "**{{change}}%** less than last week. A bit more effort needed." },
+      "trendStable": { "title": "Steady pace", "body": "Almost the same pace as last week — keep it up." },
+      "streakBig": { "title": "Amazing streak", "body": "**{{streak}}-day** streak! You're a true champion." },
+      "streakMed": { "title": "One-week streak", "body": "**{{streak}}-day** streak — awesome! Keep going!" },
+      "streakSmall": { "title": "Streak", "body": "**{{streak}}-day** streak — keep going on your path!" },
+      "bestDow": { "title": "Most active day", "body": "You work out more on **{{day}}**" },
+      "milestone": { "title": "Next milestone", "body": "About **{{weeks}} weeks** until the **{{target}}-week** milestone" }
+    },
+    "perExercise": {
+      "title": "By exercise",
+      "subtitle": "14-day history",
+      "best": "Best: {{value}}",
+      "totalReps": "Total: {{value}}"
+    },
+    "weekComparison": {
+      "title": "4-week comparison",
+      "subtitle": "Weekly totals",
+      "labels": {
+        "threeWeeksAgo": "3 weeks ago",
+        "twoWeeksAgo": "2 weeks ago",
+        "lastWeek": "Last week",
+        "thisWeek": "This week"
+      }
+    },
+    "dayOfWeek": {
+      "title": "By day of week",
+      "subtitle": "Which day do you work out most?"
+    },
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "noData": "No data yet"
+  },
+  "nutrition": {
+    "title": "Nutrition",
+    "subtitle": "Daily macro & protein intake",
+    "reset": "Reset",
+    "macro": {
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "calories": "Calories",
+      "goal": "Goal: {{value}}{{unit}}/day",
+      "remaining": "Remaining: {{value}}{{unit}}",
+      "completed": "✓ Goal reached"
+    },
+    "trend": {
+      "title": "7-day protein",
+      "target": "Target: {{value}}g/day"
+    },
+    "log": {
+      "title": "Today's log",
+      "entries": "{{count}} food item",
+      "entries_plural": "{{count}} food items",
+      "empty": "No food logged yet",
+      "emptyHint": "Pick from the list below"
+    },
+    "picker": {
+      "title": "Add food",
+      "search": "Search...",
+      "notFound": "Not found. Try adding custom food.",
+      "addCustom": "Add custom food"
+    },
+    "categories": {
+      "all": "All",
+      "meat": "Meat",
+      "dairy": "Dairy",
+      "plant": "Plant",
+      "grain": "Grains",
+      "supplement": "Supplements"
+    },
+    "custom": {
+      "title": "Custom food",
+      "subtitle": "Add",
+      "name": "Food name",
+      "namePlaceholder": "E.g. Home-cooked pasta",
+      "protein": "Protein",
+      "calories": "Calories",
+      "caloriesHint": "Auto-calculated if left empty",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "add": "Add food"
+    },
+    "quickAdd": {
+      "title": "Quick add",
+      "hint": "When you know the grams but not the full macros"
+    },
+    "infoCard": {
+      "title": "Info",
+      "formula": "Protein: {{weight}}kg × {{multiplier}} = {{target}}g/day",
+      "tdee": "Your TDEE ≈ {{kcal}} kcal/day ({{goal}} goal)",
+      "change": "Change multiplier in Settings"
+    },
+    "reset_confirm": "Reset all today's food entries?"
+  },
+  "friends": {
+    "title": "Friends",
+    "subtitle_none": "Work out with friends",
+    "subtitle": "{{count}} friend{{plural}} · you are #{{rank}}",
+    "add": "Add",
+    "tabs": {
+      "leaderboard": "Leaderboard",
+      "friends": "Friends",
+      "activity": "Activity"
+    },
+    "leaderboard": {
+      "sortStreak": "Streak",
+      "sortReps": "Reps",
+      "sortDays": "Days",
+      "empty": "No friends yet",
+      "emptyHint": "Add friends and compete together",
+      "you": "You",
+      "metricStreak": "{{value}} days",
+      "metricReps": "{{value}} reps",
+      "metricDays": "{{value}} days done"
+    },
+    "list": {
+      "title": "Friends ({{count}})",
+      "empty": "No friends yet",
+      "incoming": "Received requests ({{count}})",
+      "outgoing": "Sent requests ({{count}})",
+      "myHandle": "Your handle",
+      "copyHandle": "Copy",
+      "pending": "⏳ Awaiting response",
+      "addFirst": "Add your first friend"
+    },
+    "request": {
+      "accept": "Accept",
+      "reject": "Reject",
+      "cancel": "Cancel",
+      "accepted": "You are now friends with {{name}}! 🤝",
+      "sent": "Request sent to {{name}}",
+      "removed": "Friend removed"
+    },
+    "addDialog": {
+      "title": "Add friend",
+      "subtitle": "New friend",
+      "description": "Enter your friend's @handle (visible in their Settings)",
+      "placeholder": "@handle",
+      "search": "Search",
+      "notFound": "User not found",
+      "notFoundHint": "Check that the handle is correct",
+      "send": "Send request",
+      "sent": "Sent!",
+      "searchError": "Search error"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "No activity yet",
+      "emptyHint": "When your friends work out, it'll show here",
+      "types": {
+        "completed_day": "completed a workout day ({{totalReps}} reps)",
+        "streak_milestone": "hit a {{streak}}-day streak!",
+        "personal_record": "new record: {{exerciseId}} — {{recordValue}}",
+        "level_up": "reached level {{level}}!",
+        "achievement_unlocked": "unlocked a new achievement"
+      }
+    },
+    "remove_confirm": "Remove {{name}} from friends?"
+  },
+  "coach": {
+    "title": "AI Coach",
+    "subtitle_active": "DeepSeek · active",
+    "subtitle_nokey": "API key required",
+    "clear": "Clear chat",
+    "clear_confirm": "Delete all messages?",
+    "activate": "✨ Activate AI Coach",
+    "placeholder": "Ask anything or type '20 pushups done'...",
+    "suggestions": {
+      "title": "Try one of these",
+      "prompts": {
+        "log": "I did 20 pushups",
+        "progress": "How is my progress today?",
+        "food": "I ate 2 eggs",
+        "form": "Explain pushup form",
+        "advice": "How can I get better results?"
+      }
+    },
+    "keyDialog": {
+      "title": "DeepSeek API key",
+      "subtitle": "Set up AI Coach",
+      "steps": {
+        "1": "Sign up at platform.deepseek.com",
+        "2": "Go to API Keys section",
+        "3": "Click 'Create new API key'",
+        "4": "Paste the key below"
+      },
+      "openSite": "Open DeepSeek platform",
+      "keyLabel": "API key",
+      "keyPlaceholder": "sk-...",
+      "privacy": "Your key is stored only on this device (localStorage). It is never sent to our servers. All requests go directly to DeepSeek.",
+      "saveAndVerify": "Verify and save",
+      "invalidKey": "Invalid key",
+      "failedKey": "Key did not work. Please check.",
+      "networkError": "Verification failed. Check your internet connection.",
+      "activated": "AI Coach activated! ✨"
+    },
+    "errors": {
+      "noKey": "AI key not configured. Add your key in Settings.",
+      "invalidKey": "Invalid API key (401)",
+      "noCredit": "Insufficient balance on DeepSeek account",
+      "rateLimited": "Too many requests. Try again later.",
+      "network": "Connection error. Check your internet."
+    },
+    "settings": {
+      "label": "AI Coach",
+      "active": "DeepSeek key configured",
+      "inactive": "Key required",
+      "remove": "Remove key",
+      "configure": "Configure",
+      "remove_confirm": "Remove API key?"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit",
+    "level": "Level",
+    "nextLevel": "To next level: {{xp}} XP",
+    "bodyStats": {
+      "weight": "Weight",
+      "height": "Height",
+      "age": "Age"
+    },
+    "achievements": {
+      "title": "Achievements",
+      "count": "{{done}} / {{total}}",
+      "categories": {
+        "all": "All",
+        "streak": "Streak",
+        "reps": "Reps",
+        "days": "Days",
+        "exercise": "Exercises",
+        "social": "Social",
+        "misc": "Misc"
+      },
+      "unlocked": "✓ {{date}}",
+      "newUnlock": "New achievement!",
+      "continueCta": "Continue"
+    },
+    "editDialog": {
+      "title": "Edit profile",
+      "name": "Name",
+      "goal": "Goal",
+      "avatar": {
+        "upload": "Upload photo",
+        "change": "Change photo",
+        "remove": "Remove",
+        "hint": "JPG or PNG · auto-compressed to a 256px avatar",
+        "errorType": "Please choose an image file",
+        "errorSize": "Image is too large (max 8 MB)",
+        "errorGeneric": "Could not process the image"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Profile & app preferences",
+    "sections": {
+      "profile": "Profile",
+      "body": "Body stats",
+      "protein": "Protein target",
+      "proteinHint": "Daily protein based on body weight",
+      "theme": "Theme",
+      "language": "Language",
+      "notifications": "Reminders",
+      "ai": "AI Coach",
+      "guide": "User guide",
+      "account": "Account"
+    },
+    "protein": {
+      "multiplier": "Multiplier",
+      "unit": "g/kg",
+      "dailyTarget": "Daily target:",
+      "labels": {
+        "low": "general",
+        "mid": "active",
+        "high": "bodybuilding"
+      },
+      "formula": "{{weight}}kg × {{mult}} = {{target}}g/day"
+    },
+    "theme": {
+      "dark": "Dark",
+      "light": "Light",
+      "auto": "Auto"
+    },
+    "notifications": {
+      "toggle": "Daily reminder",
+      "hint": "Receive a reminder at set time",
+      "timeLabel": "Reminder time",
+      "warning": "Reminder only works when the app is open or installed as PWA.",
+      "unsupported": "Your browser does not support notifications.",
+      "blocked": "Notifications are blocked. Enable in browser settings.",
+      "enabled": "Reminders enabled 🔔",
+      "disabled": "Reminders disabled",
+      "denied": "Permission denied"
+    },
+    "guide": {
+      "label": "User guide",
+      "hint": "Tips, FAQ, exercise schedules"
+    },
+    "coming_soon": "Coming soon",
+    "language_switcher": {
+      "label": "Language",
+      "current": "{{lang}}",
+      "choose": "Choose language"
+    },
+    "signOut": "Sign out",
+    "signOut_confirm": "Sign out of your account?",
+    "version": "Daily Grind v{{version}}"
+  },
+  "guide": {
+    "title": "Guide",
+    "subtitle": "How to use the app",
+    "sections": {
+      "what": {
+        "title": "What is Daily Grind?",
+        "content": "A daily bodyweight workout habit tracker. Do your reps every day, build a streak, and improve your fitness over time — no gym needed."
+      },
+      "schedule": {
+        "title": "100/100/100 Plan",
+        "content": "The default goal is 100 pushups, 100 squats, 100 sit-ups per day. You can split these into sets throughout the day."
+      },
+      "form": {
+        "title": "Proper technique",
+        "content": "Quality beats quantity. Tap ℹ on any exercise card to see form tips."
+      },
+      "exercises": {
+        "title": "Exercise list"
+      },
+      "faq": {
+        "title": "FAQ"
+      }
+    }
+  },
+  "exercise": {
+    "names": {
+      "pushup": "Push-up",
+      "squat": "Squat",
+      "situp": "Sit-up",
+      "burpee": "Burpee",
+      "jumpjack": "Jumping Jack",
+      "lunge": "Lunge",
+      "plank": "Plank"
+    },
+    "units": {
+      "reps": "reps",
+      "seconds": "sec"
+    },
+    "muscles": {
+      "chest": "Chest",
+      "shoulders": "Shoulders",
+      "triceps": "Triceps",
+      "core": "Core",
+      "quads": "Quads",
+      "glutes": "Glutes",
+      "hamstrings": "Hamstrings",
+      "calves": "Calves",
+      "abs": "Abs",
+      "fullbody": "Full body",
+      "cardio": "Cardio",
+      "hip_flexors": "Hip flexors"
+    },
+    "details": {
+      "pushup": {
+        "muscles": "Chest · Shoulders · Arms",
+        "description": "The best exercise for chest, shoulder and arm muscles",
+        "tips": [
+          "Place hands slightly wider than shoulders",
+          "Keep your body in a straight line (don't raise your hips)",
+          "Lower until chest nearly touches the floor, elbows at 45°",
+          "Breathe in on the way down, out on the way up"
+        ]
+      },
+      "squat": {
+        "muscles": "Thighs · Glutes · Calves",
+        "description": "The core exercise for lower body muscles",
+        "tips": [
+          "Feet shoulder-width apart, knees track over toes",
+          "Keep your back straight — don't lean forward",
+          "Lower until thighs are parallel to the floor",
+          "Push through your heels, not your toes"
+        ]
+      },
+      "situp": {
+        "muscles": "Abs · Obliques",
+        "description": "Strengthens the core muscles",
+        "tips": [
+          "Knees bent, feet flat on the floor",
+          "Hands crossed on chest (not behind the neck!)",
+          "Lift using only your abs, don't pull with your neck",
+          "Lower slowly — that's part of the exercise too"
+        ]
+      },
+      "burpee": {
+        "muscles": "Full body · Cardio",
+        "description": "The most effective full-body exercise",
+        "tips": [
+          "Stand up → squat down → push-up → pull legs in → jump up",
+          "Perform each step with full range of motion",
+          "If too hard, skip the jump",
+          "1 burpee ≈ 5 regular reps"
+        ]
+      },
+      "jumpjack": {
+        "muscles": "Warm-up · Endurance",
+        "description": "The perfect warm-up exercise",
+        "tips": [
+          "Open legs wide and bring arms together overhead",
+          "Land with slightly bent knees",
+          "Maintain a steady rhythm",
+          "Use it before workouts to warm up"
+        ]
+      },
+      "lunge": {
+        "muscles": "Thighs · Glutes · Balance",
+        "description": "For balance and strength",
+        "tips": [
+          "Take a big step forward with one leg",
+          "Front knee at 90°, parallel to the floor",
+          "Back knee doesn't touch the floor — stop just above",
+          "40 = 20 per leg"
+        ]
+      },
+      "plank": {
+        "muscles": "Core · Back · Shoulders",
+        "description": "Static exercise — builds core strength",
+        "tips": [
+          "Elbows and toes on the floor, body in a straight line",
+          "Don't raise your hips, keep abs engaged",
+          "Breathe steadily and deeply",
+          "Start with 20-30 sec, gradually increase"
+        ]
+      }
+    }
+  },
+  "food": {
+    "names": {
+      "egg": "Egg",
+      "egg_white": "Egg white",
+      "chicken": "Chicken breast",
+      "chicken_thigh": "Chicken thigh",
+      "beef": "Beef",
+      "lamb": "Lamb",
+      "salmon": "Salmon",
+      "tuna": "Tuna (canned)",
+      "yogurt": "Yogurt",
+      "milk": "Milk",
+      "tvorog": "Cottage cheese",
+      "cheese": "Cheese",
+      "beans": "Beans (cooked)",
+      "lentil": "Lentils",
+      "chickpea": "Chickpeas",
+      "tofu": "Tofu",
+      "peanut": "Peanuts",
+      "almond": "Almonds",
+      "rice": "Rice (cooked)",
+      "bread": "Bread (1 slice)",
+      "oats": "Oats (dry)",
+      "protein": "Protein (1 scoop)",
+      "mass": "Mass gainer"
+    },
+    "servings": {
+      "piece_1": "1 piece",
+      "g_100": "100g",
+      "g_50": "50g",
+      "g_30": "30g",
+      "g_200": "200g",
+      "ml_200": "200ml"
+    }
+  },
+  "achievement": {
+    "categories": {
+      "streak": "Streak",
+      "reps": "Total reps",
+      "days": "Completed days",
+      "exercise": "Exercise milestones",
+      "social": "Social",
+      "misc": "Misc"
+    },
+    "items": {
+      "streak_3": { "title": "First Steps", "desc": "3 days in a row" },
+      "streak_7": { "title": "One Week!", "desc": "7-day streak" },
+      "streak_14": { "title": "Two Weeks", "desc": "14 days in a row" },
+      "streak_30": { "title": "Month Champion", "desc": "30 days in a row" },
+      "streak_100": { "title": "Legend", "desc": "100 days in a row" },
+      "reps_1k": { "title": "1K Club", "desc": "1,000 total reps" },
+      "reps_5k": { "title": "5K Beast", "desc": "5,000 total reps" },
+      "reps_10k": { "title": "Ten Thousand", "desc": "10,000 total reps" },
+      "reps_50k": { "title": "50K Monster", "desc": "50,000 total reps" },
+      "day_1": { "title": "First Step", "desc": "First completed day" },
+      "day_10": { "title": "Consistent", "desc": "10 completed days" },
+      "day_30": { "title": "One Month", "desc": "30 completed days" },
+      "day_100": { "title": "100 Club", "desc": "100 completed days" },
+      "pushup_100": { "title": "Push-up 100", "desc": "100 push-ups in one day" },
+      "pushup_200": { "title": "Push-up 200", "desc": "200 push-ups in one day" },
+      "squat_100": { "title": "Squat 100", "desc": "100 squats in one day" },
+      "situp_100": { "title": "Sit-up 100", "desc": "100 sit-ups in one day" },
+      "all_seven": { "title": "Seven Stars", "desc": "All 7 exercises in one day" },
+      "first_friend": { "title": "First Friend", "desc": "Added your first friend" },
+      "friends_5": { "title": "Squad", "desc": "5 friends" },
+      "custom_food": { "title": "Home Cook", "desc": "Added a custom food entry" }
+    },
+    "newUnlock": "New achievement!",
+    "xpBonus": "+{{xp}} XP"
+  },
+  "pwa": {
+    "install": {
+      "title": "Install the app",
+      "subtitle": "Faster, works offline",
+      "installNow": "Install now",
+      "later": "Later"
+    },
+    "update": {
+      "title": "Update available",
+      "subtitle": "Tap to refresh",
+      "apply": "Update"
+    },
+    "ios": {
+      "title": "Install the app",
+      "subtitle": "For iPhone / iPad",
+      "steps": {
+        "1": "Tap the",
+        "1b": "button at the bottom",
+        "2": "Select 'Add to Home Screen'",
+        "3": "Tap 'Add' to confirm"
+      },
+      "tip": "💡 Once installed, works offline too"
+    }
+  },
+  "toast": {
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "error": "Something went wrong",
+    "copied": "@{{handle}} copied",
+    "installed": "App installed! 📲",
+    "food_added": "{{name}} added",
+    "food_removed": "{{name}} removed",
+    "food_reset": "Food log reset",
+    "friend_accepted": "You are now friends with {{name}}! 🤝",
+    "request_sent": "Request sent to {{name}} ✉️",
+    "friend_removed": "Friend removed",
+    "reminder_on": "Reminders enabled 🔔",
+    "reminder_off": "Reminders disabled",
+    "permission_denied": "Notifications are blocked. Enable in browser settings.",
+    "key_removed": "API key removed",
+    "day_deleted": "Day cleared",
+    "stats_synced": "Stats updated"
+  },
+  "language": {
+    "picker": {
+      "title": "Welcome",
+      "subtitle": "Choose your language",
+      "continue": "Continue"
+    }
+  },
+  "time": {
+    "now": "now",
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}} hr ago",
+    "daysAgo": "{{count}} day ago",
+    "daysAgo_plural": "{{count}} days ago"
+  }
+}

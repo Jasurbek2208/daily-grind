@@ -1,6 +1,7 @@
 import { useState, useRef, type KeyboardEvent } from 'react';
 import { Send, Square } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   onSend: (text: string) => void;
@@ -15,8 +16,10 @@ export function ChatInput({
   onAbort,
   sending,
   disabled,
-  placeholder = "Xabar yozing..."
+  placeholder
 }: Props) {
+  const { t } = useTranslation();
+  const finalPlaceholder = placeholder ?? t('coach.placeholder');
   const [value, setValue] = useState('');
   const ref = useRef<HTMLTextAreaElement>(null);
 
@@ -59,7 +62,7 @@ export function ChatInput({
           autoResize();
         }}
         onKeyDown={handleKey}
-        placeholder={placeholder}
+        placeholder={finalPlaceholder}
         disabled={disabled}
         rows={1}
         className="flex-1 resize-none bg-transparent outline-none text-sm leading-relaxed py-1.5 px-1 min-h-[28px] max-h-[140px]"
@@ -73,7 +76,7 @@ export function ChatInput({
           onClick={onAbort}
           className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 active:scale-90 transition-transform"
           style={{ background: '#ef4444', color: '#fff' }}
-          aria-label="To'xtatish"
+          aria-label={t('common.cancel')}
         >
           <Square size={14} fill="currentColor" />
         </motion.button>
@@ -89,7 +92,7 @@ export function ChatInput({
             color: canSend ? '#fff' : 'var(--text-faint)',
             boxShadow: canSend ? '0 2px 12px rgba(139, 92, 246, 0.4)' : 'none'
           }}
-          aria-label="Yuborish"
+          aria-label={t('common.submit')}
         >
           <Send size={16} />
         </button>

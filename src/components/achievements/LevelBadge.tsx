@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/lib/utils';
 
 interface Props {
@@ -22,6 +23,7 @@ export function LevelBadge({
   unlockedCount,
   totalCount
 }: Props) {
+  const { t } = useTranslation();
   return (
     <Link
       to="/profile"
@@ -72,10 +74,10 @@ export function LevelBadge({
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2 mb-0.5">
           <span className="text-xs font-bold uppercase tracking-wider text-faint">
-            Level {level}
+            {t('profile.level')} {level}
           </span>
           <span className="text-[10px] text-faint">
-            · {formatNumber(totalXp)} XP
+            · {formatNumber(totalXp)} {t('common.xp')}
           </span>
         </div>
         <div
@@ -91,7 +93,7 @@ export function LevelBadge({
           />
         </div>
         <div className="text-[10px] text-faint flex items-center gap-1.5">
-          <span>{xpInLevel} / {xpForNextLevel} XP</span>
+          <span>{xpInLevel} / {xpForNextLevel} {t('common.xp')}</span>
           <span>·</span>
           <span>🏆 {unlockedCount}/{totalCount}</span>
         </div>

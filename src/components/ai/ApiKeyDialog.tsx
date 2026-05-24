@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Key, ExternalLink, X, Eye, EyeOff, AlertTriangle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { validateApiKey } from '@/lib/deepseek';
 import { useUIStore } from '@/store/uiStore';
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function ApiKeyDialog({ open, onClose, onSave }: Props) {
+  const { t } = useTranslation();
   const [key, setKey] = useState('');
   const [show, setShow] = useState(false);
   const [validating, setValidating] = useState(false);
@@ -21,7 +23,7 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
   async function handleSave() {
     const cleaned = key.trim();
     if (cleaned.length < 10) {
-      setError("Kalit juda qisqa");
+      setError(t('coach.keyDialog.invalidKey'));
       return;
     }
     setValidating(true);
@@ -30,19 +32,19 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
     try {
       const ok = await validateApiKey(cleaned);
       if (!ok) {
-        setError("Kalit ishlamadi. Tekshirib ko'ring.");
+        setError(t('coach.keyDialog.failedKey'));
         return;
       }
       onSave(cleaned);
       pushToast({
-        message: "AI Murabbiy faollashtirildi!",
+        message: t('coach.keyDialog.activated'),
         type: 'celebrate',
         emoji: '✨'
       });
       setKey('');
       onClose();
     } catch {
-      setError("Tekshirish xatosi. Internetni tekshiring.");
+      setError(t('coach.keyDialog.networkError'));
     } finally {
       setValidating(false);
     }
@@ -82,8 +84,8 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
                     <Key size={20} className="text-white" />
                   </div>
                   <div>
-                    <div className="font-display text-xl leading-tight">DeepSeek kaliti</div>
-                    <div className="text-xs text-faint mt-0.5">AI Murabbiyni faollashtirish</div>
+                    <div className="font-display text-xl leading-tight">{t('coach.keyDialog.title')}</div>
+                    <div className="text-xs text-faint mt-0.5">{t('coach.keyDialog.subtitle')}</div>
                   </div>
                 </div>
                 <button
@@ -97,21 +99,13 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
 
               {/* Steps */}
               <div className="space-y-2 mb-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-faint mb-2">
-                  Qanday olish:
-                </div>
-                {[
-                  '1. platform.deepseek.com saytida ro\'yxatdan o\'ting',
-                  '2. API Keys bo\'limiga kiring',
-                  '3. "Create new API key" tugmasini bosing',
-                  '4. Olingan kalitni shu yerga joylashtiring'
-                ].map((step) => (
+                {(['1', '2', '3', '4'] as const).map((stepKey, i) => (
                   <div
-                    key={step}
+                    key={stepKey}
                     className="text-xs px-3 py-2 rounded-lg"
                     style={{ background: 'var(--dim)', color: 'var(--text-dim)' }}
                   >
-                    {step}
+                    {i + 1}. {t(`coach.keyDialog.steps.${stepKey}`)}
                   </div>
                 ))}
               </div>
@@ -127,13 +121,13 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
                   border: '1.5px solid var(--primary)'
                 }}
               >
-                DeepSeek saytiga o'tish <ExternalLink size={14} />
+                {t('coach.keyDialog.openSite')} <ExternalLink size={14} />
               </a>
 
               {/* Input */}
               <div className="mb-3">
                 <label className="text-xs font-bold uppercase tracking-wider text-faint mb-1.5 block">
-                  API kaliti
+                  {t('coach.keyDialog.keyLabel')}
                 </label>
                 <div className="relative">
                   <input
@@ -143,7 +137,7 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
                       setKey(e.target.value);
                       setError(null);
                     }}
-                    placeholder="sk-..."
+                    placeholder={t('coach.keyDialog.keyPlaceholder')}
                     className="input-base pr-11 h-12 font-mono text-sm"
                     autoFocus
                   />
@@ -170,8 +164,7 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
               >
                 <AlertTriangle size={14} className="shrink-0 mt-0.5" />
                 <div style={{ color: 'var(--text-dim)' }}>
-                  Kalit faqat sizning qurilmangizda saqlanadi (localStorage).
-                  Hech qachon serverga yuborilmaydi. Har bir so'rov to'g'ridan-to'g'ri DeepSeek'ga boradi.
+                  {t('coach.keyDialog.privacy')}
                 </div>
               </div>
 
@@ -182,7 +175,7 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
                 disabled={!key.trim()}
                 onClick={handleSave}
               >
-                Tekshirish va saqlash
+                {t('coach.keyDialog.saveAndVerify')}
               </Button>
             </div>
           </motion.div>

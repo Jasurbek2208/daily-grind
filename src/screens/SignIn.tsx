@@ -1,24 +1,26 @@
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
 
-const FEATURES = [
-  { emoji: '💪', text: '7 ta mashq · har kuni' },
-  { emoji: '📊', text: 'Aqlli statistika va tahlil' },
-  { emoji: '🥩', text: 'Protein kuzatuv' },
-  { emoji: '👥', text: "Do'stlar bilan musobaqa" },
-  { emoji: '🤖', text: 'AI murabbiy' },
-  { emoji: '🔔', text: 'Eslatma va offline rejim' }
-];
-
 export function SignIn() {
+  const { t } = useTranslation();
   const signIn = useAuthStore((s) => s.signInWithGoogle);
   const loading = useAuthStore((s) => s.loading);
   const error = useAuthStore((s) => s.error);
   const theme = useUIStore((s) => s.resolvedTheme);
   const setTheme = useUIStore((s) => s.setTheme);
+
+  const features = [
+    { emoji: '💪', text: t('auth.features.exercises') },
+    { emoji: '📊', text: t('auth.features.stats') },
+    { emoji: '🥩', text: t('auth.features.protein') },
+    { emoji: '👥', text: t('auth.features.friends') },
+    { emoji: '🤖', text: t('auth.features.ai') },
+    { emoji: '🔔', text: t('auth.features.reminders') }
+  ];
 
   return (
     <div className="min-h-screen bg-app flex flex-col">
@@ -27,7 +29,7 @@ export function SignIn() {
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           className="w-10 h-10 rounded-full text-lg flex items-center justify-center"
           style={{ background: 'var(--card)', border: '1.5px solid var(--border)' }}
-          aria-label="Mavzu o'zgartirish"
+          aria-label={t('common.themeToggle')}
         >
           {theme === 'dark' ? '☀️' : '🌙'}
         </button>
@@ -48,8 +50,7 @@ export function SignIn() {
               GRIND
             </div>
             <p className="text-dim text-sm mt-3 leading-relaxed">
-              Har kunlik mashq tracker.<br />
-              Doimiy kichik harakat — katta natija.
+              {t('auth.tagline2')}
             </p>
           </motion.div>
 
@@ -60,10 +61,10 @@ export function SignIn() {
             className="card p-5 mb-6"
           >
             <div className="section-label mb-3 flex items-center gap-1.5">
-              <Sparkles size={12} /> Nima taklif etamiz
+              <Sparkles size={12} /> {t('auth.features.title')}
             </div>
             <div className="grid grid-cols-1 gap-2">
-              {FEATURES.map((f, i) => (
+              {features.map((f, i) => (
                 <div key={i} className="flex items-center gap-3 text-sm">
                   <span className="text-base">{f.emoji}</span>
                   <span style={{ color: 'var(--text-dim)' }}>{f.text}</span>
@@ -84,7 +85,7 @@ export function SignIn() {
               onClick={() => signIn().catch(() => {})}
               leftIcon={<GoogleIcon />}
             >
-              Google bilan kirish
+              {t('auth.signIn')}
             </Button>
 
             {error && (
@@ -97,7 +98,7 @@ export function SignIn() {
             )}
 
             <p className="text-xs text-center mt-4 leading-relaxed text-faint">
-              Ma'lumotlaringiz xavfsiz saqlanadi.
+              {t('auth.dataSecure')}
             </p>
           </motion.div>
         </div>

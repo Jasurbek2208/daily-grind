@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLayoutContext } from '@/components/layout/AppLayout';
 import { ScreenContainer } from '@/components/layout/ScreenContainer';
 import { useUserStore } from '@/store/userStore';
@@ -17,6 +18,7 @@ import { markDayCompleted } from '@/lib/workout';
 import { useAuthStore } from '@/store/authStore';
 
 export function Today() {
+  const { t } = useTranslation();
   const profile = useUserStore((s) => s.profile)!;
   const uid = useAuthStore((s) => s.user?.uid ?? null);
   const { today, stats, achievements } = useLayoutContext();
@@ -66,7 +68,7 @@ export function Today() {
     try {
       await today.addReps(exerciseId, delta);
     } catch (err) {
-      pushToast({ message: 'Saqlash xatosi', type: 'error', emoji: '⚠️' });
+      pushToast({ message: t('common.saveError'), type: 'error', emoji: '⚠️' });
       console.error(err);
     }
   }
@@ -74,8 +76,8 @@ export function Today() {
   return (
     <>
       <ScreenContainer
-        title={`Salom, ${profile.displayName.split(' ')[0]}`}
-        subtitle={`${fullDay(toDateKey())} · ${totalReps} ta bajarildi`}
+        title={t('today.greeting', { name: profile.displayName.split(' ')[0] })}
+        subtitle={t('today.subtitle', { day: fullDay(toDateKey()), reps: totalReps })}
       >
         <DailySummary
           totalReps={totalReps}
@@ -122,8 +124,7 @@ export function Today() {
             color: 'var(--text-faint)'
           }}
         >
-          💡 <b className="text-primary">Maslahat:</b> +1 tugmasini bosib turing
-          — tez qo'shadi. Texnikani ko'rish uchun "To'g'ri texnika" tugmasini bosing.
+          💡 <b className="text-primary">{t('today.tip')}</b> {t('today.tipBody')}
         </div>
       </ScreenContainer>
 

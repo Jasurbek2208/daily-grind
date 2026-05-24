@@ -1,53 +1,39 @@
 import type { Exercise, ExerciseId } from '@/types';
+import type { TFunction } from 'i18next';
 
 export const EXERCISES: Exercise[] = [
   {
     id: 'pushup',
-    name: 'Otjimanie',
+    name: 'Push-up',
     emoji: '💪',
     target: 100,
     color: '#22c55e',
-    muscles: "Ko'krak · Yelka · Qo'llar",
-    description: "Ko'krak, yelka va qo'l muskullari uchun eng yaxshi mashq",
+    muscles: 'Chest · Shoulders · Arms',
+    description: 'The best exercise for chest, shoulder and arm muscles',
     keywords: ['otjimanie', 'pushup', 'push-up', 'push up', 'отжимание', 'qoltiq'],
-    formTips: [
-      "Qo'llar yelkadan bir oz keng bo'lsin",
-      "Tana tepadan pastga to'g'ri chiziq bo'lsin (dumba ko'tarilmasin)",
-      "Ko'krak yerga tegay deb tushsin, tirsaklar 45° burchak",
-      "Nafas: pastga tushganda oling, ko'tarilganda chiqaring"
-    ]
+    formTips: []
   },
   {
     id: 'squat',
-    name: 'Prisidanie',
+    name: 'Squat',
     emoji: '🦵',
     target: 100,
     color: '#ef4444',
-    muscles: "Son · Dumba · Buzoq",
-    description: "Pastki tana muskullari uchun asosiy mashq",
+    muscles: 'Thighs · Glutes · Calves',
+    description: 'The core exercise for lower body muscles',
     keywords: ['prisidanie', 'squat', 'присидание', 'присед', "cho'kkalash"],
-    formTips: [
-      "Oyoqlar yelka kengligida, tizzalar barmoqlar yo'nalishida",
-      "Orqa to'g'ri — oldinga egilmang",
-      "Son yerga parallel kelgunicha o'tiring",
-      "Ko'tarilganda tovonlarga bosing, barmoqlarga emas"
-    ]
+    formTips: []
   },
   {
     id: 'situp',
-    name: 'Press',
+    name: 'Sit-up',
     emoji: '🔥',
     target: 100,
     color: '#f59e0b',
-    muscles: "Qorin · Yon mushaklar",
-    description: "Qorin mushaklarini mustahkamlash",
+    muscles: 'Abs · Obliques',
+    description: 'Strengthens the core muscles',
     keywords: ['press', 'situp', 'sit-up', 'crunch', 'qorin', 'пресс'],
-    formTips: [
-      "Tizzalar bukilgan, oyoqlar yerda mahkam tursin",
-      "Qo'llar ko'krakda kesishtirilgan (bo'yin orqasida emas!)",
-      "Faqat qorin mushagi bilan ko'taring, bo'yin bilan tortmang",
-      "Sekin tushib keling — bu ham mashq"
-    ]
+    formTips: []
   },
   {
     id: 'burpee',
@@ -55,15 +41,10 @@ export const EXERCISES: Exercise[] = [
     emoji: '⚡',
     target: 20,
     color: '#8b5cf6',
-    muscles: "Butun tana · Yurak-tomir",
-    description: "Eng samarali to'liq tana mashqi",
+    muscles: 'Full body · Cardio',
+    description: 'The most effective full-body exercise',
     keywords: ['burpee', 'берпи'],
-    formTips: [
-      "Tik turing → cho'kishib yoting → push-up qiling → oyoqlarni torting → sakrang",
-      "Har bir bosqichda to'liq harakat qiling",
-      "Agar qiyin bo'lsa, sakrash qismini o'tkazib keting",
-      "1 ta burpee = taxminan 5 oddiy mashqqa teng"
-    ]
+    formTips: []
   },
   {
     id: 'jumpjack',
@@ -71,15 +52,10 @@ export const EXERCISES: Exercise[] = [
     emoji: '🎯',
     target: 60,
     color: '#0ea5e9',
-    muscles: "Isitish · Chidamlilik",
-    description: "Mukammal isitish mashqi",
+    muscles: 'Warm-up · Endurance',
+    description: 'The perfect warm-up exercise',
     keywords: ['jumping jack', 'jumpjack', 'isitish', 'прыжки'],
-    formTips: [
-      "Sakraganda oyoqlar keng ochilsin, qo'llar bosh ustida qo'shilsin",
-      "Qo'nishda tizzalar bir oz bukilgan bo'lsin",
-      "Bir xil ritmda bajaring",
-      "Isitish uchun mashqdan oldin ham qiling"
-    ]
+    formTips: []
   },
   {
     id: 'lunge',
@@ -87,15 +63,10 @@ export const EXERCISES: Exercise[] = [
     emoji: '🦶',
     target: 40,
     color: '#ec4899',
-    muscles: "Son · Dumba · Muvozanat",
-    description: "Muvozanat va kuch uchun",
+    muscles: 'Thighs · Glutes · Balance',
+    description: 'For balance and strength',
     keywords: ['lunge', 'выпад'],
-    formTips: [
-      "Bir oyoq oldinga katta qadam tashlang",
-      "Old tizza 90° burchak, yer bilan parallel",
-      "Orqa tizza yerga tegmaydi — to'xting biroz yuqorida",
-      "40 = 20 ta har oyoqdan"
-    ]
+    formTips: []
   },
   {
     id: 'plank',
@@ -104,15 +75,10 @@ export const EXERCISES: Exercise[] = [
     target: 60,
     unit: 'sek',
     color: '#14b8a6',
-    muscles: "Yadro (core) · Bel · Yelka",
-    description: "Statik mashq — yadro kuchini oshiradi",
+    muscles: 'Core · Back · Shoulders',
+    description: 'Static exercise — builds core strength',
     keywords: ['plank', 'planka', 'планка'],
-    formTips: [
-      "Tirsak va oyoq uchi yerda, tana to'g'ri chiziq",
-      "Dumba ko'tarilmasin, qorin mushaki qisilib tursin",
-      "Nafas tekis va chuqur bo'lsin",
-      "Boshida 20-30 sek qiling, asta-sekin oshiring"
-    ]
+    formTips: []
   }
 ];
 
@@ -133,3 +99,28 @@ export const EXERCISE_MAP: Record<ExerciseId, Exercise> = EXERCISES.reduce(
   (acc, ex) => ({ ...acc, [ex.id]: ex }),
   {} as Record<ExerciseId, Exercise>
 );
+
+// ─────────────────────────────────────────
+// i18n helpers — get translated exercise display strings
+// ─────────────────────────────────────────
+
+export function getExerciseName(t: TFunction, id: ExerciseId): string {
+  return t(`exercise.names.${id}`);
+}
+
+export function getExerciseMuscles(t: TFunction, id: ExerciseId): string {
+  return t(`exercise.details.${id}.muscles`);
+}
+
+export function getExerciseDescription(t: TFunction, id: ExerciseId): string {
+  return t(`exercise.details.${id}.description`);
+}
+
+export function getExerciseFormTips(t: TFunction, id: ExerciseId): string[] {
+  const tips = t(`exercise.details.${id}.tips`, { returnObjects: true });
+  return Array.isArray(tips) ? (tips as string[]) : [];
+}
+
+export function getExerciseUnit(t: TFunction, ex: Exercise): string {
+  return ex.unit === 'sek' ? t('exercise.units.seconds') : t('exercise.units.reps');
+}

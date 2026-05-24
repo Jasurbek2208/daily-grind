@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Pencil, Trophy } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/userStore';
 import { useLayoutContext } from '@/components/layout/AppLayout';
 import { ACHIEVEMENT_CATEGORIES, type AchievementCategory } from '@/config/achievements';
@@ -12,6 +13,7 @@ import { EditProfileDialog } from '@/components/profile/EditProfileDialog';
 import { useUIStore } from '@/store/uiStore';
 
 export function Profile() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const profile = useUserStore((s) => s.profile)!;
   const updateProfile = useUserStore((s) => s.update);
@@ -55,12 +57,12 @@ export function Profile() {
             onClick={() => navigate(-1)}
             className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
             style={{ background: 'var(--dim)' }}
-            aria-label="Orqaga"
+            aria-label={t('common.back')}
           >
             <ChevronLeft size={20} />
           </button>
           <div className="flex-1 min-w-0">
-            <div className="font-display text-base leading-none">Profil</div>
+            <div className="font-display text-base leading-none">{t('profile.title')}</div>
             <div className="text-[10px] mt-0.5 text-faint">@{profile.handle}</div>
           </div>
           <Button
@@ -69,7 +71,7 @@ export function Profile() {
             onClick={() => setEditOpen(true)}
             leftIcon={<Pencil size={14} />}
           >
-            Tahrirlash
+            {t('profile.edit')}
           </Button>
         </div>
       </header>
@@ -106,25 +108,22 @@ export function Profile() {
               size={170}
             />
             <div className="text-xs text-faint mt-3 text-center">
-              Keyingi darajagacha:{' '}
-              <b style={{ color: 'var(--primary)' }}>
-                {achievements.xpForNextLevel - achievements.xpInLevel} XP
-              </b>
+              {t('profile.nextLevel', { xp: achievements.xpForNextLevel - achievements.xpInLevel })}
             </div>
           </div>
 
           {/* Body stats */}
           <div className="grid grid-cols-3 gap-2">
-            <StatTile label="Vazn"  value={`${profile.weight}`}  unit="kg" />
-            <StatTile label="Bo'y"  value={`${profile.height}`}  unit="sm" />
-            <StatTile label="Yosh"  value={profile.age ? String(profile.age) : '—'} unit="yosh" />
+            <StatTile label={t('profile.bodyStats.weight')}  value={`${profile.weight}`}  unit={t('common.kg')} />
+            <StatTile label={t('profile.bodyStats.height')}  value={`${profile.height}`}  unit={t('common.cm')} />
+            <StatTile label={t('profile.bodyStats.age')}     value={profile.age ? String(profile.age) : '—'} unit={t('onboarding.age').toLowerCase()} />
           </div>
 
           {/* Achievements section */}
           <div className="flex items-end justify-between pt-2">
             <div className="flex items-center gap-2">
               <Trophy size={18} className="text-primary" />
-              <div className="section-label">Yutuqlar</div>
+              <div className="section-label">{t('profile.achievements.title')}</div>
             </div>
             <div className="text-xs text-faint">
               <b style={{ color: 'var(--primary)' }}>{unlockedCount}</b> / {totalCount}
@@ -136,7 +135,7 @@ export function Profile() {
             <CategoryChip
               active={category === 'all'}
               onClick={() => setCategory('all')}
-              label="Hammasi"
+              label={t('profile.achievements.categories.all')}
               emoji="🏆"
             />
             {ACHIEVEMENT_CATEGORIES.map((c) => (
@@ -144,7 +143,7 @@ export function Profile() {
                 key={c.id}
                 active={category === c.id}
                 onClick={() => setCategory(c.id)}
-                label={c.label}
+                label={t(`profile.achievements.categories.${c.id}`)}
                 emoji={c.emoji}
               />
             ))}
@@ -166,7 +165,7 @@ export function Profile() {
         profile={profile}
         onSave={async (updates) => {
           await updateProfile(updates);
-          pushToast({ message: 'Saqlandi', type: 'success' });
+          pushToast({ message: t('toast.saved'), type: 'success' });
         }}
       />
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 interface SpinnerProps {
@@ -8,6 +9,7 @@ interface SpinnerProps {
 }
 
 export function Spinner({ size = 'md', fullscreen, label, className }: SpinnerProps) {
+  const { t } = useTranslation();
   const sizes = {
     sm: 'w-4 h-4 border-2',
     md: 'w-7 h-7 border-[3px]',
@@ -24,7 +26,7 @@ export function Spinner({ size = 'md', fullscreen, label, className }: SpinnerPr
       )}
       style={{ color: 'var(--primary)' }}
       role="status"
-      aria-label="Yuklanmoqda"
+      aria-label={t('common.loading')}
     />
   );
 

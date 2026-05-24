@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MoreVertical, UserMinus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Friendship } from '@/types';
 import { otherUserInfo, removeFriend } from '@/lib/friends';
 import { Avatar } from '@/components/ui/Avatar';
@@ -12,19 +13,20 @@ interface Props {
 }
 
 export function FriendCard({ friendship, myUid }: Props) {
+  const { t } = useTranslation();
   const info = otherUserInfo(friendship, myUid);
   const [menuOpen, setMenuOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
   const pushToast = useUIStore((s) => s.pushToast);
 
   async function handleRemove() {
-    if (!confirm(`${info.name}ni do'stlardan o'chirasizmi?`)) return;
+    if (!confirm(t('friends.remove_confirm', { name: info.name }))) return;
     setRemoving(true);
     try {
       await removeFriend(friendship.id);
-      pushToast({ message: "Do'st o'chirildi", type: 'info' });
+      pushToast({ message: t('toast.friend_removed'), type: 'info' });
     } catch (err) {
-      pushToast({ message: 'Xato', type: 'error' });
+      pushToast({ message: t('common.error'), type: 'error' });
       setRemoving(false);
     }
   }
@@ -48,7 +50,7 @@ export function FriendCard({ friendship, myUid }: Props) {
           disabled={removing}
           className="w-9 h-9 rounded-lg flex items-center justify-center active:scale-90 transition-transform"
           style={{ background: 'var(--card-elev)', color: 'var(--text-faint)' }}
-          aria-label="Boshqarish"
+          aria-label={t('common.edit')}
         >
           <MoreVertical size={16} />
         </button>
@@ -78,7 +80,7 @@ export function FriendCard({ friendship, myUid }: Props) {
                 style={{ color: '#ef4444' }}
               >
                 <UserMinus size={14} />
-                O'chirish
+                {t('common.delete')}
               </button>
             </motion.div>
           </>

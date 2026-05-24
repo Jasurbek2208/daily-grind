@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Confetti } from '@/components/exercises/Confetti';
+import { getAchievementTitle, getAchievementDescription } from '@/config/achievements';
 import type { AchievementStatus } from '@/lib/achievements';
 
 interface Props {
@@ -8,13 +10,13 @@ interface Props {
 }
 
 export function AchievementUnlockCelebration({ status, onClose }: Props) {
+  const { t } = useTranslation();
   const open = status !== null;
 
   return (
     <AnimatePresence>
       {open && status && (
         <>
-          {/* <Confetti count={50} duration={3000} /> */}
           <Confetti count={50} />
 
           <motion.div
@@ -53,11 +55,11 @@ export function AchievementUnlockCelebration({ status, onClose }: Props) {
               transition={{ delay: 0.4 }}
             >
               <div className="text-[10px] font-bold uppercase tracking-widest text-primary mb-1">
-                Yangi yutuq!
+                {t('achievement.newUnlock')}
               </div>
-              <div className="font-display text-3xl mb-2">{status.def.title}</div>
+              <div className="font-display text-3xl mb-2">{getAchievementTitle(t, status.def.id)}</div>
               <div className="text-sm mb-4" style={{ color: 'var(--text-dim)' }}>
-                {status.def.description}
+                {getAchievementDescription(t, status.def.id)}
               </div>
 
               <div
@@ -67,7 +69,7 @@ export function AchievementUnlockCelebration({ status, onClose }: Props) {
                   color: '#000'
                 }}
               >
-                +{status.def.xp} XP
+                {t('achievement.xpBonus', { xp: status.def.xp })}
               </div>
             </motion.div>
 
@@ -83,7 +85,7 @@ export function AchievementUnlockCelebration({ status, onClose }: Props) {
                 border: '1.5px solid var(--border)'
               }}
             >
-              Davom etish
+              {t('profile.achievements.continueCta')}
             </motion.button>
           </motion.div>
         </>

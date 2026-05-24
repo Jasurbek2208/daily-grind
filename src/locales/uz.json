@@ -1,0 +1,778 @@
+{
+  "common": {
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "delete": "O'chirish",
+    "add": "Qo'shish",
+    "edit": "Tahrirlash",
+    "loading": "Yuklanmoqda...",
+    "error": "Xato",
+    "retry": "Qayta urinish",
+    "confirm": "Tasdiqlash",
+    "back": "Orqaga",
+    "next": "Keyingisi",
+    "done": "Bajarildi",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "search": "Qidirish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi!",
+    "reset": "Tozalash",
+    "submit": "Yuborish",
+    "optional": "Ixtiyoriy",
+    "later": "Keyinroq",
+    "continue": "Davom etish",
+    "skip": "O'tkazib yuborish",
+    "share": "Ulashish",
+    "total": "Jami",
+    "daily": "Kunlik",
+    "weekly": "Haftalik",
+    "monthly": "Oylik",
+    "days": "kun",
+    "reps": "ta",
+    "grams": "g",
+    "kg": "kg",
+    "cm": "sm",
+    "kcal": "kcal",
+    "perDay": "kunda",
+    "remaining": "qoldi",
+    "completed": "bajarildi",
+    "notFound": "Topilmadi",
+    "xp": "XP",
+    "hello": "Salom",
+    "friend": "do'st",
+    "themeToggle": "Mavzu o'zgartirish",
+    "saveError": "Saqlash xatosi",
+    "permissionDenied": "Ruxsat berilmadi",
+    "welcome": "Xush kelibsiz!",
+    "today": "Bugun",
+    "best": "Eng yaxshi",
+    "record": "Rekord"
+  },
+  "nav": {
+    "today": "Bugun",
+    "history": "Tarix",
+    "stats": "Statistika",
+    "nutrition": "Ovqat",
+    "friends": "Do'stlar"
+  },
+  "auth": {
+    "signIn": "Google bilan kirish",
+    "welcome": "Daily Grind'ga xush kelibsiz",
+    "tagline": "Kunlik odatlar. Natijalarni kuzatish. Izchillik.",
+    "tagline2": "Doimiy kichik harakat — katta natija.",
+    "features": {
+      "title": "Nima taklif etamiz",
+      "streak": "Kunlik streak kuzatish",
+      "ai": "Sizning tilingizdagi AI murabbiy",
+      "friends": "Do'stlar bilan raqobat",
+      "offline": "Internet bo'lmasa ham ishlaydi",
+      "exercises": "7 ta mashq · har kuni",
+      "stats": "Aqlli statistika va tahlil",
+      "protein": "Protein kuzatuv",
+      "reminders": "Eslatma va offline rejim"
+    },
+    "signing_in": "Kirilmoqda...",
+    "dataSecure": "Ma'lumotlaringiz xavfsiz saqlanadi."
+  },
+  "onboarding": {
+    "title": "Profilingizni sozlang",
+    "subtitle": "Maqsadlaringizni shaxsiylashtiramiz",
+    "greeting": "Salom {{name}}!",
+    "intro": "Birinchi marta kelganga o'xshaysiz. Profilni to'ldiring.",
+    "name": "Ismingiz",
+    "namePlaceholder": "Jasur",
+    "weight": "Og'irlik",
+    "weightPlaceholder": "58",
+    "height": "Bo'y",
+    "heightPlaceholder": "179",
+    "age": "Yosh",
+    "ageOptional": "Yosh (ixtiyoriy)",
+    "agePlaceholder": "25",
+    "goalLabel": "Maqsadingiz",
+    "goal": "Maqsad",
+    "goals": {
+      "general": "Umumiy sog'lik",
+      "generalDesc": "Doimiy harakat, sog'lom hayot",
+      "strength": "Kuch ortishi",
+      "strengthDesc": "Mushak hajmi va kuchni oshirish",
+      "endurance": "Chidamlilik",
+      "enduranceDesc": "Yurak-tomir va o'sib boruvchi chidam",
+      "weight_loss": "Ozish",
+      "weight_lossDesc": "Yog' yoqish, vazn kamaytirish"
+    },
+    "weightHint": "Protein miqdorini hisoblash uchun",
+    "ageHint": "Ixtiyoriy",
+    "start": "Boshlash",
+    "startEmoji": "Boshlash 🚀",
+    "step": "{{current}}/{{total}} qadam",
+    "errors": {
+      "nameRequired": "Ismingizni kiriting",
+      "weightRange": "Og'irlikni 30–300 kg oralig'ida kiriting",
+      "heightRange": "Bo'yni 100–250 cm oralig'ida kiriting",
+      "ageRange": "Yoshni 10–100 oralig'ida kiriting"
+    }
+  },
+  "today": {
+    "title": "Bugun",
+    "subtitle": "{{day}} · {{reps}} ta bajarildi",
+    "greeting": "Salom, {{name}}",
+    "streakCard": {
+      "current": "Joriy streak",
+      "best": "Rekord streak",
+      "days": "{{count}} kun"
+    },
+    "summary": {
+      "progress": "{{done}} ta / {{total}} ta mashq",
+      "totalReps": "Bugun {{count}} ta",
+      "keepGoing": "Davom eting!",
+      "almostThere": "Deyarli yetib keldingiz!",
+      "greatJob": "Zo'r bajardingiz!",
+      "halfwayThere": "Yarmi tayyor!",
+      "justStarted": "Boshladingiz!",
+      "perfect": "Mukammal kun! 🎉"
+    },
+    "exercise": {
+      "done": "BAJARILDI",
+      "target": "Maqsad: {{target}}",
+      "formTips": "Texnika maslahatlari",
+      "customInput": "O'z miqdoringiz",
+      "addReps": "Mashq qo'shish"
+    },
+    "celebration": {
+      "title": "Kun bajarildi!",
+      "streak": "🔥 {{count}} kunlik streak",
+      "totalReps": "{{count}} ta mashq"
+    },
+    "note": "Bugun uchun eslatma",
+    "guide": "Qo'llanma",
+    "tip": "Maslahat:",
+    "tipBody": "+1 tugmasini bosib turing — tez qo'shadi. Texnikani ko'rish uchun \"To'g'ri texnika\" tugmasini bosing."
+  },
+  "history": {
+    "title": "Tarix",
+    "subtitle": "O'tgan kunlardagi mashqlaringiz",
+    "streak": {
+      "current": "Joriy streak",
+      "best": "Rekord streak",
+      "last28": "28 kun: {{done}}/28",
+      "label": "Streak",
+      "days": "KUN"
+    },
+    "heatmap": {
+      "title": "28 kunlik xarita",
+      "subtitle": "Quyuq rang = ko'p mashq",
+      "total": "{{count}} ta mashq",
+      "less": "Kam",
+      "more": "Ko'p"
+    },
+    "lastDays": "Oxirgi 7 kun",
+    "today": "Bugun",
+    "noActivity": "Mashq yo'q",
+    "dayLabel": "{{day}}-kun",
+    "totalShort": "jami",
+    "dayDetail": {
+      "total": "{{count}} ta mashq",
+      "completed": "BAJARILDI",
+      "noActivity": "Bu kuni hech narsa qilinmadi",
+      "note": "Eslatma"
+    },
+    "hint": "Kunlarni bosib batafsil ma'lumotni ko'rishingiz mumkin"
+  },
+  "stats": {
+    "title": "Statistika",
+    "subtitle": "Batafsil tahlil va trendlar",
+    "overview": {
+      "streak": "Streak",
+      "streakUnit": "kun",
+      "bestStreak": "Rekord streak",
+      "completionRate": "Muvaffaqiyat",
+      "activeDays": "Aktiv kun"
+    },
+    "totalReps": {
+      "label": "Jami bajarilgan",
+      "sublabel": "ta · oxirgi 90 kun"
+    },
+    "trend": {
+      "title": "Trend",
+      "subtitle": "Kunlik jami mashq soni",
+      "selector": {
+        "week": "7k",
+        "twoWeeks": "14k",
+        "month": "30k"
+      }
+    },
+    "insights": {
+      "title": "Aqlli tahlil",
+      "welcome": { "title": "Boshlash vaqti", "body": "Hali ma'lumot yo'q. Bugun birinchi mashqni boshlang!" },
+      "bestExercise": { "title": "Eng kuchli mashqingiz", "body": "**{{name}}** — {{rate}}% muvaffaqiyat" },
+      "worstExercise": { "title": "E'tibor bering", "body": "**{{name}}** ko'proq mashq talab qiladi ({{rate}}%)" },
+      "trendUp": { "title": "Ko'tarilish trendi", "body": "O'tgan haftaga nisbatan **+{{change}}%** ko'proq mashq! Zo'r ish!" },
+      "trendDown": { "title": "Pasayish", "body": "O'tgan haftaga nisbatan **{{change}}%** kam. Biroz ko'proq harakat kerak." },
+      "trendStable": { "title": "Barqaror sur'at", "body": "O'tgan hafta bilan deyarli bir xil sur'at — yaxshi davom etmoqdasiz." },
+      "streakBig": { "title": "Ajoyib streak", "body": "**{{streak}} kunlik** streak! Siz haqiqiy g'olibsiz." },
+      "streakMed": { "title": "Bir hafta streak", "body": "**{{streak}} kunlik** streak — qoyilman! Davom eting!" },
+      "streakSmall": { "title": "Streak", "body": "**{{streak}} kunlik** streak — boshlangan yo'lda davom eting!" },
+      "bestDow": { "title": "Eng faol kun", "body": "**{{day}}** kunlari ko'proq mashq qilasiz" },
+      "milestone": { "title": "Keyingi milestone", "body": "**{{target}}-hafta** milestone ga taxminan **{{weeks}} hafta** qoldi" }
+    },
+    "perExercise": {
+      "title": "Mashqlar bo'yicha",
+      "subtitle": "14 kunlik dinamika",
+      "best": "Best: {{value}}",
+      "totalReps": "jami: {{value}}"
+    },
+    "weekComparison": {
+      "title": "4 haftalik solishtirma",
+      "subtitle": "Har haftaning jami soni",
+      "labels": {
+        "threeWeeksAgo": "3 hafta oldin",
+        "twoWeeksAgo": "2 hafta oldin",
+        "lastWeek": "O'tgan hafta",
+        "thisWeek": "Bu hafta"
+      }
+    },
+    "dayOfWeek": {
+      "title": "Hafta kunlari bo'yicha",
+      "subtitle": "Qaysi kun ko'p mashq qilasiz"
+    },
+    "days": {
+      "mon": "Du",
+      "tue": "Se",
+      "wed": "Cho",
+      "thu": "Pay",
+      "fri": "Ju",
+      "sat": "Sha",
+      "sun": "Yak"
+    },
+    "noData": "Hali ma'lumot to'planmadi"
+  },
+  "nutrition": {
+    "title": "Ovqat",
+    "subtitle": "Kunlik makro va protein iste'moli",
+    "reset": "Tozalash",
+    "macro": {
+      "protein": "Protein",
+      "carbs": "Uglevod",
+      "fat": "Yog'",
+      "calories": "Kaloriya",
+      "goal": "Maqsad: {{value}}{{unit}}/kun",
+      "remaining": "Qoldi: {{value}}{{unit}}",
+      "completed": "✓ Bajarildi"
+    },
+    "trend": {
+      "title": "7 kunlik protein",
+      "target": "Maqsad: {{value}}g/kun"
+    },
+    "log": {
+      "title": "Bugungi jurnal",
+      "entries": "{{count}} ta ovqat",
+      "empty": "Hali ovqat qo'shilmagan",
+      "emptyHint": "Quyidagi pickerdan tanlang"
+    },
+    "picker": {
+      "title": "Ovqat tanlash",
+      "search": "Qidirish...",
+      "notFound": "Topilmadi. \"Maxsus ovqat\" qo'shing.",
+      "addCustom": "Maxsus ovqat qo'shish"
+    },
+    "categories": {
+      "all": "Hammasi",
+      "meat": "Go'sht",
+      "dairy": "Sutli",
+      "plant": "O'simlik",
+      "grain": "Don",
+      "supplement": "Qo'shimcha"
+    },
+    "custom": {
+      "title": "Maxsus ovqat",
+      "subtitle": "Qo'shish",
+      "name": "Ovqat nomi",
+      "namePlaceholder": "Masalan: Osh, Manti, Norin...",
+      "protein": "Protein",
+      "calories": "Kaloriya",
+      "caloriesHint": "Bo'sh qoldirsangiz hisoblab beriladi",
+      "carbs": "Uglevod",
+      "fat": "Yog'",
+      "add": "Qo'shish"
+    },
+    "quickAdd": {
+      "title": "Tezkor qo'shish",
+      "hint": "Ovqat nomi noma'lum bo'lsa, protein gramini to'g'ridan-to'g'ri qo'shing"
+    },
+    "infoCard": {
+      "title": "Maslahat",
+      "formula": "Protein: {{weight}}kg × {{multiplier}} = {{target}}g/kun",
+      "tdee": "Sizning TDEE ≈ {{kcal}} kcal/kun ({{goal}} maqsadi)",
+      "change": "Multiplikatorni Sozlamalarda o'zgartiring"
+    },
+    "reset_confirm": "Bugungi barcha ovqat yozuvlarini o'chirishni tasdiqlaysizmi?"
+  },
+  "friends": {
+    "title": "Do'stlar",
+    "subtitle_none": "Do'stlar bilan birga mashq qiling",
+    "subtitle": "{{count}} ta do'st · siz #{{rank}}",
+    "add": "Qo'shish",
+    "tabs": {
+      "leaderboard": "Reyting",
+      "friends": "Do'stlar",
+      "activity": "Yangiliklar"
+    },
+    "leaderboard": {
+      "sortStreak": "Streak",
+      "sortReps": "Reps",
+      "sortDays": "Tugagan",
+      "empty": "Hali do'stlar yo'q",
+      "emptyHint": "Do'stlar qo'shing va birgalikda raqobatlashing",
+      "you": "Siz",
+      "metricStreak": "{{value}} kun",
+      "metricReps": "{{value}} ta",
+      "metricDays": "{{value}} kun"
+    },
+    "list": {
+      "title": "Do'stlar ({{count}})",
+      "empty": "Hali do'stlar yo'q",
+      "incoming": "Kelgan so'rovlar ({{count}})",
+      "outgoing": "Yuborilgan so'rovlar ({{count}})",
+      "myHandle": "Sizning handle:",
+      "copyHandle": "Nusxalash",
+      "pending": "⏳ Javob kutilmoqda",
+      "addFirst": "Birinchi do'stni qo'shing"
+    },
+    "request": {
+      "accept": "Qabul qilish",
+      "reject": "Rad etish",
+      "cancel": "Bekor qilish",
+      "accepted": "{{name}} bilan do'st bo'ldingiz! 🤝",
+      "sent": "{{name}}'ga so'rov yuborildi",
+      "removed": "Do'st o'chirildi"
+    },
+    "addDialog": {
+      "title": "Do'st qo'shish",
+      "subtitle": "Yangi do'st",
+      "description": "Do'stingizning @handle'ini kiriting (Settings'da ko'rishi mumkin)",
+      "placeholder": "@handle",
+      "search": "Qidirish",
+      "notFound": "Foydalanuvchi topilmadi",
+      "notFoundHint": "Handle to'g'ri ekanligini tekshiring",
+      "send": "So'rov yuborish",
+      "sent": "Yuborildi!",
+      "searchError": "Qidiruv xatosi"
+    },
+    "activity": {
+      "title": "So'nggi yangiliklar",
+      "empty": "Hozircha yangilik yo'q",
+      "emptyHint": "Do'stlaringiz mashq qilganda bu yerda ko'rinadi",
+      "types": {
+        "completed_day": "kunni yakunladi ({{totalReps}} ta)",
+        "streak_milestone": "{{streak}} kunlik streak'ga yetdi!",
+        "personal_record": "yangi rekord: {{exerciseId}} — {{recordValue}}",
+        "level_up": "{{level}}-darajaga ko'tarildi",
+        "achievement_unlocked": "yangi yutuq oldi"
+      }
+    },
+    "remove_confirm": "{{name}}ni do'stlardan o'chirasizmi?"
+  },
+  "coach": {
+    "title": "AI Murabbiy",
+    "subtitle_active": "DeepSeek · faol",
+    "subtitle_nokey": "Kalit kerak",
+    "clear": "Tozalash",
+    "clear_confirm": "Barcha xabarlarni o'chirishni tasdiqlaysizmi?",
+    "activate": "✨ AI Murabbiyni faollashtirish",
+    "placeholder": "So'rang yoki '20 ta pushup qildim' deb yozing...",
+    "suggestions": {
+      "title": "Quyidagilardan birini sinab ko'ring",
+      "prompts": {
+        "log": "20 ta otjimaniya qildim",
+        "progress": "Bugun qanchaga yetib bordim?",
+        "food": "2 ta tuxum yedim",
+        "form": "Push-up texnikasini tushuntiring",
+        "advice": "Qanday qilib zo'r natija olish mumkin?"
+      }
+    },
+    "keyDialog": {
+      "title": "DeepSeek kaliti",
+      "subtitle": "AI Murabbiyni faollashtirish",
+      "steps": {
+        "1": "platform.deepseek.com saytida ro'yxatdan o'ting",
+        "2": "API Keys bo'limiga kiring",
+        "3": "\"Create new API key\" tugmasini bosing",
+        "4": "Olingan kalitni shu yerga joylashtiring"
+      },
+      "openSite": "DeepSeek saytiga o'tish",
+      "keyLabel": "API kaliti",
+      "keyPlaceholder": "sk-...",
+      "privacy": "Kalit faqat sizning qurilmangizda saqlanadi. Hech qachon serverga yuborilmaydi.",
+      "saveAndVerify": "Tekshirish va saqlash",
+      "invalidKey": "Kalit noto'g'ri",
+      "failedKey": "Kalit ishlamadi. Tekshirib ko'ring.",
+      "networkError": "Tekshirish xatosi. Internetni tekshiring.",
+      "activated": "AI Murabbiy faollashtirildi! ✨"
+    },
+    "errors": {
+      "noKey": "AI kalit sozlanmagan. Sozlamalardan kalit qo'shing.",
+      "invalidKey": "API kalit noto'g'ri (401)",
+      "noCredit": "Hisobda mablag' yetarli emas",
+      "rateLimited": "So'rovlar limiti oshib ketdi. Biroz keyin urinib ko'ring.",
+      "network": "Ulanish xatosi. Internetni tekshiring."
+    },
+    "settings": {
+      "label": "AI Murabbiy",
+      "active": "DeepSeek kaliti faollashgan",
+      "inactive": "Kalit kerak",
+      "remove": "O'chirish",
+      "configure": "Sozlash",
+      "remove_confirm": "Kalitni o'chirib tashlaysizmi?"
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "edit": "Tahrirlash",
+    "level": "Level",
+    "nextLevel": "Keyingi darajagacha: {{xp}} XP",
+    "bodyStats": {
+      "weight": "Vazn",
+      "height": "Bo'y",
+      "age": "Yosh"
+    },
+    "achievements": {
+      "title": "Yutuqlar",
+      "count": "{{done}} / {{total}}",
+      "categories": {
+        "all": "Hammasi",
+        "streak": "Streak",
+        "reps": "Reps",
+        "days": "Kunlar",
+        "exercise": "Mashqlar",
+        "social": "Do'stlar",
+        "misc": "Boshqa"
+      },
+      "unlocked": "✓ {{date}}",
+      "newUnlock": "Yangi yutuq!",
+      "continueCta": "Davom etish"
+    },
+    "editDialog": {
+      "title": "Profilni tahrirlash",
+      "name": "Ism",
+      "goal": "Maqsad",
+      "avatar": {
+        "upload": "Rasm yuklash",
+        "change": "Rasmni o'zgartirish",
+        "remove": "O'chirish",
+        "hint": "JPG yoki PNG · avtomatik 256px gacha siqiladi",
+        "errorType": "Iltimos, rasm faylini tanlang",
+        "errorSize": "Rasm juda katta (maksimum 8 MB)",
+        "errorGeneric": "Rasmni qayta ishlab bo'lmadi"
+      }
+    }
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "subtitle": "Profil va ilova parametrlari",
+    "sections": {
+      "profile": "Profil",
+      "body": "Tana ko'rsatkichlari",
+      "protein": "Protein maqsad",
+      "proteinHint": "Tana og'irligi bo'yicha kunlik protein",
+      "theme": "Mavzu",
+      "language": "Til",
+      "notifications": "Eslatmalar",
+      "ai": "AI Murabbiy",
+      "guide": "Qo'llanma",
+      "account": "Hisob"
+    },
+    "protein": {
+      "multiplier": "Multiplikator",
+      "unit": "g/kg",
+      "dailyTarget": "Kunlik maqsad:",
+      "labels": {
+        "low": "umumiy",
+        "mid": "mashq",
+        "high": "bodybuilding"
+      },
+      "formula": "{{weight}}kg × {{mult}} = {{target}}g/kun"
+    },
+    "theme": {
+      "dark": "Tun",
+      "light": "Kun",
+      "auto": "Auto"
+    },
+    "notifications": {
+      "toggle": "Eslatma",
+      "hint": "Har kuni belgilangan vaqtda eslatma",
+      "timeLabel": "Eslatma vaqti",
+      "warning": "Eslatma faqat ilova brauzerda ochiq bo'lganda yoki PWA sifatida o'rnatilgan bo'lsa ishlaydi.",
+      "unsupported": "Brauzeringiz bildirishnomalarni qo'llab-quvvatlamaydi.",
+      "blocked": "Bildirishnomalar bloklangan. Brauzer sozlamalaridan ruxsat bering.",
+      "enabled": "Eslatmalar yoqildi 🔔",
+      "disabled": "Eslatmalar o'chirildi",
+      "denied": "Ruxsat berilmadi"
+    },
+    "guide": {
+      "label": "Qo'llanma",
+      "hint": "Foydalanish, jadval, FAQ"
+    },
+    "coming_soon": "Tez orada",
+    "language_switcher": {
+      "label": "Til",
+      "current": "{{lang}}",
+      "choose": "Tilni tanlang"
+    },
+    "signOut": "Hisobdan chiqish",
+    "signOut_confirm": "Hisobdan chiqishni tasdiqlaysizmi?",
+    "version": "Daily Grind v{{version}}"
+  },
+  "guide": {
+    "title": "Qo'llanma",
+    "subtitle": "Ilovadan foydalanish",
+    "sections": {
+      "what": {
+        "title": "Daily Grind nima?",
+        "content": "Har kunlik tana og'irligi mashqlari uchun odat treker. Har kuni mashq qiling, streak yig'ing va vaqt o'tishi bilan jismoniy holatingizni yaxshilang — sport zali kerak emas."
+      },
+      "schedule": {
+        "title": "100/100/100 Reja",
+        "content": "Standart maqsad: kuniga 100 ta pushup, 100 ta squat, 100 ta sit-up. Bularni kun davomida bo'lib bajarsangiz bo'ladi."
+      },
+      "form": {
+        "title": "To'g'ri texnika",
+        "content": "Sifat miqdorni yengadi. Mashq kartasidagi ℹ tugmasini bosib texnika maslahatlarini ko'ring."
+      },
+      "exercises": {
+        "title": "Mashqlar ro'yxati"
+      },
+      "faq": {
+        "title": "FAQ"
+      }
+    }
+  },
+  "exercise": {
+    "names": {
+      "pushup": "Push-up",
+      "squat": "Squat",
+      "situp": "Sit-up",
+      "burpee": "Burpee",
+      "jumpjack": "Jumping Jack",
+      "lunge": "Lunge",
+      "plank": "Plank"
+    },
+    "units": {
+      "reps": "ta",
+      "seconds": "sek"
+    },
+    "muscles": {
+      "chest": "Ko'krak",
+      "shoulders": "Yelka",
+      "triceps": "Tritseps",
+      "core": "Markaz",
+      "quads": "Son",
+      "glutes": "Dumba",
+      "hamstrings": "Son orqasi",
+      "calves": "Boldir",
+      "abs": "Press",
+      "fullbody": "Butun tana",
+      "cardio": "Kardio",
+      "hip_flexors": "Tos bo'g'imi"
+    },
+    "details": {
+      "pushup": {
+        "muscles": "Ko'krak · Yelka · Qo'llar",
+        "description": "Ko'krak, yelka va qo'l muskullari uchun eng yaxshi mashq",
+        "tips": [
+          "Qo'llar yelkadan bir oz keng bo'lsin",
+          "Tana tepadan pastga to'g'ri chiziq bo'lsin (dumba ko'tarilmasin)",
+          "Ko'krak yerga tegay deb tushsin, tirsaklar 45° burchak",
+          "Nafas: pastga tushganda oling, ko'tarilganda chiqaring"
+        ]
+      },
+      "squat": {
+        "muscles": "Son · Dumba · Buzoq",
+        "description": "Pastki tana muskullari uchun asosiy mashq",
+        "tips": [
+          "Oyoqlar yelka kengligida, tizzalar barmoqlar yo'nalishida",
+          "Orqa to'g'ri — oldinga egilmang",
+          "Son yerga parallel kelgunicha o'tiring",
+          "Ko'tarilganda tovonlarga bosing, barmoqlarga emas"
+        ]
+      },
+      "situp": {
+        "muscles": "Qorin · Yon mushaklar",
+        "description": "Qorin mushaklarini mustahkamlash",
+        "tips": [
+          "Tizzalar bukilgan, oyoqlar yerda mahkam tursin",
+          "Qo'llar ko'krakda kesishtirilgan (bo'yin orqasida emas!)",
+          "Faqat qorin mushagi bilan ko'taring, bo'yin bilan tortmang",
+          "Sekin tushib keling — bu ham mashq"
+        ]
+      },
+      "burpee": {
+        "muscles": "Butun tana · Yurak-tomir",
+        "description": "Eng samarali to'liq tana mashqi",
+        "tips": [
+          "Tik turing → cho'kishib yoting → push-up qiling → oyoqlarni torting → sakrang",
+          "Har bir bosqichda to'liq harakat qiling",
+          "Agar qiyin bo'lsa, sakrash qismini o'tkazib keting",
+          "1 ta burpee = taxminan 5 oddiy mashqqa teng"
+        ]
+      },
+      "jumpjack": {
+        "muscles": "Isitish · Chidamlilik",
+        "description": "Mukammal isitish mashqi",
+        "tips": [
+          "Sakraganda oyoqlar keng ochilsin, qo'llar bosh ustida qo'shilsin",
+          "Qo'nishda tizzalar bir oz bukilgan bo'lsin",
+          "Bir xil ritmda bajaring",
+          "Isitish uchun mashqdan oldin ham qiling"
+        ]
+      },
+      "lunge": {
+        "muscles": "Son · Dumba · Muvozanat",
+        "description": "Muvozanat va kuch uchun",
+        "tips": [
+          "Bir oyoq oldinga katta qadam tashlang",
+          "Old tizza 90° burchak, yer bilan parallel",
+          "Orqa tizza yerga tegmaydi — to'xting biroz yuqorida",
+          "40 = 20 ta har oyoqdan"
+        ]
+      },
+      "plank": {
+        "muscles": "Yadro (core) · Bel · Yelka",
+        "description": "Statik mashq — yadro kuchini oshiradi",
+        "tips": [
+          "Tirsak va oyoq uchi yerda, tana to'g'ri chiziq",
+          "Dumba ko'tarilmasin, qorin mushaki qisilib tursin",
+          "Nafas tekis va chuqur bo'lsin",
+          "Boshida 20-30 sek qiling, asta-sekin oshiring"
+        ]
+      }
+    }
+  },
+  "food": {
+    "names": {
+      "egg": "Tuxum",
+      "egg_white": "Tuxum oqsili",
+      "chicken": "Tovuq ko'kragi",
+      "chicken_thigh": "Tovuq qovurg'a",
+      "beef": "Mol go'shti",
+      "lamb": "Qo'y go'shti",
+      "salmon": "Losos baliq",
+      "tuna": "Tuna (konserva)",
+      "yogurt": "Qatiq",
+      "milk": "Sut",
+      "tvorog": "Tvorog",
+      "cheese": "Pishloq",
+      "beans": "Lobiya (pishgan)",
+      "lentil": "Yasmiq",
+      "chickpea": "No'xat",
+      "tofu": "Tofu",
+      "peanut": "Yer yong'oq",
+      "almond": "Bodom",
+      "rice": "Guruch (pishgan)",
+      "bread": "Non (1 burda)",
+      "oats": "Suli (quruq)",
+      "protein": "Protein (1 scoop)",
+      "mass": "Mass gainer"
+    },
+    "servings": {
+      "piece_1": "1 ta",
+      "g_100": "100g",
+      "g_50": "50g",
+      "g_30": "30g",
+      "g_200": "200g",
+      "ml_200": "200ml"
+    }
+  },
+  "achievement": {
+    "categories": {
+      "streak": "Streak",
+      "reps": "Jami mashq",
+      "days": "Tugatilgan kunlar",
+      "exercise": "Mashq yutuqlari",
+      "social": "Ijtimoiy",
+      "misc": "Boshqa"
+    },
+    "items": {
+      "streak_3": { "title": "Boshlanish", "desc": "3 kun ketma-ket" },
+      "streak_7": { "title": "Bir hafta!", "desc": "7 kun streak" },
+      "streak_14": { "title": "Ikki hafta", "desc": "14 kun ketma-ket" },
+      "streak_30": { "title": "Oy chempioni", "desc": "30 kun ketma-ket" },
+      "streak_100": { "title": "Afsona", "desc": "100 kun ketma-ket" },
+      "reps_1k": { "title": "1K club", "desc": "1,000 ta mashq" },
+      "reps_5k": { "title": "5K beast", "desc": "5,000 ta mashq" },
+      "reps_10k": { "title": "Ten thousand", "desc": "10,000 ta mashq" },
+      "reps_50k": { "title": "50K monster", "desc": "50,000 ta mashq" },
+      "day_1": { "title": "Birinchi qadam", "desc": "Birinchi tugatilgan kun" },
+      "day_10": { "title": "Davomli", "desc": "10 ta tugatilgan kun" },
+      "day_30": { "title": "Bir oylik", "desc": "30 ta tugatilgan kun" },
+      "day_100": { "title": "100 club", "desc": "100 ta tugatilgan kun" },
+      "pushup_100": { "title": "Push-up 100", "desc": "100 ta pushup bir kunda" },
+      "pushup_200": { "title": "Push-up 200", "desc": "200 ta pushup bir kunda" },
+      "squat_100": { "title": "Squat 100", "desc": "100 ta squat bir kunda" },
+      "situp_100": { "title": "Sit-up 100", "desc": "100 ta sit-up bir kunda" },
+      "all_seven": { "title": "Yetti yulduz", "desc": "Bir kunda 7 ta mashq" },
+      "first_friend": { "title": "Birinchi do'st", "desc": "Birinchi do'st qo'shildi" },
+      "friends_5": { "title": "Jamoa", "desc": "5 ta do'st" },
+      "custom_food": { "title": "Oshpaz", "desc": "Maxsus ovqat qo'shildi" }
+    },
+    "newUnlock": "Yangi yutuq!",
+    "xpBonus": "+{{xp}} XP"
+  },
+  "pwa": {
+    "install": {
+      "title": "Ilovani o'rnating",
+      "subtitle": "Tezroq ishlaydi, offline rejimda ham mavjud",
+      "installNow": "Hozir o'rnatish",
+      "later": "Keyinroq"
+    },
+    "update": {
+      "title": "Yangi versiya tayyor",
+      "subtitle": "Yangilash uchun bosing",
+      "apply": "Yangilash"
+    },
+    "ios": {
+      "title": "Ilovani o'rnating",
+      "subtitle": "iPhone/iPad uchun",
+      "steps": {
+        "1": "Pastdagi",
+        "1b": "tugmasini bosing",
+        "2": "\"Add to Home Screen\" ni tanlang",
+        "3": "\"Add\" tugmasini bosib tasdiqlang"
+      },
+      "tip": "💡 O'rnatilgan keyin offline ham ishlaydi"
+    }
+  },
+  "toast": {
+    "saved": "Saqlandi",
+    "deleted": "O'chirildi",
+    "error": "Xato yuz berdi",
+    "copied": "@{{handle}} nusxalandi",
+    "installed": "Ilova o'rnatildi! 📲",
+    "food_added": "{{name}} qo'shildi",
+    "food_removed": "{{name}} o'chirildi",
+    "food_reset": "Reset qilindi",
+    "friend_accepted": "{{name}} bilan do'st bo'ldingiz! 🤝",
+    "request_sent": "{{name}}'ga so'rov yuborildi ✉️",
+    "friend_removed": "Do'st o'chirildi",
+    "reminder_on": "Eslatmalar yoqildi 🔔",
+    "reminder_off": "Eslatmalar o'chirildi",
+    "permission_denied": "Bildirishnomalar bloklangan. Brauzer sozlamalaridan ruxsat bering.",
+    "key_removed": "Kalit o'chirildi",
+    "day_deleted": "Kun o'chirildi",
+    "stats_synced": "Statistika yangilandi"
+  },
+  "language": {
+    "picker": {
+      "title": "Xush kelibsiz",
+      "subtitle": "Tilni tanlang",
+      "continue": "Davom etish"
+    }
+  },
+  "time": {
+    "now": "hozir",
+    "minutesAgo": "{{count}} daqiqa oldin",
+    "hoursAgo": "{{count}} soat oldin",
+    "daysAgo": "{{count}} kun oldin"
+  }
+}

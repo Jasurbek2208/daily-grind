@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Exercise } from '@/types';
 import { clamp } from '@/lib/utils';
 import { vibrate } from '@/hooks/useLongPress';
+import { getExerciseName, getExerciseMuscles, getExerciseUnit } from '@/config/exercises';
 import { Confetti } from './Confetti';
 import { FormTipsPanel } from './FormTipsPanel';
 import { CustomRepInput } from './CustomRepInput';
@@ -19,6 +21,7 @@ interface Props {
 }
 
 export function ExerciseCard({ exercise, currentValue, onAdd, index = 0 }: Props) {
+  const { t } = useTranslation();
   const [tipsOpen, setTipsOpen] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
   const [confettiKey, setConfettiKey] = useState<number | null>(null);
@@ -83,9 +86,9 @@ export function ExerciseCard({ exercise, currentValue, onAdd, index = 0 }: Props
         </motion.span>
         <div className="flex-1 min-w-0">
           <div className="font-display text-xl tracking-wide leading-none">
-            {exercise.name}
+            {getExerciseName(t, exercise.id)}
           </div>
-          <div className="text-xs text-faint mt-1 truncate">{exercise.muscles}</div>
+          <div className="text-xs text-faint mt-1 truncate">{getExerciseMuscles(t, exercise.id)}</div>
         </div>
         <AnimatePresence>
           {done && (
@@ -98,7 +101,7 @@ export function ExerciseCard({ exercise, currentValue, onAdd, index = 0 }: Props
               style={{ background: exercise.color, color: '#000' }}
             >
               <Check size={11} strokeWidth={3} />
-              BAJARILDI
+              {t('today.exercise.done')}
             </motion.span>
           )}
         </AnimatePresence>
@@ -119,7 +122,7 @@ export function ExerciseCard({ exercise, currentValue, onAdd, index = 0 }: Props
               {currentValue}
             </motion.span>
             <span className="text-faint text-sm ml-1">
-              / {exercise.target} {exercise.unit || 'ta'}
+              / {exercise.target} {getExerciseUnit(t, exercise)}
             </span>
           </div>
           <span
@@ -151,10 +154,10 @@ export function ExerciseCard({ exercise, currentValue, onAdd, index = 0 }: Props
         {!done && (
           <div className="flex justify-between text-[11px] mt-1.5">
             <span className="text-faint">
-              Bajarildi: <b style={{ color: exercise.color }}>{currentValue}</b>
+              {t('common.completed')}: <b style={{ color: exercise.color }}>{currentValue}</b>
             </span>
             <span className="text-faint">
-              Qoldi: <b style={{ color: 'var(--text-dim)' }}>{remaining}</b> {exercise.unit || 'ta'}
+              {t('common.remaining')}: <b style={{ color: 'var(--text-dim)' }}>{remaining}</b> {getExerciseUnit(t, exercise)}
             </span>
           </div>
         )}

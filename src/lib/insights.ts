@@ -1,5 +1,5 @@
 import { subDays } from 'date-fns';
-import { EXERCISES } from '@/config/exercises';
+import { EXERCISES, getExerciseName } from '@/config/exercises';
 import type { DayLog, Insight, UserProfile } from '@/types';
 import {
   calculateStreak,
@@ -8,6 +8,7 @@ import {
   dayOfWeekDistribution
 } from './stats';
 import { toDateKey, fullDay, lastNDays } from './dates';
+import i18n from './i18n';
 
 /**
  * Generate prioritized insights from the user's logs.
@@ -17,6 +18,7 @@ export function generateInsights(
   logs: Record<string, DayLog>,
   _profile: UserProfile
 ): Insight[] {
+  const t = i18n.t.bind(i18n);
   const insights: Insight[] = [];
   const dates = Object.keys(logs).sort();
 
@@ -25,8 +27,8 @@ export function generateInsights(
       {
         id: 'welcome',
         icon: '💪',
-        title: 'Boshlash vaqti',
-        body: "Hali ma'lumot yo'q. Bugun birinchi mashqni boshlang!",
+        title: t('stats.insights.welcome.title'),
+        body: t('stats.insights.welcome.body'),
         priority: 100,
         tone: 'neutral'
       }
@@ -47,8 +49,11 @@ export function generateInsights(
     insights.push({
       id: 'best_exercise',
       icon: best.ex.emoji,
-      title: 'Eng kuchli mashqingiz',
-      body: `**${best.ex.name}** — ${Math.round(best.rate * 100)}% muvaffaqiyat`,
+      title: t('stats.insights.bestExercise.title'),
+      body: t('stats.insights.bestExercise.body', {
+        name: getExerciseName(t, best.ex.id),
+        rate: Math.round(best.rate * 100)
+      }),
       priority: 80,
       tone: 'positive'
     });
@@ -58,8 +63,11 @@ export function generateInsights(
       insights.push({
         id: 'worst_exercise',
         icon: '⚠️',
-        title: "E'tibor bering",
-        body: `**${worst.ex.name}** ko'proq mashq talab qiladi (${Math.round(worst.rate * 100)}%)`,
+        title: t('stats.insights.worstExercise.title'),
+        body: t('stats.insights.worstExercise.body', {
+          name: getExerciseName(t, worst.ex.id),
+          rate: Math.round(worst.rate * 100)
+        }),
         priority: 70,
         tone: 'warning'
       });
@@ -78,8 +86,8 @@ export function generateInsights(
       insights.push({
         id: 'trend_up',
         icon: '📈',
-        title: "Ko'tarilish trendi",
-        body: `O'tgan haftaga nisbatan **+${change}%** ko'proq mashq! Zo'r ish!`,
+        title: t('stats.insights.trendUp.title'),
+        body: t('stats.insights.trendUp.body', { change }),
         priority: 75,
         tone: 'positive'
       });
@@ -87,8 +95,8 @@ export function generateInsights(
       insights.push({
         id: 'trend_down',
         icon: '📉',
-        title: 'Pasayish',
-        body: `O'tgan haftaga nisbatan **${change}%** kam. Biroz ko'proq harakat kerak.`,
+        title: t('stats.insights.trendDown.title'),
+        body: t('stats.insights.trendDown.body', { change }),
         priority: 65,
         tone: 'warning'
       });
@@ -96,8 +104,8 @@ export function generateInsights(
       insights.push({
         id: 'trend_stable',
         icon: '📊',
-        title: 'Barqaror sur\'at',
-        body: `O'tgan hafta bilan deyarli bir xil sur'at — yaxshi davom etmoqdasiz.`,
+        title: t('stats.insights.trendStable.title'),
+        body: t('stats.insights.trendStable.body'),
         priority: 40,
         tone: 'neutral'
       });
@@ -110,8 +118,8 @@ export function generateInsights(
     insights.push({
       id: 'streak_big',
       icon: '🏆',
-      title: 'Ajoyib streak',
-      body: `**${streak} kunlik** streak! Siz haqiqiy g'olibsiz.`,
+      title: t('stats.insights.streakBig.title'),
+      body: t('stats.insights.streakBig.body', { streak }),
       priority: 95,
       tone: 'celebrate'
     });
@@ -119,8 +127,8 @@ export function generateInsights(
     insights.push({
       id: 'streak_med',
       icon: '🔥',
-      title: 'Bir hafta streak',
-      body: `**${streak} kunlik** streak — qoyilman! Davom eting!`,
+      title: t('stats.insights.streakMed.title'),
+      body: t('stats.insights.streakMed.body', { streak }),
       priority: 85,
       tone: 'celebrate'
     });
@@ -128,8 +136,8 @@ export function generateInsights(
     insights.push({
       id: 'streak_small',
       icon: '🔥',
-      title: 'Streak',
-      body: `**${streak} kunlik** streak — boshlangan yo'lda davom eting!`,
+      title: t('stats.insights.streakSmall.title'),
+      body: t('stats.insights.streakSmall.body', { streak }),
       priority: 60,
       tone: 'positive'
     });
@@ -139,13 +147,12 @@ export function generateInsights(
   const { bestDow, counts, averages } = dayOfWeekDistribution(logs);
   if ((counts[bestDow] ?? 0) > 1 && (averages[bestDow] ?? 0) > 0) {
     const tempDate = new Date();
-    // Move tempDate to the bestDow this week
     tempDate.setDate(tempDate.getDate() - tempDate.getDay() + bestDow);
     insights.push({
       id: 'best_dow',
       icon: '📅',
-      title: 'Eng faol kun',
-      body: `**${fullDay(tempDate)}** kunlari ko'proq mashq qilasiz`,
+      title: t('stats.insights.bestDow.title'),
+      body: t('stats.insights.bestDow.body', { day: fullDay(tempDate) }),
       priority: 45,
       tone: 'neutral'
     });
@@ -162,8 +169,11 @@ export function generateInsights(
     insights.push({
       id: 'next_milestone',
       icon: '🎯',
-      title: 'Keyingi milestone',
-      body: `**${nextMilestone}-hafta** milestone ga taxminan **${weeksLeft} hafta** qoldi`,
+      title: t('stats.insights.milestone.title'),
+      body: t('stats.insights.milestone.body', {
+        target: nextMilestone,
+        weeks: weeksLeft
+      }),
       priority: 30,
       tone: 'neutral'
     });

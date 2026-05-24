@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Confetti } from './Confetti';
 import { Button } from '@/components/ui/Button';
 
@@ -12,6 +13,8 @@ interface Props {
 }
 
 export function DayCompletionCelebration({ open, onClose, streak, totalReps }: Props) {
+  const { t } = useTranslation();
+
   return (
     <AnimatePresence>
       {open && (
@@ -58,12 +61,11 @@ export function DayCompletionCelebration({ open, onClose, streak, totalReps }: P
             </motion.div>
 
             <div className="font-display text-5xl text-primary tracking-wider leading-none mb-2">
-              KUN TUGADI!
+              {t('today.celebration.title')}
             </div>
 
             <p className="text-sm text-dim leading-relaxed mb-5">
-              Barcha asosiy mashqlarni bajardingiz.<br />
-              Bu juda zo'r! Tananingiz va miyangiz sizdan minnatdor.
+              {t('today.summary.perfect')}
             </p>
 
             <div
@@ -78,19 +80,19 @@ export function DayCompletionCelebration({ open, onClose, streak, totalReps }: P
                 >
                   {streak + 1}
                 </div>
-                <div className="text-[10px] text-faint mt-1">Streak (kun)</div>
+                <div className="text-[10px] text-faint mt-1">{t('history.streak.label')} ({t('common.days')})</div>
               </div>
               <div>
                 <div className="text-xl mb-1">💪</div>
                 <div className="font-display text-3xl leading-none text-primary">
                   {totalReps}
                 </div>
-                <div className="text-[10px] text-faint mt-1">Bugun bajardingiz</div>
+                <div className="text-[10px] text-faint mt-1">{t('today.celebration.totalReps', { count: totalReps })}</div>
               </div>
             </div>
 
             <Button onClick={onClose} size="lg" fullWidth>
-              Davom etamiz! 🚀
+              {t('common.continue')} 🚀
             </Button>
           </motion.div>
         </motion.div>

@@ -1,4 +1,5 @@
 import { Trophy } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { LeaderboardEntry } from '@/types';
 import type { LeaderboardSort } from '@/hooks/useLeaderboard';
 import { Avatar } from '@/components/ui/Avatar';
@@ -11,12 +12,6 @@ interface Props {
   onSortChange: (sort: LeaderboardSort) => void;
 }
 
-const SORTS: { id: LeaderboardSort; label: string; emoji: string }[] = [
-  { id: 'streak',        label: 'Streak',     emoji: '🔥' },
-  { id: 'totalReps',     label: 'Reps',       emoji: '💪' },
-  { id: 'completedDays', label: 'Tugagan',    emoji: '✅' }
-];
-
 const RANK_STYLES = [
   { bg: 'linear-gradient(135deg, #fbbf24, #f59e0b)', color: '#000', label: '🥇' },
   { bg: 'linear-gradient(135deg, #d1d5db, #9ca3af)', color: '#000', label: '🥈' },
@@ -24,6 +19,14 @@ const RANK_STYLES = [
 ];
 
 export function LeaderboardList({ entries, myUid, sortBy, onSortChange }: Props) {
+  const { t } = useTranslation();
+
+  const sorts: { id: LeaderboardSort; label: string; emoji: string }[] = [
+    { id: 'streak',        label: t('friends.leaderboard.sortStreak'), emoji: '🔥' },
+    { id: 'totalReps',     label: t('friends.leaderboard.sortReps'),   emoji: '💪' },
+    { id: 'completedDays', label: t('friends.leaderboard.sortDays'),   emoji: '✅' }
+  ];
+
   if (entries.length === 0) {
     return (
       <div
@@ -31,9 +34,9 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange }: Props)
         style={{ color: 'var(--text-faint)' }}
       >
         <Trophy size={32} className="mx-auto mb-2 opacity-50" />
-        <div className="text-sm font-bold mb-1">Hali do'stlar yo'q</div>
+        <div className="text-sm font-bold mb-1">{t('friends.leaderboard.empty')}</div>
         <div className="text-xs">
-          Do'stlar qo'shing va birgalikda raqobatlashing
+          {t('friends.leaderboard.emptyHint')}
         </div>
       </div>
     );
@@ -46,7 +49,7 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange }: Props)
         className="flex items-center gap-1 p-1 rounded-xl mb-3"
         style={{ background: 'var(--dim)' }}
       >
-        {SORTS.map((s) => (
+        {sorts.map((s) => (
           <button
             key={s.id}
             onClick={() => onSortChange(s.id)}
@@ -67,12 +70,16 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange }: Props)
         {entries.map((entry) => {
           const isMe = entry.uid === myUid;
           const rankStyle = entry.rank <= 3 ? RANK_STYLES[entry.rank - 1] : null;
-          const metric =
+          const metricValue =
             sortBy === 'streak'
-              ? `${entry.streak} kun`
+              ? entry.streak
               : sortBy === 'totalReps'
-                ? `${formatNumber(entry.totalReps)}`
-                : `${entry.completedDays} kun`;
+                ? entry.totalReps
+                : entry.completedDays;
+          const metricUnit =
+            sortBy === 'streak' || sortBy === 'completedDays'
+              ? t('common.days')
+              : t('common.reps');
           const metricEmoji =
             sortBy === 'streak' ? '🔥' : sortBy === 'totalReps' ? '💪' : '✅';
 
@@ -110,7 +117,7 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange }: Props)
                       className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full"
                       style={{ background: 'var(--primary)', color: '#000' }}
                     >
-                      Siz
+                      {t('friends.leaderboard.you')}
                     </span>
                   )}
                 </div>
@@ -128,10 +135,10 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange }: Props)
                   className="font-display text-xl leading-none"
                   style={{ color: rankStyle ? '#f59e0b' : 'var(--primary)' }}
                 >
-                  {metric.split(' ')[0]}
+                  {formatNumber(metricValue)}
                 </div>
                 <div className="text-[10px] text-faint mt-0.5">
-                  {metricEmoji} {metric.split(' ')[1] || sortBy}
+                  {metricEmoji} {metricUnit}
                 </div>
               </div>
             </div>

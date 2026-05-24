@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { UserPlus, Trophy, Users, Newspaper } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
 import { useFriends } from '@/hooks/useFriends';
@@ -17,13 +18,8 @@ import { ActivityItem } from '@/components/friends/ActivityItem';
 
 type Tab = 'leaderboard' | 'friends' | 'activity';
 
-const TABS: { id: Tab; label: string; Icon: typeof Trophy }[] = [
-  { id: 'leaderboard', label: 'Reyting',     Icon: Trophy },
-  { id: 'friends',     label: "Do'stlar",    Icon: Users },
-  { id: 'activity',    label: 'Yangiliklar', Icon: Newspaper }
-];
-
 export function Friends() {
+  const { t } = useTranslation();
   const myUid = useAuthStore((s) => s.user?.uid ?? null);
   const myProfile = useUserStore((s) => s.profile);
   const friends = useFriends(myUid);
@@ -34,14 +30,24 @@ export function Friends() {
   const lb = useLeaderboard(myProfile, friends.friendUids, sortBy);
   const feed = useActivityFeed(myUid, friends.friendUids);
 
+  const tabsList: { id: Tab; label: string; Icon: typeof Trophy }[] = [
+    { id: 'leaderboard', label: t('friends.tabs.leaderboard'), Icon: Trophy },
+    { id: 'friends',     label: t('friends.tabs.friends'),     Icon: Users },
+    { id: 'activity',    label: t('friends.tabs.activity'),    Icon: Newspaper }
+  ];
+
   return (
     <>
       <ScreenContainer
-        title="Do'stlar"
+        title={t('friends.title')}
         subtitle={
           friends.accepted.length === 0
-            ? "Do'stlar bilan birga mashq qiling"
-            : `${friends.accepted.length} ta do'st · siz #${lb.myRank ?? '?'}`
+            ? t('friends.subtitle_none')
+            : t('friends.subtitle', {
+                count: friends.accepted.length,
+                plural: friends.accepted.length === 1 ? '' : '',
+                rank: lb.myRank ?? '?'
+              })
         }
         action={
           <Button
@@ -49,7 +55,7 @@ export function Friends() {
             onClick={() => setAddOpen(true)}
             leftIcon={<UserPlus size={14} />}
           >
-            Qo'shish
+            {t('friends.add')}
           </Button>
         }
       >
@@ -58,24 +64,23 @@ export function Friends() {
           className="flex items-center gap-1 p-1 rounded-xl"
           style={{ background: 'var(--card)' }}
         >
-          {TABS.map((t) => {
-            const active = tab === t.id;
-            // Show badge for incoming requests on Friends tab
-            const badge = t.id === 'friends' && friends.incomingRequests.length > 0
+          {tabsList.map((tabItem) => {
+            const active = tab === tabItem.id;
+            const badge = tabItem.id === 'friends' && friends.incomingRequests.length > 0
               ? friends.incomingRequests.length
               : null;
             return (
               <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
+                key={tabItem.id}
+                onClick={() => setTab(tabItem.id)}
                 className="flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all relative"
                 style={{
                   background: active ? 'var(--primary)' : 'transparent',
                   color: active ? '#000' : 'var(--text-faint)'
                 }}
               >
-                <t.Icon size={14} />
-                {t.label}
+                <tabItem.Icon size={14} />
+                {tabItem.label}
                 {badge !== null && (
                   <span
                     className="absolute top-1 right-1 min-w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center px-1"
@@ -115,13 +120,12 @@ export function Friends() {
                   }}
                 >
                   <div className="text-3xl mb-2">🤝</div>
-                  <div className="font-bold mb-2">Do'st qo'shing!</div>
+                  <div className="font-bold mb-2">{t('friends.list.addFirst')}</div>
                   <p className="text-xs leading-relaxed mb-4" style={{ color: 'var(--text-dim)' }}>
-                    Birga mashq qilish ko'proq motivatsiya beradi.
-                    Do'stingizning <b>handle</b>'ini so'rang va qo'shing.
+                    {t('friends.leaderboard.emptyHint')}
                   </p>
                   <Button onClick={() => setAddOpen(true)} leftIcon={<UserPlus size={16} />}>
-                    Birinchi do'stni qo'shing
+                    {t('friends.list.addFirst')}
                   </Button>
                 </div>
               )}
@@ -141,7 +145,7 @@ export function Friends() {
               {friends.incomingRequests.length > 0 && (
                 <div className="card p-4">
                   <div className="section-label mb-3">
-                    ✉️ Kelgan so'rovlar ({friends.incomingRequests.length})
+                    ✉️ {t('friends.list.incoming', { count: friends.incomingRequests.length })}
                   </div>
                   <div className="space-y-2">
                     <AnimatePresence>
@@ -161,7 +165,7 @@ export function Friends() {
               {/* Friends list */}
               <div className="card p-4">
                 <div className="section-label mb-3">
-                  👥 Do'stlar ({friends.accepted.length})
+                  👥 {t('friends.list.title', { count: friends.accepted.length })}
                 </div>
                 {friends.loading ? (
                   <div className="flex justify-center py-6">
@@ -173,7 +177,7 @@ export function Friends() {
                     style={{ background: 'var(--dim)', color: 'var(--text-faint)' }}
                   >
                     <div className="text-3xl mb-2">🤷</div>
-                    <div className="text-sm">Hali do'stlar yo'q</div>
+                    <div className="text-sm">{t('friends.list.empty')}</div>
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -190,7 +194,7 @@ export function Friends() {
               {friends.outgoingRequests.length > 0 && (
                 <div className="card p-4">
                   <div className="section-label mb-3">
-                    📤 Yuborilgan so'rovlar ({friends.outgoingRequests.length})
+                    📤 {t('friends.list.outgoing', { count: friends.outgoingRequests.length })}
                   </div>
                   <div className="space-y-2">
                     <AnimatePresence>
@@ -214,7 +218,7 @@ export function Friends() {
               >
                 <div className="text-2xl">🔗</div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs text-faint">Sizning handle:</div>
+                  <div className="text-xs text-faint">{t('friends.list.myHandle')}</div>
                   <div className="font-mono font-bold text-sm truncate">
                     @{myProfile?.handle}
                   </div>
@@ -228,7 +232,7 @@ export function Friends() {
                   className="px-3 h-9 rounded-lg text-xs font-bold active:scale-95"
                   style={{ background: 'var(--primary)', color: '#000' }}
                 >
-                  Nusxalash
+                  {t('friends.list.copyHandle')}
                 </button>
               </div>
             </motion.div>
@@ -244,7 +248,7 @@ export function Friends() {
               className="space-y-4"
             >
               <div className="card p-4">
-                <div className="section-label mb-3">📰 So'nggi yangiliklar</div>
+                <div className="section-label mb-3">📰 {t('friends.activity.title')}</div>
                 {feed.loading ? (
                   <div className="flex justify-center py-6">
                     <Spinner />
@@ -255,9 +259,9 @@ export function Friends() {
                     style={{ background: 'var(--dim)', color: 'var(--text-faint)' }}
                   >
                     <div className="text-3xl mb-2">📭</div>
-                    <div className="text-sm font-bold mb-1">Hozircha yangilik yo'q</div>
+                    <div className="text-sm font-bold mb-1">{t('friends.activity.empty')}</div>
                     <div className="text-xs">
-                      Do'stlaringiz mashq qilganda bu yerda ko'rinadi
+                      {t('friends.activity.emptyHint')}
                     </div>
                   </div>
                 ) : (

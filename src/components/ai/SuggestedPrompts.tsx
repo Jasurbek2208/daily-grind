@@ -1,39 +1,22 @@
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   onPick: (prompt: string) => void;
 }
 
-const PROMPTS = [
-  {
-    emoji: '💪',
-    title: '20 ta otjimaniya qildim',
-    desc: 'Mashqlarni tezda qo\'shing'
-  },
-  {
-    emoji: '📊',
-    title: 'Bugungi natijam qanday?',
-    desc: 'Statistikani so\'rang'
-  },
-  {
-    emoji: '🍳',
-    title: '2 ta tuxum yedim',
-    desc: 'Ovqatni log qiling'
-  },
-  {
-    emoji: '🧠',
-    title: 'Push-up texnikasini tushuntiring',
-    desc: 'To\'g\'ri shakl haqida so\'rang'
-  },
-  {
-    emoji: '🎯',
-    title: 'Maqsadimga qanday yetaman?',
-    desc: 'Maslahat so\'rang'
-  }
+const PROMPT_EMOJIS: { id: 'log' | 'progress' | 'food' | 'form' | 'advice'; emoji: string }[] = [
+  { id: 'log',      emoji: '💪' },
+  { id: 'progress', emoji: '📊' },
+  { id: 'food',     emoji: '🍳' },
+  { id: 'form',     emoji: '🧠' },
+  { id: 'advice',   emoji: '🎯' }
 ];
 
 export function SuggestedPrompts({ onPick }: Props) {
+  const { t } = useTranslation();
+
   return (
     <div className="space-y-4">
       <div className="text-center py-4">
@@ -49,34 +32,36 @@ export function SuggestedPrompts({ onPick }: Props) {
         >
           <Sparkles size={28} className="text-white" strokeWidth={2.5} />
         </motion.div>
-        <h2 className="font-display text-2xl tracking-wide mb-1">AI Murabbiy</h2>
+        <h2 className="font-display text-2xl tracking-wide mb-1">{t('coach.title')}</h2>
         <p className="text-xs" style={{ color: 'var(--text-faint)' }}>
-          O'zbek tilida so'rang yoki tezda log qiling
+          {t('coach.placeholder')}
         </p>
       </div>
 
       <div className="space-y-2">
-        <div className="section-label mb-2">💡 Quyidagilardan birini sinab ko'ring</div>
-        {PROMPTS.map((p, i) => (
-          <motion.button
-            key={p.title}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.05 }}
-            onClick={() => onPick(p.title)}
-            className="w-full text-left flex items-center gap-3 p-3 rounded-xl active:scale-[0.98] transition-transform"
-            style={{
-              background: 'var(--card)',
-              border: '1.5px solid var(--border)'
-            }}
-          >
-            <span className="text-xl shrink-0">{p.emoji}</span>
-            <div className="flex-1 min-w-0">
-              <div className="text-sm font-semibold truncate">{p.title}</div>
-              <div className="text-[10px] text-faint mt-0.5">{p.desc}</div>
-            </div>
-          </motion.button>
-        ))}
+        <div className="section-label mb-2">💡 {t('coach.suggestions.title')}</div>
+        {PROMPT_EMOJIS.map((p, i) => {
+          const title = t(`coach.suggestions.prompts.${p.id}`);
+          return (
+            <motion.button
+              key={p.id}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.05 }}
+              onClick={() => onPick(title)}
+              className="w-full text-left flex items-center gap-3 p-3 rounded-xl active:scale-[0.98] transition-transform"
+              style={{
+                background: 'var(--card)',
+                border: '1.5px solid var(--border)'
+              }}
+            >
+              <span className="text-xl shrink-0">{p.emoji}</span>
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-semibold truncate">{title}</div>
+              </div>
+            </motion.button>
+          );
+        })}
       </div>
     </div>
   );

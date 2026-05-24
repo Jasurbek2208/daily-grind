@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLayoutContext } from '@/components/layout/AppLayout';
 import { ScreenContainer } from '@/components/layout/ScreenContainer';
 import { TrendChart } from '@/components/charts/TrendChart';
 import { WeekComparisonChart } from '@/components/charts/WeekComparisonChart';
 import { DayOfWeekChart } from '@/components/charts/DayOfWeekChart';
 import { ExerciseSparkline } from '@/components/charts/ExerciseSparkline';
-import { EXERCISES } from '@/config/exercises';
+import { EXERCISES, getExerciseName } from '@/config/exercises';
 import { clamp, formatNumber } from '@/lib/utils';
 import { lastNDays } from '@/lib/dates';
 import type { Insight } from '@/types';
@@ -18,45 +19,48 @@ const INSIGHT_TONE: Record<string, { bg: string; color: string }> = {
 };
 
 export function Stats() {
+  const { t } = useTranslation();
   const { stats } = useLayoutContext();
   const [trendDays, setTrendDays] = useState<7 | 14 | 30>(30);
 
   // Per-exercise sparkline data (last 14 days)
   const sparklineDays = useMemo(() => lastNDays(14), []);
 
+  const trendLabels = { 7: t('stats.trend.selector.week'), 14: t('stats.trend.selector.twoWeeks'), 30: t('stats.trend.selector.month') } as const;
+
   return (
     <ScreenContainer
-      title="Statistika"
-      subtitle="Batafsil tahlil va trendlar"
+      title={t('stats.title')}
+      subtitle={t('stats.subtitle')}
     >
       {/* Overview cards */}
       <div className="grid grid-cols-2 gap-2.5">
-        <StatCard emoji="🔥" value={stats.currentStreak} label="Streak (kun)" color="#f59e0b" />
-        <StatCard emoji="⭐" value={stats.bestStreak} label="Rekord streak" color="var(--primary)" />
+        <StatCard emoji="🔥" value={stats.currentStreak} label={`${t('stats.overview.streak')} (${t('stats.overview.streakUnit')})`} color="#f59e0b" />
+        <StatCard emoji="⭐" value={stats.bestStreak} label={t('stats.overview.bestStreak')} color="var(--primary)" />
         <StatCard
           emoji="✅"
           value={`${Math.round(stats.completionRate * 100)}%`}
-          label="Muvaffaqiyat"
+          label={t('stats.overview.completionRate')}
           color="#3b82f6"
         />
-        <StatCard emoji="📆" value={stats.activeDays} label="Aktiv kun" color="#8b5cf6" />
+        <StatCard emoji="📆" value={stats.activeDays} label={t('stats.overview.activeDays')} color="#8b5cf6" />
       </div>
 
       {/* Total reps */}
       <div className="card p-5 text-center">
-        <div className="section-label mb-1">Jami bajarilgan</div>
+        <div className="section-label mb-1">{t('stats.totalReps.label')}</div>
         <div className="font-display text-5xl text-primary leading-none">
           {formatNumber(stats.totalReps)}
         </div>
-        <div className="text-xs text-faint mt-1">ta · oxirgi 90 kun</div>
+        <div className="text-xs text-faint mt-1">{t('stats.totalReps.sublabel')}</div>
       </div>
 
       {/* Trend chart with day selector */}
       <div className="card p-4">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <div className="section-label">📈 Trend</div>
-            <div className="text-xs text-faint mt-0.5">Kunlik jami mashq soni</div>
+            <div className="section-label">📈 {t('stats.trend.title')}</div>
+            <div className="text-xs text-faint mt-0.5">{t('stats.trend.subtitle')}</div>
           </div>
           <div
             className="flex items-center gap-1 p-1 rounded-lg"
@@ -72,7 +76,7 @@ export function Stats() {
                   color: trendDays === d ? '#000' : 'var(--text-faint)'
                 }}
               >
-                {d}k
+                {trendLabels[d]}
               </button>
             ))}
           </div>
@@ -83,7 +87,7 @@ export function Stats() {
       {/* Smart insights */}
       {stats.insights.length > 0 && (
         <div className="card p-4">
-          <div className="section-label mb-3">🧠 Aqlli tahlil</div>
+          <div className="section-label mb-3">🧠 {t('stats.insights.title')}</div>
           <div className="space-y-2">
             {stats.insights.slice(0, 5).map((ins) => (
               <InsightCard key={ins.id} insight={ins} />
@@ -94,8 +98,8 @@ export function Stats() {
 
       {/* Per-exercise breakdown with sparklines */}
       <div className="card p-4">
-        <div className="section-label mb-1">Mashqlar bo'yicha</div>
-        <div className="text-xs text-faint mb-4">14 kunlik dinamika</div>
+        <div className="section-label mb-1">{t('stats.perExercise.title')}</div>
+        <div className="text-xs text-faint mb-4">{t('stats.perExercise.subtitle')}</div>
         <div className="space-y-4">
           {EXERCISES.map((ex) => {
             const exStats = stats.perExercise[ex.id];
@@ -112,9 +116,9 @@ export function Stats() {
                   <span className="text-lg shrink-0">{ex.emoji}</span>
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-baseline">
-                      <span className="font-bold text-sm">{ex.name}</span>
+                      <span className="font-bold text-sm">{getExerciseName(t, ex.id)}</span>
                       <span className="text-xs text-faint">
-                        Best:{' '}
+                        {t('common.best')}:{' '}
                         <b style={{ color: ex.color }}>
                           {exStats.bestDay}
                         </b>{' '}
@@ -130,8 +134,8 @@ export function Stats() {
                   height={32}
                 />
                 <div className="flex justify-between text-[10px] mt-1.5" style={{ color: 'var(--text-faint)' }}>
-                  <span>jami: <b style={{ color: 'var(--text-dim)' }}>{formatNumber(exStats.totalReps)}</b></span>
-                  <span>{exStats.daysCompleted}/{exStats.daysActive} kun bajarildi</span>
+                  <span>{t('stats.perExercise.totalReps', { value: formatNumber(exStats.totalReps) })}</span>
+                  <span>{exStats.daysCompleted}/{exStats.daysActive} {t('common.days')} {t('common.completed')}</span>
                 </div>
               </div>
             );
@@ -141,15 +145,15 @@ export function Stats() {
 
       {/* Week comparison */}
       <div className="card p-4">
-        <div className="section-label mb-1">📊 4 haftalik solishtirma</div>
-        <div className="text-xs text-faint mb-3">Har haftaning jami soni</div>
+        <div className="section-label mb-1">📊 {t('stats.weekComparison.title')}</div>
+        <div className="text-xs text-faint mb-3">{t('stats.weekComparison.subtitle')}</div>
         <WeekComparisonChart logs={stats.logs} />
       </div>
 
       {/* Day of week distribution */}
       <div className="card p-4">
-        <div className="section-label mb-1">🌐 Hafta kunlari bo'yicha</div>
-        <div className="text-xs text-faint mb-3">Qaysi kun ko'p mashq qilasiz</div>
+        <div className="section-label mb-1">🌐 {t('stats.dayOfWeek.title')}</div>
+        <div className="text-xs text-faint mb-3">{t('stats.dayOfWeek.subtitle')}</div>
         <DayOfWeekChart logs={stats.logs} />
       </div>
     </ScreenContainer>

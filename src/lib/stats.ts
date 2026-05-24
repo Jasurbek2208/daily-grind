@@ -17,7 +17,7 @@ export function isDayCompleted(
   if (!log) return false;
   return required.every((id) => {
     const ex = EXERCISE_MAP[id];
-    return (log.exercises[id] ?? 0) >= ex.target;
+    return (log.exercises?.[id] ?? 0) >= ex.target;
   });
 }
 

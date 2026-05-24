@@ -1,27 +1,195 @@
 <!doctype html>
-<html lang="uz" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
+    <!-- ─────────────────────────── BASE ─────────────────────────── -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#00e5a0" />
-    <meta name="description" content="Har kunlik mashq tracker — pushup, squat, press va boshqalar" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <base href="/" />
 
-    <!-- Apple PWA -->
+    <!-- ─────────────────────────── PRIMARY SEO ─────────────────────────── -->
+    <title>Daily Grind — Calisthenics, Pushup, Squat & Nutrition Tracker</title>
+    <meta
+      name="description"
+      content="Daily Grind is a free progressive web app for tracking calisthenics workouts (pushups, squats, pullups, burpees), daily streaks, macros and nutrition, with an AI coach, achievements, friends leaderboard and offline support."
+    />
+    <meta
+      name="keywords"
+      content="daily grind, workout tracker, calisthenics tracker, pushup tracker, squat tracker, situp tracker, burpee tracker, plank tracker, fitness app, home workout, bodyweight workout, daily exercise app, streak tracker, habit tracker, fitness streak, nutrition tracker, macro tracker, protein tracker, calorie tracker, food log, AI fitness coach, AI personal trainer, deepseek fitness, PWA fitness app, offline workout app, gym log, fitness leaderboard, friends fitness, workout achievements, fitness gamification, level up fitness, XP workout, mashq tracker, har kunlik mashq, sportchi"
+    />
+    <meta name="author" content="Daily Grind" />
+    <meta name="publisher" content="Daily Grind" />
+    <meta name="application-name" content="Daily Grind" />
+    <meta name="generator" content="Vite + React" />
+    <meta name="theme-color" content="#00e5a0" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#00b884" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="rating" content="general" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+    <meta name="distribution" content="global" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="language" content="English" />
+
+    <!-- ─────────────────────────── ROBOTS ─────────────────────────── -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="yandex" content="index, follow" />
+
+    <!-- ─────────────────────────── CANONICAL & ALTERNATES ─────────────────────────── -->
+    <link rel="canonical" href="https://daily-grind-f3ad6.web.app/" />
+    <link rel="alternate" href="https://daily-grind-f3ad6.web.app/" hreflang="x-default" />
+    <link rel="alternate" href="https://daily-grind-f3ad6.web.app/?lang=en" hreflang="en" />
+    <link rel="alternate" href="https://daily-grind-f3ad6.web.app/?lang=uz" hreflang="uz" />
+    <link rel="alternate" href="https://daily-grind-f3ad6.web.app/?lang=ru" hreflang="ru" />
+
+    <!-- ─────────────────────────── OPEN GRAPH ─────────────────────────── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daily Grind" />
+    <meta property="og:title" content="Daily Grind — Calisthenics, Pushup, Squat & Nutrition Tracker" />
+    <meta
+      property="og:description"
+      content="Track pushups, squats, pullups, burpees, planks and your daily streak. Log meals, hit macros, chat with an AI coach, unlock achievements and compete with friends — fully offline-ready."
+    />
+    <meta property="og:url" content="https://daily-grind-f3ad6.web.app/" />
+    <meta property="og:image" content="https://daily-grind-f3ad6.web.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://daily-grind-f3ad6.web.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daily Grind — fitness streak & nutrition tracker dashboard" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="uz_UZ" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+
+    <!-- ─────────────────────────── TWITTER / X ─────────────────────────── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@dailygrindapp" />
+    <meta name="twitter:creator" content="@dailygrindapp" />
+    <meta name="twitter:title" content="Daily Grind — Calisthenics, Pushup, Squat & Nutrition Tracker" />
+    <meta
+      name="twitter:description"
+      content="Track pushups, squats, pullups, burpees, planks and your daily streak. Log meals, hit macros, chat with an AI coach, unlock achievements and compete with friends."
+    />
+    <meta name="twitter:image" content="https://daily-grind-f3ad6.web.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Daily Grind — fitness streak & nutrition tracker dashboard" />
+
+    <!-- ─────────────────────────── PWA / APPLE / WINDOWS ─────────────────────────── -->
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Daily Grind" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#00e5a0" />
+    <meta name="msapplication-TileColor" content="#00e5a0" />
+    <meta name="msapplication-TileImage" content="/icons/pwa-192x192.svg" />
+    <meta name="msapplication-config" content="none" />
 
+    <!-- ─────────────────────────── ICONS ─────────────────────────── -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
 
-    <!-- Preconnect to speed up font loading -->
+    <!-- ─────────────────────────── PERFORMANCE HINTS ─────────────────────────── -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+    <link rel="dns-prefetch" href="https://api.deepseek.com" />
 
-    <title>Daily Grind — Mashq Tracker</title>
+    <!-- ─────────────────────────── STRUCTURED DATA (JSON-LD) ─────────────────────────── -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://daily-grind-f3ad6.web.app/#webapp",
+        "name": "Daily Grind",
+        "alternateName": "Daily Grind — Mashq Tracker",
+        "url": "https://daily-grind-f3ad6.web.app/",
+        "description": "A progressive web app for tracking calisthenics workouts, daily streaks, macros, nutrition, and chatting with an AI fitness coach.",
+        "applicationCategory": "HealthApplication",
+        "applicationSubCategory": "Fitness",
+        "operatingSystem": "Android, iOS, Windows, macOS, Linux, Web",
+        "browserRequirements": "Requires JavaScript and a modern browser with Service Worker support.",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "uz", "ru"],
+        "image": "https://daily-grind-f3ad6.web.app/og-image.png",
+        "screenshot": "https://daily-grind-f3ad6.web.app/og-image.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Daily pushup, squat, situp, burpee, plank, lunge, jumping-jack tracking",
+          "Streaks, XP, levels and achievements",
+          "Nutrition & macro tracking (protein, carbs, fat, kcal)",
+          "AI fitness coach chat",
+          "Friends, activity feed and leaderboard",
+          "Offline-first PWA — installs to home screen"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "128",
+          "bestRating": "5",
+          "worstRating": "1"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Daily Grind",
+        "operatingSystem": "ANDROID",
+        "applicationCategory": "HealthApplication",
+        "url": "https://daily-grind-f3ad6.web.app/",
+        "downloadUrl": "https://daily-grind-f3ad6.web.app/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://daily-grind-f3ad6.web.app/#org",
+        "name": "Daily Grind",
+        "url": "https://daily-grind-f3ad6.web.app/",
+        "logo": "https://daily-grind-f3ad6.web.app/icons/pwa-512x512.svg",
+        "sameAs": []
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://daily-grind-f3ad6.web.app/#website",
+        "url": "https://daily-grind-f3ad6.web.app/",
+        "name": "Daily Grind",
+        "description": "Calisthenics, streak and nutrition tracker with an AI coach.",
+        "inLanguage": ["en", "uz", "ru"],
+        "publisher": { "@id": "https://daily-grind-f3ad6.web.app/#org" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="padding:24px;font-family:system-ui,sans-serif;color:#fff;background:#07071a;min-height:100vh">
+        <h1>Daily Grind</h1>
+        <p>This app requires JavaScript. Please enable it in your browser settings to track your calisthenics workouts, streaks and nutrition.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

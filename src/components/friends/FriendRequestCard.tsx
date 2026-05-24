@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Friendship } from '@/types';
 import { otherUserInfo, acceptFriendRequest, rejectFriendRequest } from '@/lib/friends';
 import { Avatar } from '@/components/ui/Avatar';
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function FriendRequestCard({ friendship, myUid, incoming }: Props) {
+  const { t } = useTranslation();
   const info = otherUserInfo(friendship, myUid);
   const [busy, setBusy] = useState<'accept' | 'reject' | null>(null);
   const pushToast = useUIStore((s) => s.pushToast);
@@ -24,12 +26,12 @@ export function FriendRequestCard({ friendship, myUid, incoming }: Props) {
     try {
       await acceptFriendRequest(friendship.id);
       pushToast({
-        message: `${info.name} bilan do'st bo'ldingiz!`,
+        message: t('friends.request.accepted', { name: info.name }),
         type: 'celebrate',
         emoji: '🤝'
       });
     } catch {
-      pushToast({ message: 'Xato', type: 'error' });
+      pushToast({ message: t('common.error'), type: 'error' });
       setBusy(null);
     }
   }
@@ -59,7 +61,7 @@ export function FriendRequestCard({ friendship, myUid, incoming }: Props) {
         <div className="font-semibold text-sm truncate">{info.name}</div>
         <div className="text-xs text-faint truncate">@{info.handle}</div>
         {!incoming && (
-          <div className="text-[10px] text-faint mt-0.5">⏳ Javob kutilmoqda</div>
+          <div className="text-[10px] text-faint mt-0.5">{t('friends.list.pending')}</div>
         )}
       </div>
 
@@ -70,7 +72,7 @@ export function FriendRequestCard({ friendship, myUid, incoming }: Props) {
             disabled={!!busy}
             className="w-9 h-9 rounded-lg flex items-center justify-center active:scale-90 transition-transform"
             style={{ background: 'var(--primary)', color: '#000' }}
-            aria-label="Qabul qilish"
+            aria-label={t('friends.request.accept')}
           >
             {busy === 'accept' ? <Spinner size="sm" /> : <Check size={18} strokeWidth={2.8} />}
           </button>
@@ -83,7 +85,7 @@ export function FriendRequestCard({ friendship, myUid, incoming }: Props) {
               color: 'var(--text-faint)',
               border: '1.5px solid var(--border)'
             }}
-            aria-label="Rad etish"
+            aria-label={t('friends.request.reject')}
           >
             {busy === 'reject' ? <Spinner size="sm" /> : <X size={16} />}
           </button>
@@ -99,7 +101,7 @@ export function FriendRequestCard({ friendship, myUid, incoming }: Props) {
             border: '1.5px solid var(--border)'
           }}
         >
-          {busy === 'reject' ? '...' : 'Bekor qilish'}
+          {busy === 'reject' ? '...' : t('friends.request.cancel')}
         </button>
       )}
     </motion.div>

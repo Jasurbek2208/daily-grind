@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Minus, MoreHorizontal, Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Exercise } from '@/types';
 import { useLongPress, vibrate } from '@/hooks/useLongPress';
 
@@ -26,6 +27,7 @@ export function RepControls({
   tipsOpen,
   customOpen
 }: Props) {
+  const { t } = useTranslation();
   const [pressing, setPressing] = useState(false);
 
   // Long-press +1 → rapid increment
@@ -67,7 +69,7 @@ export function RepControls({
             color: 'var(--text-dim)',
             touchAction: 'manipulation'
           }}
-          aria-label="Bittani olib tashlash"
+          aria-label={t('common.delete')}
         >
           <Minus size={18} strokeWidth={2.8} />
         </button>
@@ -86,7 +88,7 @@ export function RepControls({
               : 'none',
             transition: 'box-shadow 0.15s'
           }}
-          aria-label="Bittani qo'shish (uzoq bosib turing — tez qo'shadi)"
+          aria-label={t('today.exercise.addReps')}
         >
           +1
           {pressing && (
@@ -118,7 +120,7 @@ export function RepControls({
           }}
         >
           <Info size={13} />
-          {tipsOpen ? 'Texnikani yopish' : "To'g'ri texnika"}
+          {tipsOpen ? t('common.close') : t('today.exercise.formTips')}
         </button>
         <button
           onClick={onToggleCustom}
@@ -128,7 +130,7 @@ export function RepControls({
             color: customOpen ? exercise.color : 'var(--text-faint)',
             border: '1.5px solid var(--border)'
           }}
-          aria-label="Maxsus son kiritish"
+          aria-label={t('today.exercise.customInput')}
         >
           <MoreHorizontal size={14} />
         </button>
