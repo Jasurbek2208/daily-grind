@@ -163,6 +163,59 @@ export interface LeaderboardPeriod {
 }
 
 // ═══════════════════════════════════════
+// CHALLENGES (1v1 friend duels)
+// ═══════════════════════════════════════
+export type ChallengeStatus =
+  | "pending"     // sent, awaiting opponent's accept
+  | "active"      // accepted, in progress
+  | "completed"   // window ended, winner determined
+  | "declined"    // opponent declined
+  | "cancelled";  // sender cancelled before accept
+
+export type ChallengeMetric =
+  | "totalReps"   // sum of all exercise reps in window
+  | "pushup"
+  | "squat"
+  | "situp"
+  | "burpee";
+
+export interface Challenge {
+  /** Random id */
+  id: string;
+  /** Sorted pair [uidA, uidB] for cheap "array-contains" queries */
+  users: [string, string];
+  /** Who created the challenge */
+  fromUid: string;
+  /** Opponent */
+  toUid: string;
+  status: ChallengeStatus;
+  metric: ChallengeMetric;
+  /** Goal value; first to reach wins. 0 = no fixed target (highest at end wins) */
+  target: number;
+  /** Duration in days from acceptance */
+  durationDays: number;
+  /** ms — when challenge starts counting (set on accept). null while pending */
+  startsAt: number | null;
+  /** ms — when challenge ends. null while pending */
+  endsAt: number | null;
+  /** Current progress per uid */
+  progress: Record<string, number>;
+  /** Last time each side pushed an update (ms) */
+  progressUpdatedAt: Record<string, number>;
+  /** UID of declared winner once status=completed */
+  winnerUid: string | null;
+  createdAt: number;
+  updatedAt: number;
+  // Denormalized display fields
+  fromName: string;
+  fromPhoto: string | null;
+  fromHandle: string;
+  toName: string;
+  toPhoto: string | null;
+  toHandle: string;
+}
+
+// ═══════════════════════════════════════
 // NUTRITION
 // ═══════════════════════════════════════
 export interface Food {

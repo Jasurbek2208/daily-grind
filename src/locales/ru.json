@@ -318,12 +318,16 @@
     "tabs": {
       "leaderboard": "Рейтинг",
       "friends": "Друзья",
-      "activity": "Активность"
+      "activity": "Активность",
+      "challenges": "Дуэли"
     },
     "leaderboard": {
       "sortStreak": "Серия",
       "sortReps": "Повторения",
       "sortDays": "Дни",
+      "periodWeek": "Неделя",
+      "periodMonth": "Месяц",
+      "periodAll": "Всё время",
       "empty": "Пока нет друзей",
       "emptyHint": "Добавьте друзей и соревнуйтесь",
       "you": "Вы",
@@ -378,7 +382,83 @@
         "achievement_unlocked": "получил новое достижение"
       }
     },
-    "remove_confirm": "Удалить {{name}} из друзей?"
+    "remove_confirm": "Удалить {{name}} из друзей?",
+    "profile": {
+      "level": "Ур.{{level}}",
+      "level_short": "Уровень",
+      "streak": "Серия",
+      "best": "Лучшая",
+      "days": "Дни",
+      "reps": "Повт.",
+      "xp": "XP",
+      "topExercises": "Лучшие упражнения",
+      "bestDay": "Лучший день: {{value}}",
+      "daysDone": "{{value}} дн.",
+      "challenge": "Бросить вызов",
+      "compare": "Сравнить",
+      "remove": "Удалить из друзей"
+    },
+    "compare": {
+      "title": "Лицом к лицу",
+      "subtitle": "Вы vs они",
+      "youSuffix": "(вы)",
+      "youLead": "Вы впереди в {{wins}}/{{total}}",
+      "theyLead": "Они впереди в {{wins}}/{{total}}",
+      "tied": "Поровну — давите дальше!"
+    }
+  },
+  "challenges": {
+    "section": { "title": "Дуэли ({{count}})" },
+    "empty": {
+      "title": "Дуэлей пока нет",
+      "hint": "Откройте профиль друга и нажмите «Бросить вызов»"
+    },
+    "metric": {
+      "totalReps": "Все повт.",
+      "pushup": "Отжимания",
+      "squat": "Приседы",
+      "situp": "Пресс",
+      "burpee": "Берпи"
+    },
+    "dialog": {
+      "label": "Новая дуэль",
+      "title": "Бросить вызов",
+      "versus": "Соперник",
+      "metricLabel": "Упражнение",
+      "targetLabel": "Цель",
+      "durationLabel": "Длительность",
+      "days": "{{count}} дн.",
+      "send": "Отправить дуэль",
+      "sent": "Дуэль отправлена!",
+      "hint": "Таймер пойдёт, когда соперник примет. Кто первым достигнет цели — побеждает."
+    },
+    "summary": "{{metric}} · {{target}} повт. · {{days}} дн.",
+    "activeHeader": "Гонка до {{target}}",
+    "accept": "Принять",
+    "decline": "Отклонить",
+    "awaitingAccept": "Ожидает принятия",
+    "refresh": "Обновить",
+    "sentToast": "Дуэль отправлена: {{name}}",
+    "status": {
+      "leading": "+{{by}} впереди",
+      "behind": "−{{by}} позади",
+      "tied": "Поровну"
+    },
+    "outcome": {
+      "won": "Вы обыграли {{name}}! 👑",
+      "lost": "{{name}} вырвал победу",
+      "tied": "Ничья с {{name}}",
+      "declined": "{{name}} отклонил дуэль"
+    },
+    "toast": {
+      "accepted": "Дуэль началась — удачи!",
+      "refreshed": "Прогресс обновлён"
+    },
+    "cta": {
+      "title": "Бросьте другу вызов",
+      "hint": "Откройте профиль друга и нажмите «Бросить вызов»",
+      "button": "Друзья"
+    }
   },
   "coach": {
     "title": "ИИ-тренер",

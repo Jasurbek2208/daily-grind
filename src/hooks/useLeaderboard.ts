@@ -11,6 +11,8 @@ export interface UseLeaderboardReturn {
   rival: LeaderboardEntry | null;
   /** Gap in the active sort metric between user and their rival */
   gapToRival: number;
+  /** Friend profiles keyed by uid — exposed so callers can reuse them */
+  friendProfiles: Record<string, UserProfile>;
   loading: boolean;
 }
 
@@ -103,6 +105,6 @@ export function useLeaderboard(
       else gapToRival = rival.completedDays - myEntry.completedDays;
     }
 
-    return { entries, myRank, rival, gapToRival, loading };
+    return { entries, myRank, rival, gapToRival, friendProfiles, loading };
   }, [myProfile, friendProfiles, sortBy, loading]);
 }

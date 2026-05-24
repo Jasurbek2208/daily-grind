@@ -3,6 +3,7 @@ import { Trophy, TrendingUp, TrendingDown, Minus, Sword } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LeaderboardEntry } from '@/types';
 import type { LeaderboardSort } from '@/hooks/useLeaderboard';
+import type { LeaderboardPeriod } from '@/hooks/usePeriodLeaderboard';
 import { Avatar } from '@/components/ui/Avatar';
 import { formatNumber } from '@/lib/utils';
 
@@ -11,9 +12,12 @@ interface Props {
   myUid: string | null;
   sortBy: LeaderboardSort;
   onSortChange: (sort: LeaderboardSort) => void;
+  period: LeaderboardPeriod;
+  onPeriodChange: (period: LeaderboardPeriod) => void;
   rival: LeaderboardEntry | null;
   gapToRival: number;
   myRank: number | null;
+  onEntryClick?: (entry: LeaderboardEntry) => void;
 }
 
 const RANK_STYLES = [
@@ -22,27 +26,55 @@ const RANK_STYLES = [
   { bg: 'linear-gradient(135deg, #d97706, #92400e)', color: '#fff', label: '🥉' }
 ];
 
-export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, gapToRival, myRank }: Props) {
+export function LeaderboardList({
+  entries,
+  myUid,
+  sortBy,
+  onSortChange,
+  period,
+  onPeriodChange,
+  rival,
+  gapToRival,
+  myRank,
+  onEntryClick
+}: Props) {
   const { t } = useTranslation();
 
-  // Track initial ranks for position-change arrows (session-based)
+  // Re-snapshot whenever the active sort/period changes (positions shift meaningfully)
   const initialRanksRef = useRef<Record<string, number> | null>(null);
-  const prevEntriesRef = useRef<LeaderboardEntry[]>([]);
+  const sortKey = `${sortBy}|${period}`;
+  const prevSortKey = useRef(sortKey);
 
   useEffect(() => {
+    if (sortKey !== prevSortKey.current) {
+      initialRanksRef.current = null;
+      prevSortKey.current = sortKey;
+    }
     if (entries.length > 0 && initialRanksRef.current === null) {
       const snapshot: Record<string, number> = {};
       entries.forEach((e) => { snapshot[e.uid] = e.rank; });
       initialRanksRef.current = snapshot;
     }
-    prevEntriesRef.current = entries;
-  }, [entries]);
+  }, [entries, sortKey]);
 
-  const sorts: { id: LeaderboardSort; label: string; emoji: string }[] = [
-    { id: 'streak',        label: t('friends.leaderboard.sortStreak'), emoji: '🔥' },
-    { id: 'totalReps',     label: t('friends.leaderboard.sortReps'),   emoji: '💪' },
-    { id: 'completedDays', label: t('friends.leaderboard.sortDays'),   emoji: '✅' }
+  const periods: { id: LeaderboardPeriod; label: string }[] = [
+    { id: 'week',  label: t('friends.leaderboard.periodWeek') },
+    { id: 'month', label: t('friends.leaderboard.periodMonth') },
+    { id: 'all',   label: t('friends.leaderboard.periodAll') }
   ];
+
+  // Streak sort only makes sense for "all time"
+  const sorts: { id: LeaderboardSort; label: string; emoji: string }[] =
+    period === 'all'
+      ? [
+          { id: 'streak',        label: t('friends.leaderboard.sortStreak'), emoji: '🔥' },
+          { id: 'totalReps',     label: t('friends.leaderboard.sortReps'),   emoji: '💪' },
+          { id: 'completedDays', label: t('friends.leaderboard.sortDays'),   emoji: '✅' }
+        ]
+      : [
+          { id: 'totalReps',     label: t('friends.leaderboard.sortReps'),   emoji: '💪' },
+          { id: 'completedDays', label: t('friends.leaderboard.sortDays'),   emoji: '✅' }
+        ];
 
   if (entries.length === 0) {
     return (
@@ -61,7 +93,6 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
         ? t('common.reps')
         : t('common.days');
 
-  // Motivational banner logic
   let bannerBg = '';
   let bannerText = '';
   let bannerIcon = '';
@@ -90,7 +121,6 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
 
   return (
     <div className="card p-4 space-y-3">
-      {/* Motivational banner */}
       {bannerText && (
         <div
           className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold"
@@ -100,6 +130,24 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
           <span className="leading-snug">{bannerText}</span>
         </div>
       )}
+
+      {/* Period tabs */}
+      <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: 'var(--dim)' }}>
+        {periods.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => onPeriodChange(p.id)}
+            className="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-all"
+            style={{
+              background: period === p.id ? 'var(--card-elev)' : 'transparent',
+              color: period === p.id ? 'var(--primary)' : 'var(--text-faint)',
+              border: period === p.id ? '1.5px solid var(--primary)' : '1.5px solid transparent'
+            }}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
 
       {/* Sort tabs */}
       <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: 'var(--dim)' }}>
@@ -119,12 +167,12 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
         ))}
       </div>
 
-      {/* Entries */}
       <div className="space-y-2">
         {entries.map((entry) => {
           const isMe = entry.uid === myUid;
           const isRival = rival?.uid === entry.uid;
           const rankStyle = entry.rank <= 3 ? RANK_STYLES[entry.rank - 1] : null;
+          const clickable = !isMe && Boolean(onEntryClick);
 
           const metricValue =
             sortBy === 'streak'
@@ -137,17 +185,19 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
           const metricEmoji =
             sortBy === 'streak' ? '🔥' : sortBy === 'totalReps' ? '💪' : '✅';
 
-          // Position change indicator
           let rankDelta = 0;
           if (initialRanksRef.current && initialRanksRef.current[entry.uid] !== undefined) {
             const initial = initialRanksRef.current[entry.uid]!;
-            rankDelta = initial - entry.rank; // positive = moved up
+            rankDelta = initial - entry.rank;
           }
 
+          const Tag: 'button' | 'div' = clickable ? 'button' : 'div';
+
           return (
-            <div
+            <Tag
               key={entry.uid}
-              className="flex items-center gap-3 p-3 rounded-xl transition-all"
+              onClick={clickable ? () => onEntryClick?.(entry) : undefined}
+              className="w-full flex items-center gap-3 p-3 rounded-xl transition-all text-left"
               style={{
                 background: isMe
                   ? 'var(--primary-soft)'
@@ -158,10 +208,10 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
                   ? '1.5px solid var(--primary)'
                   : isRival
                     ? '1.5px solid rgba(239,68,68,0.35)'
-                    : '1.5px solid transparent'
+                    : '1.5px solid transparent',
+                cursor: clickable ? 'pointer' : 'default'
               }}
             >
-              {/* Rank badge */}
               <div
                 className="w-9 h-9 rounded-lg flex items-center justify-center font-display text-lg shrink-0"
                 style={
@@ -206,7 +256,6 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
               </div>
 
               <div className="flex flex-col items-end gap-1 shrink-0">
-                {/* Position change */}
                 {rankDelta !== 0 && (
                   <div
                     className="flex items-center gap-0.5 text-[10px] font-bold"
@@ -232,7 +281,7 @@ export function LeaderboardList({ entries, myUid, sortBy, onSortChange, rival, g
                   {metricEmoji} {metricUnit}
                 </div>
               </div>
-            </div>
+            </Tag>
           );
         })}
       </div>
