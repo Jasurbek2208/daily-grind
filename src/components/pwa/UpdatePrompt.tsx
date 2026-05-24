@@ -33,7 +33,7 @@ export function UpdatePrompt() {
           <div className="text-[10px] opacity-90">{t('pwa.update.subtitle')}</div>
         </div>
         <button
-          onClick={applyUpdate}
+          onClick={() => void applyUpdate()}
           className="px-3 py-1.5 rounded-lg text-xs font-bold active:scale-95 transition-transform"
           style={{ background: '#fff', color: '#8b5cf6' }}
         >

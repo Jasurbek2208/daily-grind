@@ -51,7 +51,21 @@ export function initPWA() {
   if (import.meta.env.PROD) {
     updateFn = registerSW({
       onNeedRefresh() {
-        const apply = () => updateFn?.(true);
+        const apply = async () => {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg?.waiting) {
+            // Reload only after new SW has taken control — avoids the
+            // "30 refreshes" symptom where reload races ahead of activation.
+            navigator.serviceWorker.addEventListener(
+              'controllerchange',
+              () => window.location.reload(),
+              { once: true }
+            );
+            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          } else {
+            updateFn?.(true);
+          }
+        };
         updateListeners.forEach((cb) => cb(apply));
       },
       onOfflineReady() {
