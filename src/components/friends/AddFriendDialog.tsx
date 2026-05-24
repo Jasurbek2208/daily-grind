@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, UserPlus, X, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
 import { findUserByHandle, sendFriendRequest } from '@/lib/friends';
@@ -14,6 +15,7 @@ interface Props {
 }
 
 export function AddFriendDialog({ open, onClose }: Props) {
+  const { t } = useTranslation();
   const myProfile = useUserStore((s) => s.profile);
   const pushToast = useUIStore((s) => s.pushToast);
 
@@ -40,7 +42,7 @@ export function AddFriendDialog({ open, onClose }: Props) {
       const user = await findUserByHandle(handle);
       setResult(user ?? 'not_found');
     } catch {
-      pushToast({ message: "Qidiruv xatosi", type: 'error' });
+      pushToast({ message: t('friends.addDialog.searchError'), type: 'error' });
     } finally {
       setSearching(false);
     }
@@ -53,7 +55,7 @@ export function AddFriendDialog({ open, onClose }: Props) {
       await sendFriendRequest(myProfile, result);
       setSent(true);
       pushToast({
-        message: `${result.displayName}ga so'rov yuborildi`,
+        message: t('friends.request.sent', { name: result.displayName }),
         type: 'success',
         emoji: '✉️'
       });
@@ -63,7 +65,7 @@ export function AddFriendDialog({ open, onClose }: Props) {
       }, 1200);
     } catch (err) {
       pushToast({
-        message: err instanceof Error ? err.message : 'Xato',
+        message: err instanceof Error ? err.message : t('common.error'),
         type: 'error'
       });
       setSending(false);
@@ -97,10 +99,10 @@ export function AddFriendDialog({ open, onClose }: Props) {
             <div className="max-w-md mx-auto px-5 pb-6">
               <div className="flex items-start justify-between mb-1">
                 <div>
-                  <div className="section-label">Do'st qo'shish</div>
+                  <div className="section-label">{t('friends.addDialog.title')}</div>
                   <div className="font-display text-2xl mt-1 flex items-center gap-2">
                     <UserPlus size={20} className="text-primary" />
-                    Yangi do'st
+                    {t('friends.addDialog.subtitle')}
                   </div>
                 </div>
                 <button
@@ -116,7 +118,7 @@ export function AddFriendDialog({ open, onClose }: Props) {
               </div>
 
               <p className="text-xs text-faint mt-1 mb-4">
-                Do'stingizning <b>handle</b>'ini kiriting (Settings'da ko'rishi mumkin)
+                {t('friends.addDialog.description')}
               </p>
 
               <div className="flex gap-2 mb-4">
@@ -136,7 +138,7 @@ export function AddFriendDialog({ open, onClose }: Props) {
                   />
                 </div>
                 <Button onClick={handleSearch} loading={searching} disabled={!handle.trim()}>
-                  Qidirish
+                  {t('friends.addDialog.search')}
                 </Button>
               </div>
 
@@ -147,8 +149,8 @@ export function AddFriendDialog({ open, onClose }: Props) {
                   style={{ background: 'var(--dim)', color: 'var(--text-faint)' }}
                 >
                   <div className="text-2xl mb-1">🤷</div>
-                  <div className="text-sm">Foydalanuvchi topilmadi</div>
-                  <div className="text-xs mt-1">Handle to'g'ri ekanligini tekshiring</div>
+                  <div className="text-sm">{t('friends.addDialog.notFound')}</div>
+                  <div className="text-xs mt-1">{t('friends.addDialog.notFoundHint')}</div>
                 </div>
               )}
 
@@ -173,11 +175,11 @@ export function AddFriendDialog({ open, onClose }: Props) {
                       className="flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold"
                       style={{ background: 'var(--primary)', color: '#000' }}
                     >
-                      <Check size={16} /> Yuborildi!
+                      <Check size={16} /> {t('friends.addDialog.sent')}
                     </div>
                   ) : (
                     <Button fullWidth onClick={handleSend} loading={sending}>
-                      So'rov yuborish
+                      {t('friends.addDialog.send')}
                     </Button>
                   )}
                 </div>

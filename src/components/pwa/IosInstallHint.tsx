@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Share, Plus, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 const DISMISS_KEY = 'dg_ios_hint_dismissed';
@@ -13,14 +14,15 @@ function wasRecentlyDismissed(): boolean {
 }
 
 export function IosInstallHint() {
+  const { t } = useTranslation();
   const { iosSafari, installed } = usePWAInstall();
   const [open, setOpen] = useState(false);
 
   // Show after 30 seconds on iOS Safari if not yet dismissed/installed
   useEffect(() => {
     if (!iosSafari || installed || wasRecentlyDismissed()) return;
-    const t = setTimeout(() => setOpen(true), 30000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setOpen(true), 30000);
+    return () => clearTimeout(timer);
   }, [iosSafari, installed]);
 
   function dismiss() {
@@ -62,44 +64,40 @@ export function IosInstallHint() {
                     <Plus size={22} color="#000" strokeWidth={2.5} />
                   </div>
                   <div>
-                    <div className="font-display text-lg">Ilovani o'rnating</div>
-                    <div className="text-xs text-faint">iPhone/iPad uchun</div>
+                    <div className="font-display text-lg">{t('pwa.ios.title')}</div>
+                    <div className="text-xs text-faint">{t('pwa.ios.subtitle')}</div>
                   </div>
                 </div>
                 <button
                   onClick={dismiss}
                   className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
                   style={{ background: 'var(--dim)' }}
-                  aria-label="Yopish"
+                  aria-label={t('common.close')}
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-dim)' }}>
-                Daily Grind'ni iPhone'ingizga o'rnatish uchun:
-              </p>
-
               <div className="space-y-3 mb-5">
                 <Step
                   num={1}
-                  text="Pastdagi"
+                  text={t('pwa.ios.steps.1')}
                   icon={<Share size={18} className="inline" />}
-                  text2="tugmasini bosing"
+                  text2={t('pwa.ios.steps.1b')}
                 />
                 <Step
                   num={2}
-                  text='"Add to Home Screen" ni tanlang'
+                  text={t('pwa.ios.steps.2')}
                   icon={<Plus size={18} className="inline" />}
                 />
-                <Step num={3} text='"Add" tugmasini bosib tasdiqlang' />
+                <Step num={3} text={t('pwa.ios.steps.3')} />
               </div>
 
               <div
                 className="text-xs text-center py-2 rounded-lg"
                 style={{ background: 'var(--dim)', color: 'var(--text-faint)' }}
               >
-                💡 O'rnatilgan keyin offline ham ishlaydi
+                {t('pwa.ios.tip')}
               </div>
             </div>
           </motion.div>

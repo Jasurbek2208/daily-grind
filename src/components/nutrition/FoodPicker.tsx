@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Search, Plus } from 'lucide-react';
-import { FOODS, FOOD_CATEGORIES } from '@/config/foods';
+import { useTranslation } from 'react-i18next';
+import { FOODS, FOOD_CATEGORY_IDS, getFoodName, getFoodServing, getFoodCategoryLabel } from '@/config/foods';
 import type { Food, FoodCategory } from '@/types';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function FoodPicker({ onPick, onAddCustom }: Props) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FoodCategory | 'all'>('all');
 
@@ -16,14 +18,17 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
     const q = query.trim().toLowerCase();
     return FOODS.filter((f) => {
       if (category !== 'all' && f.category !== category) return false;
-      if (q && !f.name.toLowerCase().includes(q)) return false;
+      if (q) {
+        const translatedName = getFoodName(t, f.id).toLowerCase();
+        if (!translatedName.includes(q) && !f.name.toLowerCase().includes(q)) return false;
+      }
       return true;
     });
-  }, [query, category]);
+  }, [query, category, t]);
 
   return (
     <div className="card p-4">
-      <div className="section-label mb-3">🍽️ Ovqat tanlash</div>
+      <div className="section-label mb-3">🍽️ {t('nutrition.picker.title')}</div>
 
       {/* Search */}
       <div className="relative mb-3">
@@ -35,14 +40,14 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Qidirish..."
+          placeholder={t('nutrition.picker.search')}
           className="input-base pl-10 h-11"
         />
       </div>
 
       {/* Categories */}
       <div className="flex gap-1.5 overflow-x-auto pb-2 mb-3 -mx-1 px-1 scrollbar-hide">
-        {FOOD_CATEGORIES.map((cat) => (
+        {FOOD_CATEGORY_IDS.map((cat) => (
           <button
             key={cat.id}
             onClick={() => setCategory(cat.id)}
@@ -54,7 +59,7 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
             }}
           >
             <span>{cat.emoji}</span>
-            {cat.label}
+            {getFoodCategoryLabel(t, cat.id)}
           </button>
         ))}
       </div>
@@ -66,7 +71,7 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
             className="col-span-2 py-8 text-center text-sm"
             style={{ color: 'var(--text-faint)' }}
           >
-            🤷 Topilmadi. "Maxsus ovqat" qo'shing.
+            🤷 {t('nutrition.picker.notFound')}
           </div>
         ) : (
           filtered.map((food) => <FoodCard key={food.id} food={food} onPick={onPick} />)
@@ -79,13 +84,14 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
         className="w-full h-11 rounded-xl border-2 border-dashed text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
         style={{ borderColor: 'var(--border)', color: 'var(--text-dim)' }}
       >
-        <Plus size={16} /> Maxsus ovqat qo'shish
+        <Plus size={16} /> {t('nutrition.picker.addCustom')}
       </button>
     </div>
   );
 }
 
 function FoodCard({ food, onPick }: { food: Food; onPick: (food: Food, servings: number) => void }) {
+  const { t } = useTranslation();
   return (
     <button
       onClick={() => onPick(food, 1)}
@@ -97,7 +103,7 @@ function FoodCard({ food, onPick }: { food: Food; onPick: (food: Food, servings:
     >
       <div className="flex items-center gap-1.5 mb-1.5">
         <span className="text-base shrink-0 leading-none">{food.emoji}</span>
-        <span className="text-xs font-bold truncate flex-1">{food.name}</span>
+        <span className="text-xs font-bold truncate flex-1">{getFoodName(t, food.id)}</span>
       </div>
       <div className="flex items-baseline gap-0.5 mb-1">
         <span className="font-display text-lg leading-none" style={{ color: '#8b5cf6' }}>
@@ -106,9 +112,9 @@ function FoodCard({ food, onPick }: { food: Food; onPick: (food: Food, servings:
         <span className="text-[10px] text-faint">P</span>
       </div>
       <div className="flex items-center gap-1.5 text-[9px]" style={{ color: 'var(--text-faint)' }}>
-        <span>{food.kcal} kcal</span>
+        <span>{food.kcal} {t('common.kcal')}</span>
         <span>·</span>
-        <span>{food.serving}</span>
+        <span>{getFoodServing(t, food)}</span>
       </div>
     </button>
   );

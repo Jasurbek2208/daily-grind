@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/lib/utils';
 
 interface Props {
@@ -18,6 +19,7 @@ export function XpProgressRing({
   totalXp,
   size = 160
 }: Props) {
+  const { t } = useTranslation();
   const radius = (size / 2) - 12;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - levelProgress);
@@ -62,7 +64,7 @@ export function XpProgressRing({
       {/* Center content */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <div className="text-[10px] font-bold uppercase tracking-widest text-faint mb-0.5">
-          Level
+          {t('profile.level')}
         </div>
         <div
           className="font-display leading-none"
@@ -77,10 +79,10 @@ export function XpProgressRing({
           {level}
         </div>
         <div className="text-[10px] text-faint mt-1">
-          {xpInLevel}/{xpForNextLevel} XP
+          {xpInLevel}/{xpForNextLevel} {t('common.xp')}
         </div>
         <div className="text-[9px] mt-0.5" style={{ color: 'var(--text-faint)' }}>
-          Jami: {formatNumber(totalXp)}
+          {t('common.total')}: {formatNumber(totalXp)}
         </div>
       </div>
     </div>

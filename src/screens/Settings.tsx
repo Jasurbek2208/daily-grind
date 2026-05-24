@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { LogOut, ChevronRight, Bell, Globe, User, Beef, Sparkles } from 'lucide-react';
+import { LogOut, ChevronRight, Bell, Globe, Beef, Sparkles, Check, Pencil } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ScreenContainer } from '@/components/layout/ScreenContainer';
 import { Button } from '@/components/ui/Button';
 import { useUserStore } from '@/store/userStore';
@@ -9,9 +10,12 @@ import { useUIStore } from '@/store/uiStore';
 import { useAiKey } from '@/hooks/useAiKey';
 import { useNotifications } from '@/hooks/useNotifications';
 import { ApiKeyDialog } from '@/components/ai/ApiKeyDialog';
+import { EditProfileDialog } from '@/components/profile/EditProfileDialog';
 import { debounce } from '@/lib/utils';
+import { SUPPORTED_LANGUAGES, setLanguage, type LangCode } from '@/lib/i18n';
 
 export function Settings() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const profile = useUserStore((s) => s.profile)!;
   const updateProfile = useUserStore((s) => s.update);
@@ -20,6 +24,8 @@ export function Settings() {
   const setTheme = useUIStore((s) => s.setTheme);
 
   const [proteinMult, setProteinMult] = useState(profile.settings.proteinMultiplier);
+  const [editOpen, setEditOpen] = useState(false);
+  const pushToast = useUIStore((s) => s.pushToast);
 
   // Debounced server save (don't write on every slider tick)
   const saveMultiplier = debounce(async (value: number) => {
@@ -39,21 +45,21 @@ export function Settings() {
 
   return (
     <ScreenContainer
-      title="Sozlamalar"
-      subtitle="Profil va ilova parametrlari"
+      title={t('settings.title')}
+      subtitle={t('settings.subtitle')}
     >
-      {/* Profile */}
+      {/* Profile info */}
       <div className="card p-5 flex items-center gap-4">
         {profile.photoURL ? (
           <img
             src={profile.photoURL}
             alt=""
-            className="w-16 h-16 rounded-full object-cover"
+            className="w-16 h-16 rounded-full object-cover shrink-0"
             referrerPolicy="no-referrer"
           />
         ) : (
           <div
-            className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold"
+            className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold shrink-0"
             style={{ background: 'var(--primary)', color: '#000' }}
           >
             {profile.displayName[0]?.toUpperCase()}
@@ -66,21 +72,32 @@ export function Settings() {
         </div>
       </div>
 
+      {/* Edit profile button */}
+      <Button
+        variant="outline"
+        size="lg"
+        fullWidth
+        onClick={() => setEditOpen(true)}
+        leftIcon={<Pencil size={16} />}
+      >
+        {t('profile.edit')}
+      </Button>
+
       {/* Body stats */}
       <div className="card p-4">
-        <div className="section-label mb-3">Tana ko'rsatkichlari</div>
+        <div className="section-label mb-3">{t('settings.sections.body')}</div>
         <div className="grid grid-cols-3 gap-2 text-center">
           <div>
             <div className="font-display text-2xl">{profile.weight}</div>
-            <div className="text-[10px] text-faint">kg</div>
+            <div className="text-[10px] text-faint">{t('common.kg')}</div>
           </div>
           <div>
             <div className="font-display text-2xl">{profile.height}</div>
-            <div className="text-[10px] text-faint">sm</div>
+            <div className="text-[10px] text-faint">{t('common.cm')}</div>
           </div>
           <div>
             <div className="font-display text-2xl">{profile.age || '—'}</div>
-            <div className="text-[10px] text-faint">yosh</div>
+            <div className="text-[10px] text-faint">{t('onboarding.age').toLowerCase()}</div>
           </div>
         </div>
       </div>
@@ -90,18 +107,18 @@ export function Settings() {
         <div className="flex items-start gap-2 mb-1">
           <Beef size={16} className="mt-0.5 shrink-0" style={{ color: '#8b5cf6' }} />
           <div>
-            <div className="section-label">Protein maqsad</div>
+            <div className="section-label">{t('settings.sections.protein')}</div>
             <div className="text-xs text-faint mt-0.5">
-              Tana og'irligi bo'yicha kunlik protein
+              {t('settings.sections.proteinHint')}
             </div>
           </div>
         </div>
 
         <div className="flex items-baseline justify-between mt-4 mb-2">
-          <span className="text-sm text-dim font-semibold">Multiplikator</span>
+          <span className="text-sm text-dim font-semibold">{t('settings.protein.multiplier')}</span>
           <span className="font-display text-3xl leading-none" style={{ color: '#8b5cf6' }}>
             {proteinMult.toFixed(1)}
-            <span className="text-sm text-faint ml-0.5">g/kg</span>
+            <span className="text-sm text-faint ml-0.5">{t('settings.protein.unit')}</span>
           </span>
         </div>
 
@@ -116,20 +133,20 @@ export function Settings() {
         />
 
         <div className="flex justify-between text-[10px] text-faint mt-1.5">
-          <span>1.2<br />umumiy</span>
-          <span className="text-center">2.0<br />mashq</span>
-          <span className="text-right">2.5<br />bodybuilding</span>
+          <span>1.2<br />{t('settings.protein.labels.low')}</span>
+          <span className="text-center">2.0<br />{t('settings.protein.labels.mid')}</span>
+          <span className="text-right">2.5<br />{t('settings.protein.labels.high')}</span>
         </div>
 
         <div
           className="mt-3 p-3 rounded-lg flex items-center justify-between text-xs"
           style={{ background: 'var(--dim)' }}
         >
-          <span style={{ color: 'var(--text-dim)' }}>Kunlik maqsad:</span>
+          <span style={{ color: 'var(--text-dim)' }}>{t('settings.protein.dailyTarget')}</span>
           <span>
-            <b>{profile.weight}kg</b> × {proteinMult} ={' '}
+            <b>{profile.weight}{t('common.kg')}</b> × {proteinMult} ={' '}
             <b style={{ color: '#8b5cf6' }}>
-              {Math.round(profile.weight * proteinMult)}g
+              {Math.round(profile.weight * proteinMult)}{t('common.grams')}
             </b>
           </span>
         </div>
@@ -137,25 +154,28 @@ export function Settings() {
 
       {/* Theme */}
       <div className="card p-4">
-        <div className="section-label mb-3">Mavzu</div>
+        <div className="section-label mb-3">{t('settings.sections.theme')}</div>
         <div className="grid grid-cols-3 gap-2">
-          {(['dark', 'light', 'auto'] as const).map((t) => (
+          {(['dark', 'light', 'auto'] as const).map((th) => (
             <button
-              key={t}
-              onClick={() => setTheme(t)}
+              key={th}
+              onClick={() => setTheme(th)}
               className="py-3 rounded-xl text-sm font-bold active:scale-95 transition-transform"
               style={{
-                background: theme === t ? 'var(--primary)' : 'var(--dim)',
-                color: theme === t ? '#000' : 'var(--text-dim)',
-                border: theme === t ? '1.5px solid var(--primary)' : '1.5px solid var(--border)'
+                background: theme === th ? 'var(--primary)' : 'var(--dim)',
+                color: theme === th ? '#000' : 'var(--text-dim)',
+                border: theme === th ? '1.5px solid var(--primary)' : '1.5px solid var(--border)'
               }}
             >
-              <div className="text-lg mb-0.5">{t === 'dark' ? '🌙' : t === 'light' ? '☀️' : '🌓'}</div>
-              <div className="text-[10px]">{t === 'dark' ? 'Tun' : t === 'light' ? 'Kun' : 'Auto'}</div>
+              <div className="text-lg mb-0.5">{th === 'dark' ? '🌙' : th === 'light' ? '☀️' : '🌓'}</div>
+              <div className="text-[10px]">{t(`settings.theme.${th}`)}</div>
             </button>
           ))}
         </div>
       </div>
+
+      {/* Language */}
+      <LanguageSwitcher />
 
       {/* AI Coach key (status indicator + link) */}
       <CoachKeyCard />
@@ -172,38 +192,14 @@ export function Settings() {
           📖
         </div>
         <div className="flex-1 min-w-0 text-left">
-          <div className="text-sm font-bold">Qo'llanma</div>
-          <div className="text-xs text-faint">Foydalanish, jadval, FAQ</div>
+          <div className="text-sm font-bold">{t('settings.guide.label')}</div>
+          <div className="text-xs text-faint">{t('settings.guide.hint')}</div>
         </div>
         <ChevronRight size={16} className="text-faint shrink-0" />
       </button>
 
       {/* Notifications */}
       <NotificationsCard />
-
-      {/* Coming soon settings */}
-      <div className="card">
-        {[
-          { Icon: Globe,  label: 'Til',                 step: 'Step 11' },
-          { Icon: User,   label: 'Profilni tahrirlash', step: 'Step 11' }
-        ].map(({ Icon, label, step }, i) => (
-          <div
-            key={label}
-            className="flex items-center gap-3 px-4 py-3.5"
-            style={{
-              borderTop: i > 0 ? '1px solid var(--border)' : 'none',
-              opacity: 0.6
-            }}
-          >
-            <Icon size={18} className="shrink-0 text-faint" />
-            <div className="flex-1 min-w-0">
-              <div className="text-sm font-semibold">{label}</div>
-              <div className="text-[10px] text-faint">{step}</div>
-            </div>
-            <ChevronRight size={16} className="text-faint" />
-          </div>
-        ))}
-      </div>
 
       {/* Sign out */}
       <Button
@@ -216,13 +212,70 @@ export function Settings() {
         }}
         leftIcon={<LogOut size={18} />}
       >
-        Hisobdan chiqish
+        {t('settings.signOut')}
       </Button>
 
       <div className="text-center text-xs text-faint pt-1">
-        Daily Grind v0.1.0
+        {t('settings.version', { version: '0.1.0' })}
       </div>
+
+      <EditProfileDialog
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        profile={profile}
+        onSave={async (updates) => {
+          await updateProfile(updates);
+          pushToast({ message: t('toast.saved'), type: 'success' });
+        }}
+      />
     </ScreenContainer>
+  );
+}
+
+// ─────────────────────────────────────────
+// Inline language switcher
+// ─────────────────────────────────────────
+function LanguageSwitcher() {
+  const { t, i18n } = useTranslation();
+  const currentLang = (i18n.language?.split('-')[0] ?? 'en') as LangCode;
+
+  return (
+    <div className="card p-4">
+      <div className="flex items-start gap-2 mb-3">
+        <Globe size={16} className="mt-0.5 shrink-0 text-primary" />
+        <div className="flex-1">
+          <div className="section-label">{t('settings.sections.language')}</div>
+          <div className="text-xs text-faint mt-0.5">
+            {t('settings.language_switcher.choose')}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {SUPPORTED_LANGUAGES.map((lang) => {
+          const active = currentLang === lang.code;
+          return (
+            <button
+              key={lang.code}
+              onClick={() => setLanguage(lang.code as LangCode)}
+              className="py-2.5 rounded-xl flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform relative"
+              style={{
+                background: active ? 'var(--primary-soft)' : 'var(--dim)',
+                border: `1.5px solid ${active ? 'var(--primary)' : 'var(--border)'}`
+              }}
+            >
+              <span className="text-2xl leading-none">{lang.flag}</span>
+              <span className="text-[11px] font-bold">{lang.native}</span>
+              {active && (
+                <span className="absolute top-1 right-1">
+                  <Check size={12} className="text-primary" />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -230,6 +283,7 @@ export function Settings() {
 // AI Coach API-key status card
 // ─────────────────────────────────────────
 function CoachKeyCard() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { hasKey, setApiKey } = useAiKey();
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -261,17 +315,17 @@ function CoachKeyCard() {
           />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-bold">AI Murabbiy</div>
+          <div className="text-sm font-bold">{t('coach.settings.label')}</div>
           <div className="text-xs text-faint">
-            {hasKey ? 'DeepSeek kaliti faollashgan' : 'Kalit kerak'}
+            {hasKey ? t('coach.settings.active') : t('coach.settings.inactive')}
           </div>
         </div>
         {hasKey ? (
           <button
             onClick={() => {
-              if (confirm("Kalitni o'chirib tashlaysizmi?")) {
+              if (confirm(t('coach.settings.remove_confirm'))) {
                 setApiKey(null);
-                pushToast({ message: "Kalit o'chirildi", type: 'info' });
+                pushToast({ message: t('toast.key_removed'), type: 'info' });
               }
             }}
             className="text-xs font-bold px-3 py-1.5 rounded-lg active:scale-95"
@@ -281,7 +335,7 @@ function CoachKeyCard() {
               border: '1.5px solid #ef444444'
             }}
           >
-            O'chirish
+            {t('coach.settings.remove')}
           </button>
         ) : (
           <button
@@ -292,7 +346,7 @@ function CoachKeyCard() {
               color: '#fff'
             }}
           >
-            Sozlash
+            {t('coach.settings.configure')}
           </button>
         )}
       </div>
@@ -310,6 +364,7 @@ function CoachKeyCard() {
 // Notifications + reminder time
 // ─────────────────────────────────────────
 function NotificationsCard() {
+  const { t } = useTranslation();
   const profile = useUserStore((s) => s.profile)!;
   const updateProfile = useUserStore((s) => s.update);
   const { supported, permission, requestPermission, scheduleReminder, cancelReminder } =
@@ -326,8 +381,8 @@ function NotificationsCard() {
         pushToast({
           message:
             result === 'denied'
-              ? "Bildirishnomalar bloklangan. Brauzer sozlamalaridan ruxsat bering."
-              : "Ruxsat berilmadi",
+              ? t('settings.notifications.blocked')
+              : t('settings.notifications.denied'),
           type: 'error'
         });
         return;
@@ -336,13 +391,13 @@ function NotificationsCard() {
         settings: { ...profile.settings, notifications: true }
       });
       scheduleReminder(reminderTime, '🏋️ Daily Grind');
-      pushToast({ message: 'Eslatmalar yoqildi', type: 'success', emoji: '🔔' });
+      pushToast({ message: t('toast.reminder_on'), type: 'success', emoji: '🔔' });
     } else {
       await updateProfile({
         settings: { ...profile.settings, notifications: false }
       });
       cancelReminder();
-      pushToast({ message: "Eslatmalar o'chirildi", type: 'info' });
+      pushToast({ message: t('toast.reminder_off'), type: 'info' });
     }
   }
 
@@ -360,9 +415,9 @@ function NotificationsCard() {
       <div className="flex items-start gap-2 mb-1">
         <Bell size={16} className="mt-0.5 shrink-0 text-primary" />
         <div className="flex-1">
-          <div className="section-label">Eslatmalar</div>
+          <div className="section-label">{t('settings.sections.notifications')}</div>
           <div className="text-xs text-faint mt-0.5">
-            Har kuni belgilangan vaqtda eslatma
+            {t('settings.notifications.hint')}
           </div>
         </div>
         <Toggle
@@ -376,7 +431,7 @@ function NotificationsCard() {
         <>
           <div className="mt-4">
             <label className="text-xs font-bold uppercase tracking-wider text-faint mb-1.5 block">
-              Eslatma vaqti
+              {t('settings.notifications.timeLabel')}
             </label>
             <input
               type="time"
@@ -390,8 +445,7 @@ function NotificationsCard() {
             className="mt-3 p-3 rounded-lg text-xs"
             style={{ background: 'var(--dim)', color: 'var(--text-dim)' }}
           >
-            ⚠️ Eslatma faqat ilova brauzerda ochiq bo'lganda yoki PWA sifatida
-            o'rnatilgan bo'lsa ishlaydi.
+            ⚠️ {t('settings.notifications.warning')}
           </div>
         </>
       )}
@@ -401,7 +455,7 @@ function NotificationsCard() {
           className="mt-2 p-3 rounded-lg text-xs"
           style={{ background: '#f59e0b22', color: '#f59e0b' }}
         >
-          Brauzeringiz bildirishnomalarni qo'llab-quvvatlamaydi
+          {t('settings.notifications.unsupported')}
         </div>
       )}
 
@@ -410,7 +464,7 @@ function NotificationsCard() {
           className="mt-2 p-3 rounded-lg text-xs"
           style={{ background: '#ef444422', color: '#ef4444' }}
         >
-          Bildirishnomalar bloklangan. Brauzer sozlamalaridan ruxsat bering.
+          {t('settings.notifications.blocked')}
         </div>
       )}
     </div>

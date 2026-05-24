@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import type { User as FirebaseUser } from 'firebase/auth';
 import type { FitnessGoal } from '@/types';
 import { Button } from '@/components/ui/Button';
@@ -12,14 +13,20 @@ interface Props {
   user: FirebaseUser;
 }
 
-const GOALS: { id: FitnessGoal; label: string; emoji: string; desc: string }[] = [
-  { id: 'general',     label: "Umumiy sog'lik",  emoji: '🌱', desc: "Doimiy harakat, sog'lom hayot" },
-  { id: 'strength',    label: 'Kuch ortishi',    emoji: '💪', desc: 'Mushak hajmi va kuchni oshirish' },
-  { id: 'endurance',   label: 'Chidamlilik',     emoji: '🏃', desc: "Yurak-tomir va o'sib boruvchi chidam" },
-  { id: 'weight_loss', label: 'Ozish',           emoji: '🔥', desc: "Yog' yoqish, vazn kamaytirish" }
+interface GoalOption {
+  id: FitnessGoal;
+  emoji: string;
+}
+
+const GOAL_OPTIONS: GoalOption[] = [
+  { id: 'general',     emoji: '🌱' },
+  { id: 'strength',    emoji: '💪' },
+  { id: 'endurance',   emoji: '🏃' },
+  { id: 'weight_loss', emoji: '🔥' }
 ];
 
 export function OnboardingProfile({ user }: Props) {
+  const { t } = useTranslation();
   const create = useUserStore((s) => s.create);
   const pushToast = useUIStore((s) => s.pushToast);
 
@@ -32,14 +39,14 @@ export function OnboardingProfile({ user }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   function validate(): string | null {
-    if (!name.trim()) return 'Ismingizni kiriting';
+    if (!name.trim()) return t('onboarding.errors.nameRequired');
     const w = parseFloat(weight);
-    if (!w || w < 30 || w > 300) return "Og'irlikni 30–300 kg oralig'ida kiriting";
+    if (!w || w < 30 || w > 300) return t('onboarding.errors.weightRange');
     const h = parseFloat(height);
-    if (!h || h < 100 || h > 250) return "Bo'yni 100–250 cm oralig'ida kiriting";
+    if (!h || h < 100 || h > 250) return t('onboarding.errors.heightRange');
     if (age) {
       const a = parseInt(age);
-      if (a < 10 || a > 100) return "Yoshni 10–100 oralig'ida kiriting";
+      if (a < 10 || a > 100) return t('onboarding.errors.ageRange');
     }
     return null;
   }
@@ -60,9 +67,9 @@ export function OnboardingProfile({ user }: Props) {
         age: age ? parseInt(age) : undefined,
         goal
       });
-      pushToast({ message: 'Xush kelibsiz!', type: 'celebrate', emoji: '🎉' });
+      pushToast({ message: t('common.welcome'), type: 'celebrate', emoji: '🎉' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Saqlash xatosi');
+      setError(err instanceof Error ? err.message : t('common.saveError'));
     } finally {
       setSubmitting(false);
     }
@@ -77,58 +84,58 @@ export function OnboardingProfile({ user }: Props) {
           className="mb-6 text-center"
         >
           <div className="font-display text-4xl tracking-wider leading-none mb-2">
-            Salom <span className="text-primary">{user.displayName?.split(' ')[0] || "do'st"}!</span>
+            {t('common.hello')} <span className="text-primary">{user.displayName?.split(' ')[0] || t('common.friend')}!</span>
           </div>
           <p className="text-dim text-sm">
-            Birinchi marta kelganga o'xshaysiz. Profilni to'ldiring.
+            {t('onboarding.intro')}
           </p>
         </motion.div>
 
         <form onSubmit={handleSubmit} className="card p-5 flex flex-col gap-4">
           <Input
-            label="Ismingiz"
+            label={t('onboarding.name')}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Jasur"
+            placeholder={t('onboarding.namePlaceholder')}
             required
           />
 
           <div className="grid grid-cols-2 gap-3">
             <Input
-              label="Og'irlik"
+              label={t('onboarding.weight')}
               type="number"
               inputMode="decimal"
               value={weight}
               onChange={(e) => setWeight(e.target.value)}
-              placeholder="58"
-              rightAddon="kg"
+              placeholder={t('onboarding.weightPlaceholder')}
+              rightAddon={t('common.kg')}
               required
             />
             <Input
-              label="Bo'y"
+              label={t('onboarding.height')}
               type="number"
               inputMode="numeric"
               value={height}
               onChange={(e) => setHeight(e.target.value)}
-              placeholder="179"
-              rightAddon="cm"
+              placeholder={t('onboarding.heightPlaceholder')}
+              rightAddon={t('common.cm')}
               required
             />
           </div>
 
           <Input
-            label="Yosh (ixtiyoriy)"
+            label={t('onboarding.ageOptional')}
             type="number"
             inputMode="numeric"
             value={age}
             onChange={(e) => setAge(e.target.value)}
-            placeholder="25"
+            placeholder={t('onboarding.agePlaceholder')}
           />
 
           <div>
-            <label className="text-sm font-medium text-dim mb-2 block">Maqsadingiz</label>
+            <label className="text-sm font-medium text-dim mb-2 block">{t('onboarding.goalLabel')}</label>
             <div className="grid grid-cols-1 gap-2">
-              {GOALS.map((g) => (
+              {GOAL_OPTIONS.map((g) => (
                 <button
                   key={g.id}
                   type="button"
@@ -141,8 +148,8 @@ export function OnboardingProfile({ user }: Props) {
                 >
                   <span className="text-2xl">{g.emoji}</span>
                   <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-sm">{g.label}</div>
-                    <div className="text-xs text-faint">{g.desc}</div>
+                    <div className="font-semibold text-sm">{t(`onboarding.goals.${g.id}`)}</div>
+                    <div className="text-xs text-faint">{t(`onboarding.goals.${g.id}Desc`)}</div>
                   </div>
                   {goal === g.id && <span className="text-primary text-lg">✓</span>}
                 </button>
@@ -157,7 +164,7 @@ export function OnboardingProfile({ user }: Props) {
           )}
 
           <Button type="submit" size="lg" fullWidth loading={submitting}>
-            Boshlash 🚀
+            {t('onboarding.startEmoji')}
           </Button>
         </form>
       </div>

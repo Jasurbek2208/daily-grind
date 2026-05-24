@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://daily-grind-f3ad6.web.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://daily-grind-f3ad6.web.app/?lang=uz" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daily-grind-f3ad6.web.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daily-grind-f3ad6.web.app/" />
+    <image:image>
+      <image:loc>https://daily-grind-f3ad6.web.app/og-image.png</image:loc>
+      <image:title>Daily Grind — Calisthenics, Streak &amp; Nutrition Tracker</image:title>
+      <image:caption>Daily Grind dashboard preview</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/stats</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/history</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/nutrition</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/coach</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/friends</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/profile</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://daily-grind-f3ad6.web.app/settings</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+</urlset>

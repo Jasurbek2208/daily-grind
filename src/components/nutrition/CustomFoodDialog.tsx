@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 
@@ -20,6 +21,7 @@ interface Props {
 const EMOJIS = ['🍽️', '🍔', '🍕', '🍝', '🥗', '🌯', '🍲', '🍛', '🥙', '🍣', '🍪', '🍫'];
 
 export function CustomFoodDialog({ open, onClose, onAdd }: Props) {
+  const { t } = useTranslation();
   const [name, setName] = useState('');
   const [protein, setProtein] = useState('');
   const [carbs, setCarbs] = useState('');
@@ -88,15 +90,15 @@ export function CustomFoodDialog({ open, onClose, onAdd }: Props) {
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="section-label">Maxsus ovqat</div>
-                  <div className="font-display text-2xl mt-1">Qo'shish</div>
+                  <div className="section-label">{t('nutrition.custom.title')}</div>
+                  <div className="font-display text-2xl mt-1">{t('nutrition.custom.subtitle')}</div>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
                   className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
                   style={{ background: 'var(--dim)' }}
-                  aria-label="Yopish"
+                  aria-label={t('common.close')}
                 >
                   <X size={18} />
                 </button>
@@ -125,57 +127,57 @@ export function CustomFoodDialog({ open, onClose, onAdd }: Props) {
               </div>
 
               <Input
-                label="Ovqat nomi"
+                label={t('nutrition.custom.name')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Masalan: Osh, Manti, Norin..."
+                placeholder={t('nutrition.custom.namePlaceholder')}
                 required
                 autoFocus
               />
 
               <div className="grid grid-cols-2 gap-3">
                 <Input
-                  label="Protein"
+                  label={t('nutrition.custom.protein')}
                   type="number"
                   inputMode="decimal"
                   value={protein}
                   onChange={(e) => setProtein(e.target.value)}
                   placeholder="15"
-                  rightAddon="g"
+                  rightAddon={t('common.grams')}
                   required
                   step="0.5"
                 />
                 <Input
-                  label="Kaloriya"
+                  label={t('nutrition.custom.calories')}
                   type="number"
                   inputMode="numeric"
                   value={kcal}
                   onChange={(e) => setKcal(e.target.value)}
                   placeholder="auto"
-                  rightAddon="kcal"
-                  hint="Bo'sh qoldirsangiz hisoblab beriladi"
+                  rightAddon={t('common.kcal')}
+                  hint={t('nutrition.custom.caloriesHint')}
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <Input
-                  label="Uglevod"
+                  label={t('nutrition.custom.carbs')}
                   type="number"
                   inputMode="decimal"
                   value={carbs}
                   onChange={(e) => setCarbs(e.target.value)}
                   placeholder="0"
-                  rightAddon="g"
+                  rightAddon={t('common.grams')}
                   step="0.5"
                 />
                 <Input
-                  label="Yog'"
+                  label={t('nutrition.custom.fat')}
                   type="number"
                   inputMode="decimal"
                   value={fat}
                   onChange={(e) => setFat(e.target.value)}
                   placeholder="0"
-                  rightAddon="g"
+                  rightAddon={t('common.grams')}
                   step="0.5"
                 />
               </div>
@@ -187,7 +189,7 @@ export function CustomFoodDialog({ open, onClose, onAdd }: Props) {
                 loading={submitting}
                 disabled={!name || !protein}
               >
-                Qo'shish
+                {t('nutrition.custom.add')}
               </Button>
             </form>
           </motion.div>

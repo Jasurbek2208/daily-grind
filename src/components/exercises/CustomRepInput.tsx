@@ -1,6 +1,8 @@
 import { useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import type { Exercise } from '@/types';
+import { getExerciseUnit } from '@/config/exercises';
 
 interface Props {
   exercise: Exercise;
@@ -10,6 +12,7 @@ interface Props {
 }
 
 export function CustomRepInput({ exercise, open, onAdd, onClose }: Props) {
+  const { t } = useTranslation();
   const [value, setValue] = useState('');
 
   function submit(sign: 1 | -1) {
@@ -46,7 +49,7 @@ export function CustomRepInput({ exercise, open, onAdd, onClose }: Props) {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={handleKey}
-              placeholder={`Necha ${exercise.unit || 'ta'}?`}
+              placeholder={`${getExerciseUnit(t, exercise)}?`}
               className="input-base flex-1 h-11 text-sm"
               style={{ borderColor: `${exercise.color}66` }}
             />
@@ -59,7 +62,7 @@ export function CustomRepInput({ exercise, open, onAdd, onClose }: Props) {
                 border: '1.5px solid var(--border)',
                 color: 'var(--text-dim)'
               }}
-              aria-label="Olib tashlash"
+              aria-label={t('common.delete')}
             >
               −
             </button>
@@ -69,7 +72,7 @@ export function CustomRepInput({ exercise, open, onAdd, onClose }: Props) {
               className="px-5 h-11 rounded-xl font-bold text-sm disabled:opacity-30 active:scale-90 transition-transform"
               style={{ background: exercise.color, color: '#000' }}
             >
-              + Qo'sh
+              + {t('common.add')}
             </button>
           </div>
         </motion.div>

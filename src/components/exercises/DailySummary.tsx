@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Flame, Award, Activity } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { clamp } from '@/lib/utils';
 
 interface Props {
@@ -11,13 +12,13 @@ interface Props {
   bestStreak: number;
 }
 
-function getMessage(pct: number, done: boolean): { text: string; emoji: string } {
-  if (done) return { text: "Bugun tugadi! Zo'r ish!", emoji: '🎉' };
-  if (pct === 0) return { text: "Boshlash vaqti", emoji: '🚀' };
-  if (pct < 25) return { text: "Yaxshi boshlangan", emoji: '💪' };
-  if (pct < 50) return { text: "Davom eting", emoji: '🔥' };
-  if (pct < 75) return { text: "Yarmidan oshdingiz", emoji: '⚡' };
-  return { text: "Sal qoldi!", emoji: '🎯' };
+function getMessageKey(pct: number, done: boolean): { key: string; emoji: string } {
+  if (done) return { key: 'today.summary.perfect', emoji: '🎉' };
+  if (pct === 0) return { key: 'today.summary.justStarted', emoji: '🚀' };
+  if (pct < 25) return { key: 'today.summary.keepGoing', emoji: '💪' };
+  if (pct < 50) return { key: 'today.summary.keepGoing', emoji: '🔥' };
+  if (pct < 75) return { key: 'today.summary.halfwayThere', emoji: '⚡' };
+  return { key: 'today.summary.almostThere', emoji: '🎯' };
 }
 
 export function DailySummary({
@@ -28,9 +29,10 @@ export function DailySummary({
   currentStreak,
   bestStreak
 }: Props) {
+  const { t } = useTranslation();
   const pct = clamp((totalReps / Math.max(targetReps, 1)) * 100, 0, 100);
   const allDone = exercisesCompleted === exercisesTotal && exercisesTotal > 0;
-  const msg = getMessage(pct, allDone);
+  const msg = getMessageKey(pct, allDone);
 
   return (
     <motion.div
@@ -48,10 +50,10 @@ export function DailySummary({
     >
       <div className="flex items-start justify-between mb-3">
         <div className="min-w-0">
-          <div className="section-label mb-1.5">Bugungi progress</div>
+          <div className="section-label mb-1.5">{t('today.title')}</div>
           <div className="text-sm font-bold flex items-center gap-2">
             <span className="text-lg leading-none">{msg.emoji}</span>
-            {msg.text}
+            {t(msg.key)}
           </div>
         </div>
         <div className="text-right shrink-0">
@@ -88,28 +90,28 @@ export function DailySummary({
           icon={<Activity size={14} />}
           value={`${totalReps}`}
           subValue={`/ ${targetReps}`}
-          label="Mashqlar"
+          label={t('common.reps')}
           color="var(--primary)"
         />
         <Stat
           icon={<Flame size={14} />}
           value={currentStreak.toString()}
-          subValue="kun"
-          label="Streak"
+          subValue={t('common.days')}
+          label={t('history.streak.label')}
           color={currentStreak > 0 ? '#f59e0b' : 'var(--text-faint)'}
         />
         <Stat
           icon={<Award size={14} />}
           value={`${exercisesCompleted}`}
           subValue={`/ ${exercisesTotal}`}
-          label="Bajarildi"
+          label={t('common.completed')}
           color={allDone ? 'var(--primary)' : 'var(--text-dim)'}
         />
       </div>
 
       {bestStreak > currentStreak && bestStreak > 0 && (
         <div className="text-[10px] text-faint text-center mt-2">
-          Sizning rekordingiz: <b className="text-primary">{bestStreak} kun</b>
+          {t('today.streakCard.best')}: <b className="text-primary">{bestStreak} {t('common.days')}</b>
         </div>
       )}
     </motion.div>

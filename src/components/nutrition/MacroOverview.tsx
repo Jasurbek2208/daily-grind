@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { clamp } from '@/lib/utils';
 import type { MacroTargets, MacroTotals } from '@/lib/macros';
 
@@ -7,13 +8,15 @@ interface Props {
   targets: MacroTargets;
 }
 
-const STATS: { key: keyof MacroTotals; label: string; unit: string; emoji: string; color: string }[] = [
-  { key: 'kcal',    label: 'Kaloriya', unit: 'kcal', emoji: '🔥', color: '#f59e0b' },
-  { key: 'carbs',   label: 'Uglevod',  unit: 'g',    emoji: '🍞', color: '#0ea5e9' },
-  { key: 'fat',     label: 'Yog\'',    unit: 'g',    emoji: '🥑', color: '#84cc16' }
-];
-
 export function MacroOverview({ macros, targets }: Props) {
+  const { t } = useTranslation();
+
+  const stats: { key: keyof MacroTotals; label: string; unit: string; emoji: string; color: string }[] = [
+    { key: 'kcal',    label: t('nutrition.macro.calories'), unit: 'kcal',          emoji: '🔥', color: '#f59e0b' },
+    { key: 'carbs',   label: t('nutrition.macro.carbs'),    unit: t('common.grams'), emoji: '🍞', color: '#0ea5e9' },
+    { key: 'fat',     label: t('nutrition.macro.fat'),      unit: t('common.grams'), emoji: '🥑', color: '#84cc16' }
+  ];
+
   const proteinPct = clamp((macros.protein / Math.max(targets.protein, 1)) * 100, 0, 100);
   const radius = 56;
   const circumference = 2 * Math.PI * radius;
@@ -53,23 +56,23 @@ export function MacroOverview({ macros, targets }: Props) {
             >
               {Math.round(macros.protein)}
             </div>
-            <div className="text-[10px] text-faint mt-0.5">/ {targets.protein}g</div>
+            <div className="text-[10px] text-faint mt-0.5">/ {targets.protein}{t('common.grams')}</div>
           </div>
         </div>
         <div className="flex-1 min-w-0">
-          <div className="section-label mb-1">🥩 Protein</div>
+          <div className="section-label mb-1">🥩 {t('nutrition.macro.protein')}</div>
           <div className="font-display text-2xl" style={{ color: '#8b5cf6' }}>
             {Math.round(proteinPct)}%
           </div>
           <div className="text-xs text-faint mt-1">
-            Qoldi:{' '}
+            {t('common.remaining')}:{' '}
             <b style={{ color: '#8b5cf6' }}>
-              {Math.max(0, Math.round(targets.protein - macros.protein))}g
+              {Math.max(0, Math.round(targets.protein - macros.protein))}{t('common.grams')}
             </b>
           </div>
           {proteinPct >= 100 && (
             <div className="text-[10px] font-bold mt-1.5" style={{ color: '#8b5cf6' }}>
-              ✓ Bajarildi
+              {t('nutrition.macro.completed')}
             </div>
           )}
         </div>
@@ -77,7 +80,7 @@ export function MacroOverview({ macros, targets }: Props) {
 
       {/* Secondary macros */}
       <div className="grid grid-cols-3 gap-2">
-        {STATS.map((stat) => {
+        {stats.map((stat) => {
           const value = macros[stat.key];
           const target = targets[stat.key];
           const pct = clamp((value / Math.max(target, 1)) * 100, 0, 100);

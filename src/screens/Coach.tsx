@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, Trash2, Settings as SettingsIcon, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
 import { useLayoutContext } from '@/components/layout/AppLayout';
@@ -13,6 +14,7 @@ import { SuggestedPrompts } from '@/components/ai/SuggestedPrompts';
 import { ApiKeyDialog } from '@/components/ai/ApiKeyDialog';
 
 export function Coach() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const uid = useAuthStore((s) => s.user?.uid ?? null);
   const profile = useUserStore((s) => s.profile);
@@ -35,7 +37,7 @@ export function Coach() {
   }
 
   async function handleClear() {
-    if (!confirm("Barcha xabarlarni o'chirishni tasdiqlaysizmi?")) return;
+    if (!confirm(t('coach.clear_confirm'))) return;
     await chat.clear();
   }
 
@@ -54,7 +56,7 @@ export function Coach() {
             onClick={() => navigate(-1)}
             className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
             style={{ background: 'var(--dim)' }}
-            aria-label="Orqaga"
+            aria-label={t('common.back')}
           >
             <ChevronLeft size={20} />
           </button>
@@ -70,9 +72,9 @@ export function Coach() {
               <Sparkles size={16} className="text-white" />
             </div>
             <div>
-              <div className="font-display text-base leading-none">AI Murabbiy</div>
+              <div className="font-display text-base leading-none">{t('coach.title')}</div>
               <div className="text-[10px] mt-0.5" style={{ color: 'var(--text-faint)' }}>
-                {hasKey ? 'DeepSeek · faol' : 'Kalit kerak'}
+                {hasKey ? t('coach.subtitle_active') : t('coach.subtitle_nokey')}
               </div>
             </div>
           </div>
@@ -81,7 +83,7 @@ export function Coach() {
             onClick={() => setKeyDialogOpen(true)}
             className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
             style={{ background: 'var(--dim)', color: 'var(--text-dim)' }}
-            aria-label="API kaliti"
+            aria-label={t('coach.keyDialog.keyLabel')}
           >
             <SettingsIcon size={16} />
           </button>
@@ -91,7 +93,7 @@ export function Coach() {
               onClick={handleClear}
               className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
               style={{ background: 'var(--dim)', color: 'var(--text-faint)' }}
-              aria-label="Tozalash"
+              aria-label={t('coach.clear')}
             >
               <Trash2 size={14} />
             </button>
@@ -169,14 +171,14 @@ export function Coach() {
                 boxShadow: '0 4px 16px rgba(139, 92, 246, 0.4)'
               }}
             >
-              <Sparkles size={16} /> AI Murabbiyni faollashtirish
+              <Sparkles size={16} /> {t('coach.activate')}
             </button>
           ) : (
             <ChatInput
               onSend={handleSend}
               onAbort={chat.abort}
               sending={chat.sending}
-              placeholder="So'rang yoki '20 ta pushup qildim' deb yozing..."
+              placeholder={t('coach.placeholder')}
             />
           )}
         </div>

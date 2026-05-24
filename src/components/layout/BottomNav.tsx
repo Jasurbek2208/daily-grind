@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Home,
   CalendarDays,
@@ -11,20 +12,22 @@ import {
 
 interface NavItem {
   to: string;
-  label: string;
+  labelKey: string;
   Icon: LucideIcon;
   end?: boolean;
 }
 
 const ITEMS: NavItem[] = [
-  { to: '/',          label: 'Bugun',      Icon: Home,         end: true },
-  { to: '/history',   label: 'Tarix',      Icon: CalendarDays },
-  { to: '/stats',     label: 'Statistika', Icon: TrendingUp },
-  { to: '/nutrition', label: 'Ovqat',      Icon: Apple },
-  { to: '/friends',   label: "Do'stlar",   Icon: Users }
+  { to: '/',          labelKey: 'nav.today',     Icon: Home,         end: true },
+  { to: '/history',   labelKey: 'nav.history',   Icon: CalendarDays },
+  { to: '/stats',     labelKey: 'nav.stats',     Icon: TrendingUp },
+  { to: '/nutrition', labelKey: 'nav.nutrition', Icon: Apple },
+  { to: '/friends',   labelKey: 'nav.friends',   Icon: Users }
 ];
 
 export function BottomNav() {
+  const { t } = useTranslation();
+
   return (
     <nav
       className="fixed bottom-0 inset-x-0 z-40 pb-safe"
@@ -61,7 +64,7 @@ export function BottomNav() {
                     transition: 'color 0.2s'
                   }}
                 >
-                  {item.label}
+                  {t(item.labelKey)}
                 </span>
               </div>
             )}

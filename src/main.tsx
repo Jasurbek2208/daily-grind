@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@/lib/i18n';
 import App from './App';
 import { initPWA } from './lib/pwa';
 import './styles/index.css';

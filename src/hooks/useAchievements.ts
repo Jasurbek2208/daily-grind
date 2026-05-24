@@ -35,11 +35,45 @@ export interface UseAchievementsReturn {
   levelProgress: number; // 0..1
 }
 
+const ACK_STORAGE_PREFIX = 'dg.achievements.ack.';
+
+function ackStorageKey(uid: string | null): string | null {
+  return uid ? `${ACK_STORAGE_PREFIX}${uid}` : null;
+}
+
+function loadAcknowledged(uid: string | null): Set<string> {
+  const key = ackStorageKey(uid);
+  if (!key) return new Set();
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function saveAcknowledged(uid: string | null, ids: Set<string>): void {
+  const key = ackStorageKey(uid);
+  if (!key) return;
+  try {
+    localStorage.setItem(key, JSON.stringify([...ids]));
+  } catch {
+    // ignore quota / privacy mode errors
+  }
+}
+
 export function useAchievements(input: UseAchievementsInput): UseAchievementsReturn {
   const { uid, profile, stats, todayLog, friendsCount } = input;
 
   const [saved, setSaved] = useState<Record<string, Achievement>>({});
-  const [acknowledged, setAcknowledged] = useState<Set<string>>(new Set());
+  const [acknowledged, setAcknowledged] = useState<Set<string>>(() => loadAcknowledged(uid));
+
+  // Reload acknowledged set when user changes
+  useEffect(() => {
+    setAcknowledged(loadAcknowledged(uid));
+  }, [uid]);
 
   // Subscribe to unlocked achievements
   useEffect(() => {
@@ -146,6 +180,7 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
       setAcknowledged((prev) => {
         const next = new Set(prev);
         next.add(id);
+        saveAcknowledged(uid, next);
         return next;
       }),
     totalXp,

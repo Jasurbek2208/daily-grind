@@ -1,13 +1,16 @@
 {
   "name": "daily-grind",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Har kunlik mashq tracker — React + TS + Firebase + AI",
   "scripts": {
     "dev": "vite",
+    "host": "vite --host",
     "build": "tsc -b && vite build",
     "preview": "vite preview --port 4173",
+    "start": "vite --open /dist/index.html",
+    "clean": "rm -rf dist",
     "type-check": "tsc --noEmit",
     "lint": "eslint . --ext ts,tsx",
     "diag": "tsc -b -f --diagnostics --extendedDiagnostics"
@@ -16,6 +19,9 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.1",
+    "react-i18next": "^15.0.0",
+    "i18next": "^24.0.0",
+    "i18next-browser-languagedetector": "^8.0.0",
     "firebase": "^11.1.0",
     "zustand": "^5.0.2",
     "framer-motion": "^11.15.0",

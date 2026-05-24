@@ -1,8 +1,17 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Camera, Trash2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { Spinner } from '@/components/ui/Spinner';
+import {
+  AVATAR_MAX_FILE_SIZE,
+  compressImage,
+  isImageFile
+} from '@/lib/image';
+import { useUIStore } from '@/store/uiStore';
 import type { UserProfile } from '@/types';
 
 interface Props {
@@ -12,20 +21,59 @@ interface Props {
   onSave: (updates: Partial<UserProfile>) => Promise<void>;
 }
 
-const GOALS: { id: UserProfile['goal']; label: string; emoji: string }[] = [
-  { id: 'general',     label: 'Umumiy salomatlik', emoji: '💚' },
-  { id: 'strength',    label: 'Kuch va massa',     emoji: '💪' },
-  { id: 'endurance',   label: 'Chidamlilik',       emoji: '🏃' },
-  { id: 'weight_loss', label: 'Ozish',             emoji: '⚖️' }
+const GOAL_OPTIONS: { id: UserProfile['goal']; emoji: string }[] = [
+  { id: 'general',     emoji: '💚' },
+  { id: 'strength',    emoji: '💪' },
+  { id: 'endurance',   emoji: '🏃' },
+  { id: 'weight_loss', emoji: '⚖️' }
 ];
 
 export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
+  const { t } = useTranslation();
+  const pushToast = useUIStore((s) => s.pushToast);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [weight, setWeight] = useState(String(profile.weight));
   const [height, setHeight] = useState(String(profile.height));
   const [age, setAge] = useState(profile.age ? String(profile.age) : '');
   const [goal, setGoal] = useState<UserProfile['goal']>(profile.goal);
+  const [photoURL, setPhotoURL] = useState<string | null>(profile.photoURL);
+  const [photoDirty, setPhotoDirty] = useState(false);
+  const [compressing, setCompressing] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  async function handlePickFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    // Reset the input so picking the same file twice still fires `change`
+    e.target.value = '';
+    if (!file) return;
+
+    if (!isImageFile(file)) {
+      pushToast({ message: t('profile.editDialog.avatar.errorType'), type: 'error' });
+      return;
+    }
+    if (file.size > AVATAR_MAX_FILE_SIZE) {
+      pushToast({ message: t('profile.editDialog.avatar.errorSize'), type: 'error' });
+      return;
+    }
+
+    setCompressing(true);
+    try {
+      const dataUrl = await compressImage(file);
+      setPhotoURL(dataUrl);
+      setPhotoDirty(true);
+    } catch {
+      pushToast({ message: t('profile.editDialog.avatar.errorGeneric'), type: 'error' });
+    } finally {
+      setCompressing(false);
+    }
+  }
+
+  function handleRemovePhoto() {
+    setPhotoURL(null);
+    setPhotoDirty(true);
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -40,13 +88,16 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
         return;
       }
 
-      await onSave({
+      const updates: Partial<UserProfile> = {
         displayName: displayName.trim(),
         weight: Math.max(30, Math.min(300, w)),
         height: Math.max(100, Math.min(250, h)),
         age: a,
         goal
-      });
+      };
+      if (photoDirty) updates.photoURL = photoURL;
+
+      await onSave(updates);
       onClose();
     } finally {
       setSaving(false);
@@ -84,22 +135,100 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="section-label">Profil</div>
-                  <div className="font-display text-2xl mt-1">Tahrirlash</div>
+                  <div className="section-label">{t('profile.title')}</div>
+                  <div className="font-display text-2xl mt-1">{t('profile.editDialog.title')}</div>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
                   className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90"
                   style={{ background: 'var(--dim)' }}
-                  aria-label="Yopish"
+                  aria-label={t('common.close')}
                 >
                   <X size={18} />
                 </button>
               </div>
 
+              {/* Avatar picker */}
+              <div className="flex flex-col items-center pt-1">
+                <div className="relative">
+                  <Avatar
+                    src={photoURL}
+                    name={displayName || profile.displayName}
+                    size={96}
+                  />
+                  {compressing && (
+                    <div
+                      className="absolute inset-0 rounded-full flex items-center justify-center"
+                      style={{ background: 'rgba(0,0,0,0.5)' }}
+                    >
+                      <Spinner />
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={compressing || saving}
+                    className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full flex items-center justify-center active:scale-90 transition-transform shadow-lg disabled:opacity-50"
+                    style={{
+                      background: 'var(--primary)',
+                      color: '#000',
+                      border: '2px solid var(--card)'
+                    }}
+                    aria-label={t('profile.editDialog.avatar.change')}
+                  >
+                    <Camera size={16} />
+                  </button>
+                </div>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handlePickFile}
+                />
+
+                <div className="flex items-center gap-2 mt-3">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={compressing || saving}
+                    className="text-xs font-bold px-3 py-1.5 rounded-full active:scale-95 transition-transform disabled:opacity-50"
+                    style={{
+                      background: 'var(--primary-soft)',
+                      color: 'var(--primary)',
+                      border: '1.5px solid var(--primary)'
+                    }}
+                  >
+                    {photoURL
+                      ? t('profile.editDialog.avatar.change')
+                      : t('profile.editDialog.avatar.upload')}
+                  </button>
+                  {photoURL && (
+                    <button
+                      type="button"
+                      onClick={handleRemovePhoto}
+                      disabled={compressing || saving}
+                      className="text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 active:scale-95 transition-transform disabled:opacity-50"
+                      style={{
+                        background: 'var(--dim)',
+                        color: 'var(--text-dim)',
+                        border: '1.5px solid var(--border)'
+                      }}
+                    >
+                      <Trash2 size={12} />
+                      {t('profile.editDialog.avatar.remove')}
+                    </button>
+                  )}
+                </div>
+                <div className="text-[10px] text-faint mt-2 text-center">
+                  {t('profile.editDialog.avatar.hint')}
+                </div>
+              </div>
+
               <Input
-                label="Ism"
+                label={t('profile.editDialog.name')}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 required
@@ -108,31 +237,31 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
 
               <div className="grid grid-cols-3 gap-3">
                 <Input
-                  label="Vazn"
+                  label={t('profile.bodyStats.weight')}
                   type="number"
                   inputMode="decimal"
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
-                  rightAddon="kg"
+                  rightAddon={t('common.kg')}
                   step="0.1"
                   required
                 />
                 <Input
-                  label="Bo'y"
+                  label={t('profile.bodyStats.height')}
                   type="number"
                   inputMode="numeric"
                   value={height}
                   onChange={(e) => setHeight(e.target.value)}
-                  rightAddon="sm"
+                  rightAddon={t('common.cm')}
                   required
                 />
                 <Input
-                  label="Yosh"
+                  label={t('profile.bodyStats.age')}
                   type="number"
                   inputMode="numeric"
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
-                  rightAddon="yosh"
+                  rightAddon={t('onboarding.age').toLowerCase()}
                   min={10}
                   max={120}
                 />
@@ -140,10 +269,10 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
 
               <div>
                 <label className="text-xs font-bold uppercase tracking-wider text-faint mb-1.5 block">
-                  Maqsad
+                  {t('profile.editDialog.goal')}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
-                  {GOALS.map((g) => (
+                  {GOAL_OPTIONS.map((g) => (
                     <button
                       key={g.id}
                       type="button"
@@ -158,14 +287,14 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
                       }}
                     >
                       <div className="text-xl mb-0.5">{g.emoji}</div>
-                      <div className="text-xs font-bold">{g.label}</div>
+                      <div className="text-xs font-bold">{t(`onboarding.goals.${g.id}`)}</div>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <Button type="submit" size="lg" fullWidth loading={saving}>
-                Saqlash
+              <Button type="submit" size="lg" fullWidth loading={saving} disabled={compressing}>
+                {t('common.save')}
               </Button>
             </form>
           </motion.div>

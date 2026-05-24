@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { useUIStore } from '@/store/uiStore';
 
@@ -17,6 +18,7 @@ function wasRecentlyDismissed(): boolean {
 }
 
 export function InstallPrompt() {
+  const { t } = useTranslation();
   const { installable, installed, install } = usePWAInstall();
   const pushToast = useUIStore((s) => s.pushToast);
   const [dismissed, setDismissed] = useState(wasRecentlyDismissed());
@@ -27,7 +29,7 @@ export function InstallPrompt() {
     const result = await install();
     if (result === 'accepted') {
       pushToast({
-        message: "Ilova o'rnatildi!",
+        message: t('toast.installed'),
         type: 'celebrate',
         emoji: '📲'
       });
@@ -61,16 +63,16 @@ export function InstallPrompt() {
             <Download size={20} color="#000" strokeWidth={2.5} />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="font-bold text-sm">Ilovani o'rnating</div>
+            <div className="font-bold text-sm">{t('pwa.install.title')}</div>
             <div className="text-xs mt-0.5" style={{ color: 'var(--text-dim)' }}>
-              Tezroq ishlaydi, offline rejimda ham mavjud bo'ladi
+              {t('pwa.install.subtitle')}
             </div>
           </div>
           <button
             onClick={handleDismiss}
             className="w-8 h-8 rounded-lg flex items-center justify-center active:scale-90 shrink-0"
             style={{ color: 'var(--text-faint)' }}
-            aria-label="Yopish"
+            aria-label={t('common.close')}
           >
             <X size={16} />
           </button>
@@ -85,14 +87,14 @@ export function InstallPrompt() {
               border: '1.5px solid var(--border)'
             }}
           >
-            Keyinroq
+            {t('pwa.install.later')}
           </button>
           <button
             onClick={handleInstall}
             className="flex-[2] py-2 rounded-lg text-xs font-bold active:scale-95 transition-transform"
             style={{ background: 'var(--primary)', color: '#000' }}
           >
-            Hozir o'rnatish
+            {t('pwa.install.installNow')}
           </button>
         </div>
       </motion.div>

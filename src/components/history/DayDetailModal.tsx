@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
-import { EXERCISES } from '@/config/exercises';
-import { fromDateKey, fullDay } from '@/lib/dates';
+import { useTranslation } from 'react-i18next';
+import { EXERCISES, getExerciseName } from '@/config/exercises';
+import { fromDateKey, fullDay, getDateFnsLocale } from '@/lib/dates';
 import { isDayCompleted, totalRepsForDay } from '@/lib/stats';
 import type { DayLog } from '@/types';
 import { Button } from '@/components/ui/Button';
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function DayDetailModal({ open, date, log, onClose }: Props) {
+  const { t } = useTranslation();
   const uid = useAuthStore((s) => s.user?.uid ?? null);
   const pushToast = useUIStore((s) => s.pushToast);
 
@@ -30,13 +32,13 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
 
   async function handleDelete() {
     if (!uid || !date) return;
-    if (!confirm("Bu kunning barcha mashqlarini o'chirishni tasdiqlaysizmi?")) return;
+    if (!confirm(t('nutrition.reset_confirm'))) return;
     try {
       await deleteDay(uid, date);
-      pushToast({ message: "Kun o'chirildi", type: 'info', emoji: '🗑️' });
+      pushToast({ message: t('toast.day_deleted'), type: 'info', emoji: '🗑️' });
       onClose();
     } catch (err) {
-      pushToast({ message: 'Xato', type: 'error' });
+      pushToast({ message: t('common.error'), type: 'error' });
       console.error(err);
     }
   }
@@ -91,14 +93,14 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
                     {dayName}
                   </div>
                   <div className="font-display text-3xl tracking-wider leading-none mt-1">
-                    {format(dateObj, 'd MMMM')}
+                    {format(dateObj, 'd MMMM', { locale: getDateFnsLocale() })}
                   </div>
                 </div>
                 <button
                   onClick={onClose}
                   className="w-9 h-9 rounded-full flex items-center justify-center active:scale-90 transition-transform"
                   style={{ background: 'var(--dim)' }}
-                  aria-label="Yopish"
+                  aria-label={t('common.close')}
                 >
                   <X size={18} />
                 </button>
@@ -115,19 +117,19 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
                 }}
               >
                 <div>
-                  <div className="text-xs text-faint">Bu kuni jami</div>
+                  <div className="text-xs text-faint">{t('common.total')}</div>
                   <div
                     className="font-display text-4xl leading-none mt-1"
                     style={{ color: completed ? 'var(--primary)' : 'var(--text)' }}
                   >
                     {totalReps}
                   </div>
-                  <div className="text-xs text-faint">ta mashq</div>
+                  <div className="text-xs text-faint">{t('common.reps')}</div>
                 </div>
                 {completed && (
                   <div className="text-right">
                     <div className="text-3xl mb-1">🏆</div>
-                    <div className="text-xs font-bold text-primary">BAJARILDI</div>
+                    <div className="text-xs font-bold text-primary">{t('history.dayDetail.completed')}</div>
                   </div>
                 )}
               </div>
@@ -149,7 +151,7 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
                         <span className="text-xl shrink-0">{ex.emoji}</span>
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between items-baseline">
-                            <span className="text-sm font-semibold">{ex.name}</span>
+                            <span className="text-sm font-semibold">{getExerciseName(t, ex.id)}</span>
                             <span
                               className="font-display text-lg leading-none"
                               style={{ color: met ? ex.color : 'var(--text)' }}
@@ -183,7 +185,7 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
                   style={{ background: 'var(--dim)', color: 'var(--text-faint)' }}
                 >
                   <div className="text-3xl mb-2">😴</div>
-                  <div className="text-sm">Bu kuni hech narsa qilinmadi</div>
+                  <div className="text-sm">{t('history.dayDetail.noActivity')}</div>
                 </div>
               )}
 
@@ -200,7 +202,7 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
               {/* Actions */}
               <div className="flex gap-2">
                 <Button variant="secondary" fullWidth onClick={onClose}>
-                  Yopish
+                  {t('common.close')}
                 </Button>
                 {log && Object.keys(log.exercises || {}).length > 0 && (
                   <Button
@@ -208,7 +210,7 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
                     onClick={handleDelete}
                     leftIcon={<Trash2 size={16} />}
                   >
-                    O'chirish
+                    {t('common.delete')}
                   </Button>
                 )}
               </div>

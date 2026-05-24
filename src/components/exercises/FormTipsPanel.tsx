@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import type { Exercise } from '@/types';
+import { getExerciseFormTips } from '@/config/exercises';
 
 interface Props {
   exercise: Exercise;
@@ -7,6 +9,9 @@ interface Props {
 }
 
 export function FormTipsPanel({ exercise, open }: Props) {
+  const { t } = useTranslation();
+  const tips = getExerciseFormTips(t, exercise.id);
+
   return (
     <AnimatePresence initial={false}>
       {open && (
@@ -28,10 +33,10 @@ export function FormTipsPanel({ exercise, open }: Props) {
               className="text-xs font-bold mb-2 flex items-center gap-1.5"
               style={{ color: exercise.color }}
             >
-              <span>📐</span> To'g'ri texnika
+              <span>📐</span> {t('today.exercise.formTips')}
             </div>
             <ul className="space-y-1.5">
-              {exercise.formTips.map((tip, i) => (
+              {tips.map((tip, i) => (
                 <li
                   key={i}
                   className="text-xs leading-relaxed flex gap-2"

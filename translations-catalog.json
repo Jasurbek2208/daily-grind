@@ -1,0 +1,1717 @@
+{
+  "en": {
+    "common": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "delete": "Delete",
+      "add": "Add",
+      "edit": "Edit",
+      "loading": "Loading...",
+      "error": "Error",
+      "retry": "Try again",
+      "confirm": "Confirm",
+      "back": "Back",
+      "next": "Next",
+      "done": "Done",
+      "yes": "Yes",
+      "no": "No",
+      "search": "Search",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "reset": "Reset",
+      "submit": "Submit",
+      "optional": "Optional",
+      "later": "Later",
+      "continue": "Continue",
+      "skip": "Skip",
+      "share": "Share",
+      "total": "Total",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "days": "days",
+      "reps": "reps",
+      "grams": "g",
+      "kg": "kg",
+      "cm": "cm",
+      "kcal": "kcal",
+      "perDay": "per day",
+      "remaining": "remaining",
+      "completed": "completed",
+      "notFound": "Not found",
+      "xp": "XP"
+    },
+    "nav": {
+      "today": "Today",
+      "history": "History",
+      "stats": "Stats",
+      "nutrition": "Nutrition",
+      "friends": "Friends"
+    },
+    "auth": {
+      "signIn": "Sign in with Google",
+      "welcome": "Welcome to Daily Grind",
+      "tagline": "Build daily habits. Track progress. Stay consistent.",
+      "features": {
+        "streak": "Daily streak tracking",
+        "ai": "AI coaching in your language",
+        "friends": "Compete with friends",
+        "offline": "Works offline"
+      },
+      "signing_in": "Signing in..."
+    },
+    "onboarding": {
+      "title": "Set up your profile",
+      "subtitle": "We'll personalize your targets",
+      "weight": "Weight",
+      "height": "Height",
+      "age": "Age",
+      "goal": "Goal",
+      "goals": {
+        "general": "General fitness",
+        "strength": "Strength & muscle",
+        "endurance": "Endurance",
+        "weight_loss": "Weight loss"
+      },
+      "weightHint": "Used to calculate protein target",
+      "ageHint": "Optional",
+      "start": "Get started",
+      "step": "Step {{current}} of {{total}}"
+    },
+    "today": {
+      "title": "Today",
+      "subtitle": "{{day}} · {{reps}} reps done",
+      "streakCard": {
+        "current": "Current streak",
+        "best": "Best streak",
+        "days": "{{count}} day",
+        "days_plural": "{{count}} days"
+      },
+      "summary": {
+        "progress": "{{done}} of {{total}} exercises done",
+        "totalReps": "{{count}} reps today",
+        "keepGoing": "Keep going!",
+        "almostThere": "Almost there!",
+        "greatJob": "Great job!",
+        "halfwayThere": "Halfway there!",
+        "justStarted": "Just getting started!",
+        "perfect": "Perfect day! 🎉"
+      },
+      "exercise": {
+        "done": "Done",
+        "target": "Target: {{target}}",
+        "formTips": "Form tips",
+        "customInput": "Custom amount",
+        "addReps": "Add reps"
+      },
+      "celebration": {
+        "title": "Day completed!",
+        "streak": "🔥 {{count}} day streak",
+        "totalReps": "{{count}} total reps"
+      },
+      "note": "Add a note for today",
+      "guide": "Guide"
+    },
+    "history": {
+      "title": "History",
+      "subtitle": "Your workout history",
+      "streak": {
+        "current": "Current streak",
+        "best": "Best streak",
+        "last28": "Last 28 days: {{done}}/28"
+      },
+      "heatmap": {
+        "title": "28-day map",
+        "subtitle": "Darker = more reps",
+        "total": "{{count}} reps",
+        "less": "Less",
+        "more": "More"
+      },
+      "lastDays": "Last 7 days",
+      "today": "Today",
+      "noActivity": "No activity",
+      "dayDetail": {
+        "total": "{{count}} reps",
+        "completed": "COMPLETED",
+        "noActivity": "No workouts done",
+        "note": "Note"
+      },
+      "hint": "Tap any day to see details"
+    },
+    "stats": {
+      "title": "Statistics",
+      "subtitle": "Detailed analytics",
+      "overview": {
+        "streak": "Streak",
+        "bestStreak": "Best streak",
+        "completionRate": "Success rate",
+        "activeDays": "Active days"
+      },
+      "totalReps": {
+        "label": "Total completed",
+        "sublabel": "reps · last 90 days"
+      },
+      "trend": {
+        "title": "Trend",
+        "subtitle": "Daily total reps",
+        "selector": {
+          "week": "7d",
+          "twoWeeks": "14d",
+          "month": "30d"
+        }
+      },
+      "insights": {
+        "title": "Smart insights"
+      },
+      "perExercise": {
+        "title": "By exercise",
+        "subtitle": "14-day history",
+        "best": "Best: {{value}}",
+        "totalReps": "Total: {{value}}"
+      },
+      "weekComparison": {
+        "title": "4-week comparison",
+        "subtitle": "Weekly totals",
+        "labels": {
+          "threeWeeksAgo": "3 weeks ago",
+          "twoWeeksAgo": "2 weeks ago",
+          "lastWeek": "Last week",
+          "thisWeek": "This week"
+        }
+      },
+      "dayOfWeek": {
+        "title": "By day of week",
+        "subtitle": "Which day do you work out most?"
+      },
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      },
+      "noData": "No data yet"
+    },
+    "nutrition": {
+      "title": "Nutrition",
+      "subtitle": "Daily macro & protein intake",
+      "reset": "Reset",
+      "macro": {
+        "protein": "Protein",
+        "carbs": "Carbs",
+        "fat": "Fat",
+        "calories": "Calories",
+        "goal": "Goal: {{value}}{{unit}}/day",
+        "remaining": "Remaining: {{value}}{{unit}}",
+        "completed": "✓ Goal reached"
+      },
+      "trend": {
+        "title": "7-day protein",
+        "target": "Target: {{value}}g/day"
+      },
+      "log": {
+        "title": "Today's log",
+        "entries": "{{count}} food item",
+        "entries_plural": "{{count}} food items",
+        "empty": "No food logged yet",
+        "emptyHint": "Pick from the list below"
+      },
+      "picker": {
+        "title": "Add food",
+        "search": "Search...",
+        "notFound": "Not found. Try adding custom food.",
+        "addCustom": "Add custom food"
+      },
+      "categories": {
+        "all": "All",
+        "meat": "Meat",
+        "dairy": "Dairy",
+        "plant": "Plant",
+        "grain": "Grains",
+        "supplement": "Supplements"
+      },
+      "custom": {
+        "title": "Custom food",
+        "subtitle": "Add",
+        "name": "Food name",
+        "namePlaceholder": "E.g. Home-cooked pasta",
+        "protein": "Protein",
+        "calories": "Calories",
+        "caloriesHint": "Auto-calculated if left empty",
+        "carbs": "Carbs",
+        "fat": "Fat",
+        "add": "Add food"
+      },
+      "quickAdd": {
+        "title": "Quick add",
+        "hint": "When you know the grams but not the full macros"
+      },
+      "infoCard": {
+        "title": "Info",
+        "formula": "Protein: {{weight}}kg × {{multiplier}} = {{target}}g/day",
+        "tdee": "Your TDEE ≈ {{kcal}} kcal/day ({{goal}} goal)",
+        "change": "Change multiplier in Settings"
+      },
+      "reset_confirm": "Reset all today's food entries?"
+    },
+    "friends": {
+      "title": "Friends",
+      "subtitle_none": "Work out with friends",
+      "subtitle": "{{count}} friend{{plural}} · you are #{{rank}}",
+      "add": "Add",
+      "tabs": {
+        "leaderboard": "Leaderboard",
+        "friends": "Friends",
+        "activity": "Activity"
+      },
+      "leaderboard": {
+        "sortStreak": "Streak",
+        "sortReps": "Reps",
+        "sortDays": "Days",
+        "empty": "No friends yet",
+        "emptyHint": "Add friends and compete together",
+        "you": "You",
+        "metricStreak": "{{value}} days",
+        "metricReps": "{{value}} reps",
+        "metricDays": "{{value}} days done"
+      },
+      "list": {
+        "title": "Friends ({{count}})",
+        "empty": "No friends yet",
+        "incoming": "Received requests ({{count}})",
+        "outgoing": "Sent requests ({{count}})",
+        "myHandle": "Your handle",
+        "copyHandle": "Copy",
+        "pending": "⏳ Awaiting response",
+        "addFirst": "Add your first friend"
+      },
+      "request": {
+        "accept": "Accept",
+        "reject": "Reject",
+        "cancel": "Cancel",
+        "accepted": "You are now friends with {{name}}! 🤝",
+        "sent": "Request sent to {{name}}",
+        "removed": "Friend removed"
+      },
+      "addDialog": {
+        "title": "Add friend",
+        "subtitle": "New friend",
+        "description": "Enter your friend's @handle (visible in their Settings)",
+        "placeholder": "@handle",
+        "search": "Search",
+        "notFound": "User not found",
+        "notFoundHint": "Check that the handle is correct",
+        "send": "Send request",
+        "sent": "Sent!",
+        "searchError": "Search error"
+      },
+      "activity": {
+        "title": "Recent activity",
+        "empty": "No activity yet",
+        "emptyHint": "When your friends work out, it'll show here",
+        "types": {
+          "completed_day": "completed a workout day ({{totalReps}} reps)",
+          "streak_milestone": "hit a {{streak}}-day streak!",
+          "personal_record": "new record: {{exerciseId}} — {{recordValue}}",
+          "level_up": "reached level {{level}}!",
+          "achievement_unlocked": "unlocked a new achievement"
+        }
+      },
+      "remove_confirm": "Remove {{name}} from friends?"
+    },
+    "coach": {
+      "title": "AI Coach",
+      "subtitle_active": "DeepSeek · active",
+      "subtitle_nokey": "API key required",
+      "clear": "Clear chat",
+      "clear_confirm": "Delete all messages?",
+      "activate": "✨ Activate AI Coach",
+      "placeholder": "Ask anything or type '20 pushups done'...",
+      "suggestions": {
+        "title": "Try one of these",
+        "prompts": {
+          "log": "I did 20 pushups",
+          "progress": "How is my progress today?",
+          "food": "I ate 2 eggs",
+          "form": "Explain pushup form",
+          "advice": "How can I get better results?"
+        }
+      },
+      "keyDialog": {
+        "title": "DeepSeek API key",
+        "subtitle": "Set up AI Coach",
+        "steps": {
+          "1": "Sign up at platform.deepseek.com",
+          "2": "Go to API Keys section",
+          "3": "Click 'Create new API key'",
+          "4": "Paste the key below"
+        },
+        "openSite": "Open DeepSeek platform",
+        "keyLabel": "API key",
+        "keyPlaceholder": "sk-...",
+        "privacy": "Your key is stored only on this device (localStorage). It is never sent to our servers. All requests go directly to DeepSeek.",
+        "saveAndVerify": "Verify and save",
+        "invalidKey": "Invalid key",
+        "failedKey": "Key did not work. Please check.",
+        "networkError": "Verification failed. Check your internet connection.",
+        "activated": "AI Coach activated! ✨"
+      },
+      "errors": {
+        "noKey": "AI key not configured. Add your key in Settings.",
+        "invalidKey": "Invalid API key (401)",
+        "noCredit": "Insufficient balance on DeepSeek account",
+        "rateLimited": "Too many requests. Try again later.",
+        "network": "Connection error. Check your internet."
+      },
+      "settings": {
+        "label": "AI Coach",
+        "active": "DeepSeek key configured",
+        "inactive": "Key required",
+        "remove": "Remove key",
+        "configure": "Configure",
+        "remove_confirm": "Remove API key?"
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "edit": "Edit",
+      "level": "Level",
+      "nextLevel": "To next level: {{xp}} XP",
+      "bodyStats": {
+        "weight": "Weight",
+        "height": "Height",
+        "age": "Age"
+      },
+      "achievements": {
+        "title": "Achievements",
+        "count": "{{done}} / {{total}}",
+        "categories": {
+          "all": "All",
+          "streak": "Streak",
+          "reps": "Reps",
+          "days": "Days",
+          "exercise": "Exercises",
+          "social": "Social",
+          "misc": "Misc"
+        },
+        "unlocked": "✓ {{date}}",
+        "newUnlock": "New achievement!",
+        "continueCta": "Continue"
+      },
+      "editDialog": {
+        "title": "Edit profile",
+        "name": "Name",
+        "goal": "Goal"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Profile & app preferences",
+      "sections": {
+        "profile": "Profile",
+        "body": "Body stats",
+        "protein": "Protein target",
+        "theme": "Theme",
+        "language": "Language",
+        "notifications": "Reminders",
+        "ai": "AI Coach",
+        "guide": "User guide",
+        "account": "Account"
+      },
+      "protein": {
+        "multiplier": "Multiplier",
+        "unit": "g/kg",
+        "labels": {
+          "low": "general",
+          "mid": "active",
+          "high": "bodybuilding"
+        },
+        "formula": "{{weight}}kg × {{mult}} = {{target}}g/day"
+      },
+      "theme": {
+        "dark": "Dark",
+        "light": "Light",
+        "auto": "Auto"
+      },
+      "notifications": {
+        "toggle": "Daily reminder",
+        "hint": "Receive a reminder at set time",
+        "timeLabel": "Reminder time",
+        "warning": "Reminder only works when the app is open or installed as PWA.",
+        "unsupported": "Your browser does not support notifications.",
+        "blocked": "Notifications are blocked. Enable in browser settings.",
+        "enabled": "Reminders enabled 🔔",
+        "disabled": "Reminders disabled"
+      },
+      "guide": {
+        "label": "User guide",
+        "hint": "Tips, FAQ, exercise schedules"
+      },
+      "coming_soon": "Coming soon",
+      "language_switcher": {
+        "label": "Language",
+        "current": "{{lang}}"
+      },
+      "placeholder": {
+        "profile_edit": "Edit profile",
+        "language": "Language",
+        "step": "{{step}}"
+      },
+      "signOut": "Sign out",
+      "signOut_confirm": "Sign out of your account?",
+      "version": "Daily Grind v{{version}}"
+    },
+    "guide": {
+      "title": "Guide",
+      "subtitle": "How to use the app",
+      "sections": {
+        "what": {
+          "title": "What is Daily Grind?",
+          "content": "A daily bodyweight workout habit tracker. Do your reps every day, build a streak, and improve your fitness over time — no gym needed."
+        },
+        "schedule": {
+          "title": "100/100/100 Plan",
+          "content": "The default goal is 100 pushups, 100 squats, 100 sit-ups per day. You can split these into sets throughout the day."
+        },
+        "form": {
+          "title": "Proper technique",
+          "content": "Quality beats quantity. Tap ℹ on any exercise card to see form tips."
+        },
+        "exercises": {
+          "title": "Exercise list"
+        },
+        "faq": {
+          "title": "FAQ"
+        }
+      }
+    },
+    "exercise": {
+      "names": {
+        "pushup": "Push-up",
+        "squat": "Squat",
+        "situp": "Sit-up",
+        "burpee": "Burpee",
+        "jumpjack": "Jumping Jack",
+        "lunge": "Lunge",
+        "plank": "Plank"
+      },
+      "units": {
+        "reps": "reps",
+        "seconds": "sec"
+      },
+      "muscles": {
+        "chest": "Chest",
+        "shoulders": "Shoulders",
+        "triceps": "Triceps",
+        "core": "Core",
+        "quads": "Quads",
+        "glutes": "Glutes",
+        "hamstrings": "Hamstrings",
+        "calves": "Calves",
+        "abs": "Abs",
+        "fullbody": "Full body",
+        "cardio": "Cardio",
+        "hip_flexors": "Hip flexors"
+      }
+    },
+    "achievement": {
+      "categories": {
+        "streak": "Streak",
+        "reps": "Total reps",
+        "days": "Completed days",
+        "exercise": "Exercise milestones",
+        "social": "Social",
+        "misc": "Misc"
+      },
+      "items": {
+        "streak_3": { "title": "First Steps", "desc": "3 days in a row" },
+        "streak_7": { "title": "One Week!", "desc": "7-day streak" },
+        "streak_14": { "title": "Two Weeks", "desc": "14 days in a row" },
+        "streak_30": { "title": "Month Champion", "desc": "30 days in a row" },
+        "streak_100": { "title": "Legend", "desc": "100 days in a row" },
+        "reps_1k": { "title": "1K Club", "desc": "1,000 total reps" },
+        "reps_5k": { "title": "5K Beast", "desc": "5,000 total reps" },
+        "reps_10k": { "title": "Ten Thousand", "desc": "10,000 total reps" },
+        "reps_50k": { "title": "50K Monster", "desc": "50,000 total reps" },
+        "day_1": { "title": "First Step", "desc": "First completed day" },
+        "day_10": { "title": "Consistent", "desc": "10 completed days" },
+        "day_30": { "title": "One Month", "desc": "30 completed days" },
+        "day_100": { "title": "100 Club", "desc": "100 completed days" },
+        "pushup_100": { "title": "Push-up 100", "desc": "100 push-ups in one day" },
+        "pushup_200": { "title": "Push-up 200", "desc": "200 push-ups in one day" },
+        "squat_100": { "title": "Squat 100", "desc": "100 squats in one day" },
+        "situp_100": { "title": "Sit-up 100", "desc": "100 sit-ups in one day" },
+        "all_seven": { "title": "Seven Stars", "desc": "All 7 exercises in one day" },
+        "first_friend": { "title": "First Friend", "desc": "Added your first friend" },
+        "friends_5": { "title": "Squad", "desc": "5 friends" },
+        "custom_food": { "title": "Home Cook", "desc": "Added a custom food entry" }
+      },
+      "newUnlock": "New achievement!",
+      "xpBonus": "+{{xp}} XP"
+    },
+    "pwa": {
+      "install": {
+        "title": "Install the app",
+        "subtitle": "Faster, works offline",
+        "installNow": "Install now",
+        "later": "Later"
+      },
+      "update": {
+        "title": "Update available",
+        "subtitle": "Tap to refresh",
+        "apply": "Update"
+      },
+      "ios": {
+        "title": "Install the app",
+        "subtitle": "For iPhone / iPad",
+        "steps": {
+          "1": "Tap the",
+          "1b": "button at the bottom",
+          "2": "Select 'Add to Home Screen'",
+          "3": "Tap 'Add' to confirm"
+        },
+        "tip": "💡 Once installed, works offline too"
+      }
+    },
+    "toast": {
+      "saved": "Saved",
+      "deleted": "Deleted",
+      "error": "Something went wrong",
+      "copied": "@{{handle}} copied",
+      "installed": "App installed! 📲",
+      "food_added": "{{name}} added",
+      "food_removed": "{{name}} removed",
+      "food_reset": "Food log reset",
+      "friend_accepted": "You are now friends with {{name}}! 🤝",
+      "request_sent": "Request sent to {{name}} ✉️",
+      "friend_removed": "Friend removed",
+      "reminder_on": "Reminders enabled 🔔",
+      "reminder_off": "Reminders disabled",
+      "permission_denied": "Notifications are blocked. Enable in browser settings.",
+      "key_removed": "API key removed",
+      "day_deleted": "Day cleared",
+      "stats_synced": "Stats updated"
+    },
+    "language": {
+      "picker": {
+        "title": "Welcome",
+        "subtitle": "Choose your language",
+        "continue": "Continue"
+      }
+    }
+  },
+
+  "uz": {
+    "common": {
+      "save": "Saqlash",
+      "cancel": "Bekor qilish",
+      "close": "Yopish",
+      "delete": "O'chirish",
+      "add": "Qo'shish",
+      "edit": "Tahrirlash",
+      "loading": "Yuklanmoqda...",
+      "error": "Xato",
+      "retry": "Qayta urinish",
+      "confirm": "Tasdiqlash",
+      "back": "Orqaga",
+      "next": "Keyingisi",
+      "done": "Bajarildi",
+      "yes": "Ha",
+      "no": "Yo'q",
+      "search": "Qidirish",
+      "copy": "Nusxalash",
+      "copied": "Nusxalandi!",
+      "reset": "Tozalash",
+      "submit": "Yuborish",
+      "optional": "Ixtiyoriy",
+      "later": "Keyinroq",
+      "continue": "Davom etish",
+      "skip": "O'tkazib yuborish",
+      "share": "Ulashish",
+      "total": "Jami",
+      "daily": "Kunlik",
+      "weekly": "Haftalik",
+      "monthly": "Oylik",
+      "days": "kun",
+      "reps": "ta",
+      "grams": "g",
+      "kg": "kg",
+      "cm": "sm",
+      "kcal": "kcal",
+      "perDay": "kunda",
+      "remaining": "qoldi",
+      "completed": "bajarildi",
+      "notFound": "Topilmadi",
+      "xp": "XP"
+    },
+    "nav": {
+      "today": "Bugun",
+      "history": "Tarix",
+      "stats": "Statistika",
+      "nutrition": "Ovqat",
+      "friends": "Do'stlar"
+    },
+    "auth": {
+      "signIn": "Google bilan kirish",
+      "welcome": "Daily Grind'ga xush kelibsiz",
+      "tagline": "Kunlik odatlar. Natijalarni kuzatish. Izchillik.",
+      "features": {
+        "streak": "Kunlik streak kuzatish",
+        "ai": "Sizning tilingizdagi AI murabbiy",
+        "friends": "Do'stlar bilan raqobat",
+        "offline": "Internet bo'lmasa ham ishlaydi"
+      },
+      "signing_in": "Kirilmoqda..."
+    },
+    "onboarding": {
+      "title": "Profilingizni sozlang",
+      "subtitle": "Maqsadlaringizni shaxsiylashtiramiz",
+      "weight": "Vazn",
+      "height": "Bo'y",
+      "age": "Yosh",
+      "goal": "Maqsad",
+      "goals": {
+        "general": "Umumiy salomatlik",
+        "strength": "Kuch va massa",
+        "endurance": "Chidamlilik",
+        "weight_loss": "Ozish"
+      },
+      "weightHint": "Protein miqdorini hisoblash uchun",
+      "ageHint": "Ixtiyoriy",
+      "start": "Boshlash",
+      "step": "{{current}}/{{total}} qadam"
+    },
+    "today": {
+      "title": "Bugun",
+      "subtitle": "{{day}} · {{reps}} ta bajarildi",
+      "streakCard": {
+        "current": "Joriy streak",
+        "best": "Rekord streak",
+        "days": "{{count}} kun"
+      },
+      "summary": {
+        "progress": "{{done}} ta / {{total}} ta mashq",
+        "totalReps": "Bugun {{count}} ta",
+        "keepGoing": "Davom eting!",
+        "almostThere": "Deyarli yetib keldingiz!",
+        "greatJob": "Zo'r bajardingiz!",
+        "halfwayThere": "Yarmi tayyor!",
+        "justStarted": "Boshladingiz!",
+        "perfect": "Mukammal kun! 🎉"
+      },
+      "exercise": {
+        "done": "BAJARILDI",
+        "target": "Maqsad: {{target}}",
+        "formTips": "Texnika maslahatlari",
+        "customInput": "O'z miqdoringiz",
+        "addReps": "Mashq qo'shish"
+      },
+      "celebration": {
+        "title": "Kun bajarildi!",
+        "streak": "🔥 {{count}} kunlik streak",
+        "totalReps": "{{count}} ta mashq"
+      },
+      "note": "Bugun uchun eslatma",
+      "guide": "Qo'llanma"
+    },
+    "history": {
+      "title": "Tarix",
+      "subtitle": "O'tgan kunlardagi mashqlaringiz",
+      "streak": {
+        "current": "Joriy streak",
+        "best": "Rekord streak",
+        "last28": "28 kun: {{done}}/28"
+      },
+      "heatmap": {
+        "title": "28 kunlik xarita",
+        "subtitle": "Quyuq rang = ko'p mashq",
+        "total": "{{count}} ta mashq",
+        "less": "Kam",
+        "more": "Ko'p"
+      },
+      "lastDays": "Oxirgi 7 kun",
+      "today": "Bugun",
+      "noActivity": "Mashq yo'q",
+      "dayDetail": {
+        "total": "{{count}} ta mashq",
+        "completed": "BAJARILDI",
+        "noActivity": "Bu kuni hech narsa qilinmadi",
+        "note": "Eslatma"
+      },
+      "hint": "Kunlarni bosib batafsil ma'lumotni ko'rishingiz mumkin"
+    },
+    "stats": {
+      "title": "Statistika",
+      "subtitle": "Batafsil tahlil va trendlar",
+      "overview": {
+        "streak": "Streak (kun)",
+        "bestStreak": "Rekord streak",
+        "completionRate": "Muvaffaqiyat",
+        "activeDays": "Aktiv kun"
+      },
+      "totalReps": {
+        "label": "Jami bajarilgan",
+        "sublabel": "ta · oxirgi 90 kun"
+      },
+      "trend": {
+        "title": "Trend",
+        "subtitle": "Kunlik jami mashq soni",
+        "selector": {
+          "week": "7k",
+          "twoWeeks": "14k",
+          "month": "30k"
+        }
+      },
+      "insights": {
+        "title": "Aqlli tahlil"
+      },
+      "perExercise": {
+        "title": "Mashqlar bo'yicha",
+        "subtitle": "14 kunlik dinamika",
+        "best": "Best: {{value}}",
+        "totalReps": "jami: {{value}}"
+      },
+      "weekComparison": {
+        "title": "4 haftalik solishtirma",
+        "subtitle": "Har haftaning jami soni",
+        "labels": {
+          "threeWeeksAgo": "3 hafta oldin",
+          "twoWeeksAgo": "2 hafta oldin",
+          "lastWeek": "O'tgan hafta",
+          "thisWeek": "Bu hafta"
+        }
+      },
+      "dayOfWeek": {
+        "title": "Hafta kunlari bo'yicha",
+        "subtitle": "Qaysi kun ko'p mashq qilasiz"
+      },
+      "days": {
+        "mon": "Du",
+        "tue": "Se",
+        "wed": "Cho",
+        "thu": "Pay",
+        "fri": "Ju",
+        "sat": "Sha",
+        "sun": "Yak"
+      },
+      "noData": "Hali ma'lumot to'planmadi"
+    },
+    "nutrition": {
+      "title": "Ovqat",
+      "subtitle": "Kunlik makro va protein iste'moli",
+      "reset": "Tozalash",
+      "macro": {
+        "protein": "Protein",
+        "carbs": "Uglevod",
+        "fat": "Yog'",
+        "calories": "Kaloriya",
+        "goal": "Maqsad: {{value}}{{unit}}/kun",
+        "remaining": "Qoldi: {{value}}{{unit}}",
+        "completed": "✓ Bajarildi"
+      },
+      "trend": {
+        "title": "7 kunlik protein",
+        "target": "Maqsad: {{value}}g/kun"
+      },
+      "log": {
+        "title": "Bugungi jurnal",
+        "entries": "{{count}} ta ovqat",
+        "empty": "Hali ovqat qo'shilmagan",
+        "emptyHint": "Quyidagi pickerdan tanlang"
+      },
+      "picker": {
+        "title": "Ovqat tanlash",
+        "search": "Qidirish...",
+        "notFound": "Topilmadi. \"Maxsus ovqat\" qo'shing.",
+        "addCustom": "Maxsus ovqat qo'shish"
+      },
+      "categories": {
+        "all": "Hammasi",
+        "meat": "Go'sht",
+        "dairy": "Sutli",
+        "plant": "O'simlik",
+        "grain": "Don",
+        "supplement": "Qo'shimcha"
+      },
+      "custom": {
+        "title": "Maxsus ovqat",
+        "subtitle": "Qo'shish",
+        "name": "Ovqat nomi",
+        "namePlaceholder": "Masalan: Osh, Manti, Norin...",
+        "protein": "Protein",
+        "calories": "Kaloriya",
+        "caloriesHint": "Bo'sh qoldirsangiz hisoblab beriladi",
+        "carbs": "Uglevod",
+        "fat": "Yog'",
+        "add": "Qo'shish"
+      },
+      "quickAdd": {
+        "title": "Tezkor qo'shish",
+        "hint": "Ovqat nomi noma'lum bo'lsa, protein gramini to'g'ridan-to'g'ri qo'shing"
+      },
+      "infoCard": {
+        "title": "Maslahat",
+        "formula": "Protein: {{weight}}kg × {{multiplier}} = {{target}}g/kun",
+        "tdee": "Sizning TDEE ≈ {{kcal}} kcal/kun ({{goal}} maqsadi)",
+        "change": "Multiplikatorni Sozlamalarda o'zgartiring"
+      },
+      "reset_confirm": "Bugungi barcha ovqat yozuvlarini o'chirishni tasdiqlaysizmi?"
+    },
+    "friends": {
+      "title": "Do'stlar",
+      "subtitle_none": "Do'stlar bilan birga mashq qiling",
+      "subtitle": "{{count}} ta do'st · siz #{{rank}}",
+      "add": "Qo'shish",
+      "tabs": {
+        "leaderboard": "Reyting",
+        "friends": "Do'stlar",
+        "activity": "Yangiliklar"
+      },
+      "leaderboard": {
+        "sortStreak": "Streak",
+        "sortReps": "Reps",
+        "sortDays": "Tugagan",
+        "empty": "Hali do'stlar yo'q",
+        "emptyHint": "Do'stlar qo'shing va birgalikda raqobatlashing",
+        "you": "Siz",
+        "metricStreak": "{{value}} kun",
+        "metricReps": "{{value}} ta",
+        "metricDays": "{{value}} kun"
+      },
+      "list": {
+        "title": "Do'stlar ({{count}})",
+        "empty": "Hali do'stlar yo'q",
+        "incoming": "Kelgan so'rovlar ({{count}})",
+        "outgoing": "Yuborilgan so'rovlar ({{count}})",
+        "myHandle": "Sizning handle:",
+        "copyHandle": "Nusxalash",
+        "pending": "⏳ Javob kutilmoqda",
+        "addFirst": "Birinchi do'stni qo'shing"
+      },
+      "request": {
+        "accept": "Qabul qilish",
+        "reject": "Rad etish",
+        "cancel": "Bekor qilish",
+        "accepted": "{{name}} bilan do'st bo'ldingiz! 🤝",
+        "sent": "{{name}}'ga so'rov yuborildi",
+        "removed": "Do'st o'chirildi"
+      },
+      "addDialog": {
+        "title": "Do'st qo'shish",
+        "subtitle": "Yangi do'st",
+        "description": "Do'stingizning @handle'ini kiriting (Settings'da ko'rishi mumkin)",
+        "placeholder": "@handle",
+        "search": "Qidirish",
+        "notFound": "Foydalanuvchi topilmadi",
+        "notFoundHint": "Handle to'g'ri ekanligini tekshiring",
+        "send": "So'rov yuborish",
+        "sent": "Yuborildi!",
+        "searchError": "Qidiruv xatosi"
+      },
+      "activity": {
+        "title": "So'nggi yangiliklar",
+        "empty": "Hozircha yangilik yo'q",
+        "emptyHint": "Do'stlaringiz mashq qilganda bu yerda ko'rinadi",
+        "types": {
+          "completed_day": "kunni yakunladi ({{totalReps}} ta)",
+          "streak_milestone": "{{streak}} kunlik streak'ga yetdi!",
+          "personal_record": "yangi rekord: {{exerciseId}} — {{recordValue}}",
+          "level_up": "{{level}}-darajaga ko'tarildi",
+          "achievement_unlocked": "yangi yutuq oldi"
+        }
+      },
+      "remove_confirm": "{{name}}ni do'stlardan o'chirasizmi?"
+    },
+    "coach": {
+      "title": "AI Murabbiy",
+      "subtitle_active": "DeepSeek · faol",
+      "subtitle_nokey": "Kalit kerak",
+      "clear": "Tozalash",
+      "clear_confirm": "Barcha xabarlarni o'chirishni tasdiqlaysizmi?",
+      "activate": "✨ AI Murabbiyni faollashtirish",
+      "placeholder": "So'rang yoki '20 ta pushup qildim' deb yozing...",
+      "suggestions": {
+        "title": "Quyidagilardan birini sinab ko'ring",
+        "prompts": {
+          "log": "20 ta otjimaniya qildim",
+          "progress": "Bugun qanchaga yetib bordim?",
+          "food": "2 ta tuxum yedim",
+          "form": "Push-up texnikasini tushuntiring",
+          "advice": "Qanday qilib zo'r natija olish mumkin?"
+        }
+      },
+      "keyDialog": {
+        "title": "DeepSeek kaliti",
+        "subtitle": "AI Murabbiyni faollashtirish",
+        "steps": {
+          "1": "platform.deepseek.com saytida ro'yxatdan o'ting",
+          "2": "API Keys bo'limiga kiring",
+          "3": "\"Create new API key\" tugmasini bosing",
+          "4": "Olingan kalitni shu yerga joylashtiring"
+        },
+        "openSite": "DeepSeek saytiga o'tish",
+        "keyLabel": "API kaliti",
+        "keyPlaceholder": "sk-...",
+        "privacy": "Kalit faqat sizning qurilmangizda saqlanadi. Hech qachon serverga yuborilmaydi.",
+        "saveAndVerify": "Tekshirish va saqlash",
+        "invalidKey": "Kalit noto'g'ri",
+        "failedKey": "Kalit ishlamadi. Tekshirib ko'ring.",
+        "networkError": "Tekshirish xatosi. Internetni tekshiring.",
+        "activated": "AI Murabbiy faollashtirildi! ✨"
+      },
+      "errors": {
+        "noKey": "AI kalit sozlanmagan. Sozlamalardan kalit qo'shing.",
+        "invalidKey": "API kalit noto'g'ri (401)",
+        "noCredit": "Hisobda mablag' yetarli emas",
+        "rateLimited": "So'rovlar limiti oshib ketdi. Biroz keyin urinib ko'ring.",
+        "network": "Ulanish xatosi. Internetni tekshiring."
+      },
+      "settings": {
+        "label": "AI Murabbiy",
+        "active": "DeepSeek kaliti faollashgan",
+        "inactive": "Kalit kerak",
+        "remove": "O'chirish",
+        "configure": "Sozlash",
+        "remove_confirm": "Kalitni o'chirib tashlaysizmi?"
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "edit": "Tahrirlash",
+      "level": "Level",
+      "nextLevel": "Keyingi darajagacha: {{xp}} XP",
+      "bodyStats": {
+        "weight": "Vazn",
+        "height": "Bo'y",
+        "age": "Yosh"
+      },
+      "achievements": {
+        "title": "Yutuqlar",
+        "count": "{{done}} / {{total}}",
+        "categories": {
+          "all": "Hammasi",
+          "streak": "Streak",
+          "reps": "Reps",
+          "days": "Kunlar",
+          "exercise": "Mashqlar",
+          "social": "Do'stlar",
+          "misc": "Boshqa"
+        },
+        "unlocked": "✓ {{date}}",
+        "newUnlock": "Yangi yutuq!",
+        "continueCta": "Davom etish"
+      },
+      "editDialog": {
+        "title": "Profilni tahrirlash",
+        "name": "Ism",
+        "goal": "Maqsad"
+      }
+    },
+    "settings": {
+      "title": "Sozlamalar",
+      "subtitle": "Profil va ilova parametrlari",
+      "sections": {
+        "profile": "Profil",
+        "body": "Tana ko'rsatkichlari",
+        "protein": "Protein maqsad",
+        "theme": "Mavzu",
+        "language": "Til",
+        "notifications": "Eslatmalar",
+        "ai": "AI Murabbiy",
+        "guide": "Qo'llanma",
+        "account": "Hisob"
+      },
+      "protein": {
+        "multiplier": "Multiplikator",
+        "unit": "g/kg",
+        "labels": {
+          "low": "umumiy",
+          "mid": "mashq",
+          "high": "bodybuilding"
+        },
+        "formula": "{{weight}}kg × {{mult}} = {{target}}g/kun"
+      },
+      "theme": {
+        "dark": "Tun",
+        "light": "Kun",
+        "auto": "Auto"
+      },
+      "notifications": {
+        "toggle": "Eslatma",
+        "hint": "Har kuni belgilangan vaqtda eslatma",
+        "timeLabel": "Eslatma vaqti",
+        "warning": "Eslatma faqat ilova brauzerda ochiq bo'lganda ishlaydi.",
+        "unsupported": "Brauzeringiz bildirishnomalarni qo'llab-quvvatlamaydi.",
+        "blocked": "Bildirishnomalar bloklangan. Brauzer sozlamalaridan ruxsat bering.",
+        "enabled": "Eslatmalar yoqildi 🔔",
+        "disabled": "Eslatmalar o'chirildi"
+      },
+      "guide": {
+        "label": "Qo'llanma",
+        "hint": "Foydalanish, jadval, FAQ"
+      },
+      "coming_soon": "Tez orada",
+      "language_switcher": {
+        "label": "Til",
+        "current": "{{lang}}"
+      },
+      "signOut": "Hisobdan chiqish",
+      "signOut_confirm": "Hisobdan chiqishni tasdiqlaysizmi?",
+      "version": "Daily Grind v{{version}}"
+    },
+    "guide": {
+      "title": "Qo'llanma",
+      "subtitle": "Ilovadan foydalanish"
+    },
+    "exercise": {
+      "names": {
+        "pushup": "Push-up",
+        "squat": "Squat",
+        "situp": "Sit-up",
+        "burpee": "Burpee",
+        "jumpjack": "Jumping Jack",
+        "lunge": "Lunge",
+        "plank": "Plank"
+      },
+      "units": {
+        "reps": "ta",
+        "seconds": "sek"
+      }
+    },
+    "achievement": {
+      "items": {
+        "streak_3": { "title": "Boshlanish", "desc": "3 kun ketma-ket" },
+        "streak_7": { "title": "Bir hafta!", "desc": "7 kun streak" },
+        "streak_14": { "title": "Ikki hafta", "desc": "14 kun ketma-ket" },
+        "streak_30": { "title": "Oy chempioni", "desc": "30 kun ketma-ket" },
+        "streak_100": { "title": "Afsona", "desc": "100 kun ketma-ket" },
+        "reps_1k": { "title": "1K club", "desc": "1,000 ta mashq" },
+        "reps_5k": { "title": "5K beast", "desc": "5,000 ta mashq" },
+        "reps_10k": { "title": "Ten thousand", "desc": "10,000 ta mashq" },
+        "reps_50k": { "title": "50K monster", "desc": "50,000 ta mashq" },
+        "day_1": { "title": "Birinchi qadam", "desc": "Birinchi tugatilgan kun" },
+        "day_10": { "title": "Davomli", "desc": "10 ta tugatilgan kun" },
+        "day_30": { "title": "Bir oylik", "desc": "30 ta tugatilgan kun" },
+        "day_100": { "title": "100 club", "desc": "100 ta tugatilgan kun" },
+        "pushup_100": { "title": "Push-up 100", "desc": "100 ta pushup bir kunda" },
+        "pushup_200": { "title": "Push-up 200", "desc": "200 ta pushup bir kunda" },
+        "squat_100": { "title": "Squat 100", "desc": "100 ta squat bir kunda" },
+        "situp_100": { "title": "Sit-up 100", "desc": "100 ta sit-up bir kunda" },
+        "all_seven": { "title": "Yetti yulduz", "desc": "Bir kunda 7 ta mashq" },
+        "first_friend": { "title": "Birinchi do'st", "desc": "Birinchi do'st qo'shildi" },
+        "friends_5": { "title": "Jamoa", "desc": "5 ta do'st" },
+        "custom_food": { "title": "Oshpaz", "desc": "Maxsus ovqat qo'shildi" }
+      },
+      "newUnlock": "Yangi yutuq!",
+      "xpBonus": "+{{xp}} XP"
+    },
+    "pwa": {
+      "install": {
+        "title": "Ilovani o'rnating",
+        "subtitle": "Tezroq ishlaydi, offline rejimda ham mavjud",
+        "installNow": "Hozir o'rnatish",
+        "later": "Keyinroq"
+      },
+      "update": {
+        "title": "Yangi versiya tayyor",
+        "subtitle": "Yangilash uchun bosing",
+        "apply": "Yangilash"
+      },
+      "ios": {
+        "title": "Ilovani o'rnating",
+        "subtitle": "iPhone/iPad uchun",
+        "steps": {
+          "1": "Pastdagi",
+          "1b": "tugmasini bosing",
+          "2": "\"Add to Home Screen\" ni tanlang",
+          "3": "\"Add\" tugmasini bosib tasdiqlang"
+        },
+        "tip": "💡 O'rnatilgan keyin offline ham ishlaydi"
+      }
+    },
+    "toast": {
+      "saved": "Saqlandi",
+      "deleted": "O'chirildi",
+      "error": "Xato yuz berdi",
+      "copied": "@{{handle}} nusxalandi",
+      "installed": "Ilova o'rnatildi! 📲",
+      "food_added": "{{name}} qo'shildi",
+      "food_removed": "{{name}} o'chirildi",
+      "food_reset": "Reset qilindi",
+      "friend_accepted": "{{name}} bilan do'st bo'ldingiz! 🤝",
+      "request_sent": "{{name}}'ga so'rov yuborildi ✉️",
+      "friend_removed": "Do'st o'chirildi",
+      "reminder_on": "Eslatmalar yoqildi 🔔",
+      "reminder_off": "Eslatmalar o'chirildi",
+      "permission_denied": "Bildirishnomalar bloklangan. Brauzer sozlamalaridan ruxsat bering.",
+      "key_removed": "Kalit o'chirildi",
+      "day_deleted": "Kun o'chirildi",
+      "stats_synced": "Statistika yangilandi"
+    },
+    "language": {
+      "picker": {
+        "title": "Xush kelibsiz",
+        "subtitle": "Tilni tanlang",
+        "continue": "Davom etish"
+      }
+    }
+  },
+
+  "ru": {
+    "common": {
+      "save": "Сохранить",
+      "cancel": "Отмена",
+      "close": "Закрыть",
+      "delete": "Удалить",
+      "add": "Добавить",
+      "edit": "Редактировать",
+      "loading": "Загрузка...",
+      "error": "Ошибка",
+      "retry": "Попробовать ещё",
+      "confirm": "Подтвердить",
+      "back": "Назад",
+      "next": "Далее",
+      "done": "Готово",
+      "yes": "Да",
+      "no": "Нет",
+      "search": "Поиск",
+      "copy": "Скопировать",
+      "copied": "Скопировано!",
+      "reset": "Сбросить",
+      "submit": "Отправить",
+      "optional": "Необязательно",
+      "later": "Позже",
+      "continue": "Продолжить",
+      "skip": "Пропустить",
+      "share": "Поделиться",
+      "total": "Всего",
+      "daily": "Ежедневно",
+      "weekly": "Еженедельно",
+      "monthly": "Ежемесячно",
+      "days": "дн.",
+      "reps": "раз",
+      "grams": "г",
+      "kg": "кг",
+      "cm": "см",
+      "kcal": "ккал",
+      "perDay": "в день",
+      "remaining": "осталось",
+      "completed": "выполнено",
+      "notFound": "Не найдено",
+      "xp": "XP"
+    },
+    "nav": {
+      "today": "Сегодня",
+      "history": "История",
+      "stats": "Статистика",
+      "nutrition": "Питание",
+      "friends": "Друзья"
+    },
+    "auth": {
+      "signIn": "Войти через Google",
+      "welcome": "Добро пожаловать в Daily Grind",
+      "tagline": "Формируй привычки. Отслеживай прогресс. Будь последовательным.",
+      "features": {
+        "streak": "Ежедневное отслеживание серии",
+        "ai": "ИИ-тренер на вашем языке",
+        "friends": "Соревнуйся с друзьями",
+        "offline": "Работает без интернета"
+      },
+      "signing_in": "Выполняется вход..."
+    },
+    "onboarding": {
+      "title": "Настройте профиль",
+      "subtitle": "Персонализируем ваши цели",
+      "weight": "Вес",
+      "height": "Рост",
+      "age": "Возраст",
+      "goal": "Цель",
+      "goals": {
+        "general": "Общее здоровье",
+        "strength": "Сила и масса",
+        "endurance": "Выносливость",
+        "weight_loss": "Похудение"
+      },
+      "weightHint": "Для расчёта нормы белка",
+      "ageHint": "Необязательно",
+      "start": "Начать",
+      "step": "Шаг {{current}} из {{total}}"
+    },
+    "today": {
+      "title": "Сегодня",
+      "subtitle": "{{day}} · выполнено {{reps}} раз",
+      "streakCard": {
+        "current": "Текущая серия",
+        "best": "Рекорд серии",
+        "days": "{{count}} дн."
+      },
+      "summary": {
+        "progress": "{{done}} из {{total}} упражнений",
+        "totalReps": "{{count}} раз сегодня",
+        "keepGoing": "Продолжайте!",
+        "almostThere": "Почти готово!",
+        "greatJob": "Отличная работа!",
+        "halfwayThere": "Половина пройдена!",
+        "justStarted": "Только начали!",
+        "perfect": "Идеальный день! 🎉"
+      },
+      "exercise": {
+        "done": "ВЫПОЛНЕНО",
+        "target": "Цель: {{target}}",
+        "formTips": "Советы по технике",
+        "customInput": "Своё количество",
+        "addReps": "Добавить повторения"
+      },
+      "celebration": {
+        "title": "День завершён!",
+        "streak": "🔥 Серия {{count}} дн.",
+        "totalReps": "{{count}} повторений всего"
+      },
+      "note": "Заметка на сегодня",
+      "guide": "Руководство"
+    },
+    "history": {
+      "title": "История",
+      "subtitle": "Ваша история тренировок",
+      "streak": {
+        "current": "Текущая серия",
+        "best": "Рекорд серии",
+        "last28": "28 дней: {{done}}/28"
+      },
+      "heatmap": {
+        "title": "Карта 28 дней",
+        "subtitle": "Темнее = больше повторений",
+        "total": "{{count}} повторений",
+        "less": "Меньше",
+        "more": "Больше"
+      },
+      "lastDays": "Последние 7 дней",
+      "today": "Сегодня",
+      "noActivity": "Нет активности",
+      "dayDetail": {
+        "total": "{{count}} повторений",
+        "completed": "ВЫПОЛНЕНО",
+        "noActivity": "В этот день ничего не было",
+        "note": "Заметка"
+      },
+      "hint": "Нажмите на день для подробной информации"
+    },
+    "stats": {
+      "title": "Статистика",
+      "subtitle": "Детальный анализ",
+      "overview": {
+        "streak": "Серия (дн.)",
+        "bestStreak": "Рекорд серии",
+        "completionRate": "Успешность",
+        "activeDays": "Активных дней"
+      },
+      "totalReps": {
+        "label": "Всего выполнено",
+        "sublabel": "раз · за 90 дней"
+      },
+      "trend": {
+        "title": "Тренд",
+        "subtitle": "Ежедневное количество повторений",
+        "selector": {
+          "week": "7д",
+          "twoWeeks": "14д",
+          "month": "30д"
+        }
+      },
+      "insights": { "title": "Умный анализ" },
+      "perExercise": {
+        "title": "По упражнениям",
+        "subtitle": "Динамика за 14 дней",
+        "best": "Рекорд: {{value}}",
+        "totalReps": "Всего: {{value}}"
+      },
+      "weekComparison": {
+        "title": "Сравнение 4 недель",
+        "subtitle": "Итого за каждую неделю",
+        "labels": {
+          "threeWeeksAgo": "3 нед. назад",
+          "twoWeeksAgo": "2 нед. назад",
+          "lastWeek": "Прошлая неделя",
+          "thisWeek": "Эта неделя"
+        }
+      },
+      "dayOfWeek": {
+        "title": "По дням недели",
+        "subtitle": "В какой день тренируетесь больше всего?"
+      },
+      "days": {
+        "mon": "Пн",
+        "tue": "Вт",
+        "wed": "Ср",
+        "thu": "Чт",
+        "fri": "Пт",
+        "sat": "Сб",
+        "sun": "Вс"
+      },
+      "noData": "Данных пока нет"
+    },
+    "nutrition": {
+      "title": "Питание",
+      "subtitle": "Ежедневное потребление макросов",
+      "reset": "Сбросить",
+      "macro": {
+        "protein": "Белок",
+        "carbs": "Углеводы",
+        "fat": "Жиры",
+        "calories": "Калории",
+        "goal": "Цель: {{value}}{{unit}}/день",
+        "remaining": "Осталось: {{value}}{{unit}}",
+        "completed": "✓ Цель достигнута"
+      },
+      "trend": {
+        "title": "Белок за 7 дней",
+        "target": "Цель: {{value}}г/день"
+      },
+      "log": {
+        "title": "Журнал сегодня",
+        "entries": "{{count}} приём пищи",
+        "entries_plural": "{{count}} приёма пищи",
+        "empty": "Питание ещё не добавлено",
+        "emptyHint": "Выберите из списка ниже"
+      },
+      "picker": {
+        "title": "Выбор продукта",
+        "search": "Поиск...",
+        "notFound": "Не найдено. Добавьте свой продукт.",
+        "addCustom": "Добавить свой продукт"
+      },
+      "categories": {
+        "all": "Все",
+        "meat": "Мясо",
+        "dairy": "Молочное",
+        "plant": "Растительное",
+        "grain": "Злаки",
+        "supplement": "Добавки"
+      },
+      "custom": {
+        "title": "Свой продукт",
+        "subtitle": "Добавить",
+        "name": "Название",
+        "namePlaceholder": "Напр.: Домашний плов",
+        "protein": "Белок",
+        "calories": "Калории",
+        "caloriesHint": "Рассчитается автоматически",
+        "carbs": "Углеводы",
+        "fat": "Жиры",
+        "add": "Добавить"
+      },
+      "quickAdd": {
+        "title": "Быстрое добавление",
+        "hint": "Если название неизвестно, добавьте граммы белка напрямую"
+      },
+      "infoCard": {
+        "title": "Подсказка",
+        "formula": "Белок: {{weight}}кг × {{multiplier}} = {{target}}г/день",
+        "tdee": "TDEE ≈ {{kcal}} ккал/день (цель: {{goal}})",
+        "change": "Измените множитель в Настройках"
+      },
+      "reset_confirm": "Сбросить все записи о питании за сегодня?"
+    },
+    "friends": {
+      "title": "Друзья",
+      "subtitle_none": "Тренируйтесь вместе с друзьями",
+      "subtitle": "{{count}} друг · вы #{{rank}}",
+      "add": "Добавить",
+      "tabs": {
+        "leaderboard": "Рейтинг",
+        "friends": "Друзья",
+        "activity": "Активность"
+      },
+      "leaderboard": {
+        "sortStreak": "Серия",
+        "sortReps": "Повторения",
+        "sortDays": "Дни",
+        "empty": "Пока нет друзей",
+        "emptyHint": "Добавьте друзей и соревнуйтесь",
+        "you": "Вы",
+        "metricStreak": "{{value}} дн.",
+        "metricReps": "{{value}} раз",
+        "metricDays": "{{value}} дн."
+      },
+      "list": {
+        "title": "Друзья ({{count}})",
+        "empty": "Пока нет друзей",
+        "incoming": "Входящие заявки ({{count}})",
+        "outgoing": "Исходящие заявки ({{count}})",
+        "myHandle": "Ваш handle:",
+        "copyHandle": "Скопировать",
+        "pending": "⏳ Ожидает ответа",
+        "addFirst": "Добавьте первого друга"
+      },
+      "request": {
+        "accept": "Принять",
+        "reject": "Отклонить",
+        "cancel": "Отменить",
+        "accepted": "Вы теперь друзья с {{name}}! 🤝",
+        "sent": "Заявка отправлена {{name}}",
+        "removed": "Друг удалён"
+      },
+      "addDialog": {
+        "title": "Добавить друга",
+        "subtitle": "Новый друг",
+        "description": "Введите @handle друга (он виден в его Настройках)",
+        "placeholder": "@handle",
+        "search": "Найти",
+        "notFound": "Пользователь не найден",
+        "notFoundHint": "Проверьте правильность handle",
+        "send": "Отправить заявку",
+        "sent": "Отправлено!",
+        "searchError": "Ошибка поиска"
+      },
+      "activity": {
+        "title": "Последняя активность",
+        "empty": "Пока нет активности",
+        "emptyHint": "Когда друзья потренируются, здесь появятся уведомления",
+        "types": {
+          "completed_day": "завершил день тренировок ({{totalReps}} раз)",
+          "streak_milestone": "достиг серии {{streak}} дней!",
+          "personal_record": "новый рекорд: {{exerciseId}} — {{recordValue}}",
+          "level_up": "достиг уровня {{level}}!",
+          "achievement_unlocked": "получил новое достижение"
+        }
+      },
+      "remove_confirm": "Удалить {{name}} из друзей?"
+    },
+    "coach": {
+      "title": "ИИ-тренер",
+      "subtitle_active": "DeepSeek · активен",
+      "subtitle_nokey": "Нужен API-ключ",
+      "clear": "Очистить",
+      "clear_confirm": "Удалить все сообщения?",
+      "activate": "✨ Активировать ИИ-тренера",
+      "placeholder": "Спросите что-нибудь или напишите '20 отжиманий...'",
+      "suggestions": {
+        "title": "Попробуйте одно из них",
+        "prompts": {
+          "log": "Сделал 20 отжиманий",
+          "progress": "Как мой прогресс сегодня?",
+          "food": "Съел 2 яйца",
+          "form": "Объясните технику отжиманий",
+          "advice": "Как добиться лучших результатов?"
+        }
+      },
+      "keyDialog": {
+        "title": "Ключ DeepSeek",
+        "subtitle": "Активация ИИ-тренера",
+        "steps": {
+          "1": "Зарегистрируйтесь на platform.deepseek.com",
+          "2": "Перейдите в раздел API Keys",
+          "3": "Нажмите «Create new API key»",
+          "4": "Вставьте полученный ключ ниже"
+        },
+        "openSite": "Открыть DeepSeek",
+        "keyLabel": "API-ключ",
+        "keyPlaceholder": "sk-...",
+        "privacy": "Ключ хранится только на вашем устройстве. Никогда не передаётся на наши серверы.",
+        "saveAndVerify": "Проверить и сохранить",
+        "invalidKey": "Ключ недействителен",
+        "failedKey": "Ключ не работает. Проверьте.",
+        "networkError": "Ошибка проверки. Проверьте интернет.",
+        "activated": "ИИ-тренер активирован! ✨"
+      },
+      "errors": {
+        "noKey": "Ключ ИИ не настроен. Добавьте в настройках.",
+        "invalidKey": "Неверный API-ключ (401)",
+        "noCredit": "Недостаточно средств на счёте DeepSeek",
+        "rateLimited": "Превышен лимит запросов. Попробуйте позже.",
+        "network": "Ошибка соединения. Проверьте интернет."
+      },
+      "settings": {
+        "label": "ИИ-тренер",
+        "active": "Ключ DeepSeek подключён",
+        "inactive": "Нужен ключ",
+        "remove": "Удалить",
+        "configure": "Настроить",
+        "remove_confirm": "Удалить API-ключ?"
+      }
+    },
+    "profile": {
+      "title": "Профиль",
+      "edit": "Редактировать",
+      "level": "Уровень",
+      "nextLevel": "До следующего уровня: {{xp}} XP",
+      "bodyStats": {
+        "weight": "Вес",
+        "height": "Рост",
+        "age": "Возраст"
+      },
+      "achievements": {
+        "title": "Достижения",
+        "count": "{{done}} / {{total}}",
+        "categories": {
+          "all": "Все",
+          "streak": "Серия",
+          "reps": "Повторения",
+          "days": "Дни",
+          "exercise": "Упражнения",
+          "social": "Социальное",
+          "misc": "Прочее"
+        },
+        "unlocked": "✓ {{date}}",
+        "newUnlock": "Новое достижение!",
+        "continueCta": "Продолжить"
+      },
+      "editDialog": {
+        "title": "Редактировать профиль",
+        "name": "Имя",
+        "goal": "Цель"
+      }
+    },
+    "settings": {
+      "title": "Настройки",
+      "subtitle": "Профиль и параметры приложения",
+      "sections": {
+        "profile": "Профиль",
+        "body": "Параметры тела",
+        "protein": "Норма белка",
+        "theme": "Тема",
+        "language": "Язык",
+        "notifications": "Напоминания",
+        "ai": "ИИ-тренер",
+        "guide": "Руководство",
+        "account": "Аккаунт"
+      },
+      "protein": {
+        "multiplier": "Множитель",
+        "unit": "г/кг",
+        "labels": {
+          "low": "общее",
+          "mid": "активный",
+          "high": "бодибилдинг"
+        },
+        "formula": "{{weight}}кг × {{mult}} = {{target}}г/день"
+      },
+      "theme": {
+        "dark": "Тёмная",
+        "light": "Светлая",
+        "auto": "Авто"
+      },
+      "notifications": {
+        "toggle": "Напоминания",
+        "hint": "Ежедневное напоминание в указанное время",
+        "timeLabel": "Время напоминания",
+        "warning": "Напоминание работает только когда приложение открыто или установлено как PWA.",
+        "unsupported": "Ваш браузер не поддерживает уведомления.",
+        "blocked": "Уведомления заблокированы. Разрешите в настройках браузера.",
+        "enabled": "Напоминания включены 🔔",
+        "disabled": "Напоминания отключены"
+      },
+      "guide": {
+        "label": "Руководство",
+        "hint": "Инструкции, план тренировок, FAQ"
+      },
+      "coming_soon": "Скоро",
+      "language_switcher": {
+        "label": "Язык",
+        "current": "{{lang}}"
+      },
+      "signOut": "Выйти из аккаунта",
+      "signOut_confirm": "Выйти из аккаунта?",
+      "version": "Daily Grind v{{version}}"
+    },
+    "guide": {
+      "title": "Руководство",
+      "subtitle": "Как пользоваться приложением"
+    },
+    "exercise": {
+      "names": {
+        "pushup": "Отжимание",
+        "squat": "Приседание",
+        "situp": "Скручивание",
+        "burpee": "Бёрпи",
+        "jumpjack": "Прыжки с разведением рук",
+        "lunge": "Выпад",
+        "plank": "Планка"
+      },
+      "units": {
+        "reps": "раз",
+        "seconds": "сек"
+      }
+    },
+    "achievement": {
+      "items": {
+        "streak_3": { "title": "Начало", "desc": "3 дня подряд" },
+        "streak_7": { "title": "Одна неделя!", "desc": "Серия 7 дней" },
+        "streak_14": { "title": "Две недели", "desc": "14 дней подряд" },
+        "streak_30": { "title": "Чемпион месяца", "desc": "30 дней подряд" },
+        "streak_100": { "title": "Легенда", "desc": "100 дней подряд" },
+        "reps_1k": { "title": "Клуб 1K", "desc": "1 000 повторений" },
+        "reps_5k": { "title": "Зверь 5K", "desc": "5 000 повторений" },
+        "reps_10k": { "title": "Десять тысяч", "desc": "10 000 повторений" },
+        "reps_50k": { "title": "Монстр 50K", "desc": "50 000 повторений" },
+        "day_1": { "title": "Первый шаг", "desc": "Первый завершённый день" },
+        "day_10": { "title": "Постоянство", "desc": "10 завершённых дней" },
+        "day_30": { "title": "Один месяц", "desc": "30 завершённых дней" },
+        "day_100": { "title": "Клуб 100", "desc": "100 завершённых дней" },
+        "pushup_100": { "title": "Отжимания 100", "desc": "100 отжиманий за день" },
+        "pushup_200": { "title": "Отжимания 200", "desc": "200 отжиманий за день" },
+        "squat_100": { "title": "Приседания 100", "desc": "100 приседаний за день" },
+        "situp_100": { "title": "Скручивания 100", "desc": "100 скручиваний за день" },
+        "all_seven": { "title": "Семь звёзд", "desc": "Все 7 упражнений за день" },
+        "first_friend": { "title": "Первый друг", "desc": "Добавлен первый друг" },
+        "friends_5": { "title": "Команда", "desc": "5 друзей" },
+        "custom_food": { "title": "Повар", "desc": "Добавлен свой продукт" }
+      },
+      "newUnlock": "Новое достижение!",
+      "xpBonus": "+{{xp}} XP"
+    },
+    "pwa": {
+      "install": {
+        "title": "Установите приложение",
+        "subtitle": "Быстрее, работает офлайн",
+        "installNow": "Установить",
+        "later": "Позже"
+      },
+      "update": {
+        "title": "Доступно обновление",
+        "subtitle": "Нажмите для обновления",
+        "apply": "Обновить"
+      },
+      "ios": {
+        "title": "Установите приложение",
+        "subtitle": "Для iPhone / iPad",
+        "steps": {
+          "1": "Нажмите кнопку",
+          "1b": "внизу экрана",
+          "2": "Выберите «На экран «Домой»»",
+          "3": "Нажмите «Добавить» для подтверждения"
+        },
+        "tip": "💡 После установки работает и офлайн"
+      }
+    },
+    "toast": {
+      "saved": "Сохранено",
+      "deleted": "Удалено",
+      "error": "Что-то пошло не так",
+      "copied": "@{{handle}} скопирован",
+      "installed": "Приложение установлено! 📲",
+      "food_added": "{{name}} добавлен",
+      "food_removed": "{{name}} удалён",
+      "food_reset": "Сброшено",
+      "friend_accepted": "Вы теперь друзья с {{name}}! 🤝",
+      "request_sent": "Заявка отправлена {{name}} ✉️",
+      "friend_removed": "Друг удалён",
+      "reminder_on": "Напоминания включены 🔔",
+      "reminder_off": "Напоминания отключены",
+      "permission_denied": "Уведомления заблокированы. Разрешите в настройках браузера.",
+      "key_removed": "Ключ удалён",
+      "day_deleted": "День удалён",
+      "stats_synced": "Статистика обновлена"
+    },
+    "language": {
+      "picker": {
+        "title": "Добро пожаловать",
+        "subtitle": "Выберите язык",
+        "continue": "Продолжить"
+      }
+    }
+  }
+}

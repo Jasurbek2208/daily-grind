@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
 import { Lock } from 'lucide-react';
-import type { AchievementStatus } from '@/lib/achievements';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
+import type { AchievementStatus } from '@/lib/achievements';
+import { getAchievementTitle, getAchievementDescription } from '@/config/achievements';
+import { getDateFnsLocale } from '@/lib/dates';
 
 interface Props {
   status: AchievementStatus;
@@ -9,6 +12,7 @@ interface Props {
 }
 
 export function AchievementCard({ status, index = 0 }: Props) {
+  const { t } = useTranslation();
   const { def, unlocked, current, target, ratio } = status;
   const isUnlocked = !!unlocked;
 
@@ -52,7 +56,7 @@ export function AchievementCard({ status, index = 0 }: Props) {
                 color: isUnlocked ? 'var(--text)' : 'var(--text-dim)'
               }}
             >
-              {def.title}
+              {getAchievementTitle(t, def.id)}
             </div>
             <div
               className="text-[10px] font-bold shrink-0 px-1.5 py-0.5 rounded-full"
@@ -61,12 +65,12 @@ export function AchievementCard({ status, index = 0 }: Props) {
                 color: isUnlocked ? '#000' : 'var(--text-faint)'
               }}
             >
-              +{def.xp} XP
+              +{def.xp} {t('common.xp')}
             </div>
           </div>
 
           <div className="text-[11px] mt-0.5 truncate" style={{ color: 'var(--text-faint)' }}>
-            {def.description}
+            {getAchievementDescription(t, def.id)}
           </div>
 
           {/* Progress bar */}
@@ -92,7 +96,7 @@ export function AchievementCard({ status, index = 0 }: Props) {
           ) : (
             unlocked?.unlockedAt && (
               <div className="text-[10px] mt-1.5 font-bold" style={{ color: 'var(--primary)' }}>
-                ✓ {format(unlocked.unlockedAt, "d MMM yyyy")}
+                ✓ {format(unlocked.unlockedAt, 'd MMM yyyy', { locale: getDateFnsLocale() })}
               </div>
             )
           )}
