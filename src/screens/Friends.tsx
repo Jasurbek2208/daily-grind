@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { UserPlus, Trophy, Users, Newspaper } from 'lucide-react';
+import { UserPlus, Trophy, Users, Newspaper, Swords } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
 import { useFriends } from '@/hooks/useFriends';
 import { useLeaderboard, type LeaderboardSort } from '@/hooks/useLeaderboard';
+import {
+  usePeriodLeaderboard,
+  type LeaderboardPeriod,
+  type PeriodSort
+} from '@/hooks/usePeriodLeaderboard';
 import { useActivityFeed } from '@/hooks/useActivityFeed';
+import { useChallenges } from '@/hooks/useChallenges';
 import { ScreenContainer } from '@/components/layout/ScreenContainer';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
@@ -15,26 +21,77 @@ import { FriendRequestCard } from '@/components/friends/FriendRequestCard';
 import { AddFriendDialog } from '@/components/friends/AddFriendDialog';
 import { LeaderboardList } from '@/components/friends/LeaderboardList';
 import { ActivityItem } from '@/components/friends/ActivityItem';
+import { ChallengesSection } from '@/components/friends/ChallengesSection';
+import { FriendProfileModal } from '@/components/friends/FriendProfileModal';
 
-type Tab = 'leaderboard' | 'friends' | 'activity';
+type Tab = 'leaderboard' | 'friends' | 'activity' | 'challenges';
 
 export function Friends() {
   const { t } = useTranslation();
   const myUid = useAuthStore((s) => s.user?.uid ?? null);
   const myProfile = useUserStore((s) => s.profile);
   const friends = useFriends(myUid);
+  const challenges = useChallenges(myUid);
   const [tab, setTab] = useState<Tab>('leaderboard');
   const [sortBy, setSortBy] = useState<LeaderboardSort>('streak');
+  const [period, setPeriod] = useState<LeaderboardPeriod>('all');
   const [addOpen, setAddOpen] = useState(false);
 
-  const lb = useLeaderboard(myProfile, friends.friendUids, sortBy);
+  // Profile modal state
+  const [profileUid, setProfileUid] = useState<string | null>(null);
+  const [profileFriendshipId, setProfileFriendshipId] = useState<string | null>(null);
+
+  const lbAll = useLeaderboard(myProfile, friends.friendUids, sortBy);
+  const periodSort: PeriodSort = sortBy === 'streak' ? 'totalReps' : sortBy;
+  const lbPeriod = usePeriodLeaderboard({
+    myProfile,
+    friendProfiles: lbAll.friendProfiles,
+    period,
+    sortBy: periodSort
+  });
+
+  // Active leaderboard depends on period
+  const lbEntries = period === 'all' ? lbAll.entries : lbPeriod.entries;
+  const myEntry = lbEntries.find((e) => e.uid === myUid) ?? null;
+  const myRank = myEntry?.rank ?? null;
+  const rival = myRank && myRank > 1
+    ? lbEntries.find((e) => e.rank === myRank - 1) ?? null
+    : null;
+  let gapToRival = 0;
+  if (rival && myEntry) {
+    if (sortBy === 'streak') gapToRival = rival.streak - myEntry.streak;
+    else if (sortBy === 'totalReps') gapToRival = rival.totalReps - myEntry.totalReps;
+    else gapToRival = rival.completedDays - myEntry.completedDays;
+  }
+
   const feed = useActivityFeed(myUid, friends.friendUids);
 
-  const tabsList: { id: Tab; label: string; Icon: typeof Trophy }[] = [
+  const challengeBadge = challenges.incoming.length;
+
+  const tabsList: { id: Tab; label: string; Icon: typeof Trophy; badge?: number }[] = [
     { id: 'leaderboard', label: t('friends.tabs.leaderboard'), Icon: Trophy },
-    { id: 'friends',     label: t('friends.tabs.friends'),     Icon: Users },
+    { id: 'challenges',  label: t('friends.tabs.challenges'),  Icon: Swords, badge: challengeBadge },
+    { id: 'friends',     label: t('friends.tabs.friends'),     Icon: Users,    badge: friends.incomingRequests.length },
     { id: 'activity',    label: t('friends.tabs.activity'),    Icon: Newspaper }
   ];
+
+  function handlePeriodChange(p: LeaderboardPeriod) {
+    setPeriod(p);
+    if (p !== 'all' && sortBy === 'streak') setSortBy('totalReps');
+  }
+
+  function openProfile(uid: string, friendshipId: string | null = null) {
+    if (!uid || uid === myUid) return;
+    // Find friendship if not given
+    if (!friendshipId) {
+      const fs = friends.accepted.find(
+        (f) => f.users[0] === uid || f.users[1] === uid
+      );
+      friendshipId = fs?.id ?? null;
+    }
+    setProfileUid(uid);
+    setProfileFriendshipId(friendshipId);
+  }
 
   return (
     <>
@@ -46,7 +103,7 @@ export function Friends() {
             : t('friends.subtitle', {
                 count: friends.accepted.length,
                 plural: friends.accepted.length === 1 ? '' : '',
-                rank: lb.myRank ?? '?'
+                rank: myRank ?? '?'
               })
         }
         action={
@@ -61,19 +118,17 @@ export function Friends() {
       >
         {/* Tabs */}
         <div
-          className="flex items-center gap-1 p-1 rounded-xl"
+          className="flex items-center gap-1 p-1 rounded-xl overflow-x-auto"
           style={{ background: 'var(--card)' }}
         >
           {tabsList.map((tabItem) => {
             const active = tab === tabItem.id;
-            const badge = tabItem.id === 'friends' && friends.incomingRequests.length > 0
-              ? friends.incomingRequests.length
-              : null;
+            const badge = tabItem.badge && tabItem.badge > 0 ? tabItem.badge : null;
             return (
               <button
                 key={tabItem.id}
                 onClick={() => setTab(tabItem.id)}
-                className="flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all relative"
+                className="flex-1 min-w-[78px] py-2.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all relative"
                 style={{
                   background: active ? 'var(--primary)' : 'transparent',
                   color: active ? '#000' : 'var(--text-faint)'
@@ -105,13 +160,16 @@ export function Friends() {
               className="space-y-4"
             >
               <LeaderboardList
-                entries={lb.entries}
+                entries={lbEntries}
                 myUid={myUid}
                 sortBy={sortBy}
                 onSortChange={setSortBy}
-                rival={lb.rival}
-                gapToRival={lb.gapToRival}
-                myRank={lb.myRank}
+                period={period}
+                onPeriodChange={handlePeriodChange}
+                rival={rival}
+                gapToRival={gapToRival}
+                myRank={myRank}
+                onEntryClick={(entry) => openProfile(entry.uid)}
               />
 
               {friends.accepted.length === 0 && (
@@ -135,6 +193,40 @@ export function Friends() {
             </motion.div>
           )}
 
+          {tab === 'challenges' && (
+            <motion.div
+              key="challenges"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-4"
+            >
+              {myUid ? (
+                <ChallengesSection challenges={challenges} myUid={myUid} />
+              ) : (
+                <div className="card p-6 text-center text-sm" style={{ color: 'var(--text-faint)' }}>
+                  {t('common.loading')}
+                </div>
+              )}
+              {friends.accepted.length > 0 && (
+                <div
+                  className="card p-4 flex items-center gap-3"
+                  style={{ background: 'linear-gradient(135deg, var(--card), var(--primary-soft))' }}
+                >
+                  <div className="text-2xl">⚔️</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-sm">{t('challenges.cta.title')}</div>
+                    <div className="text-[11px] text-faint">{t('challenges.cta.hint')}</div>
+                  </div>
+                  <Button size="sm" onClick={() => setTab('friends')}>
+                    {t('challenges.cta.button')}
+                  </Button>
+                </div>
+              )}
+            </motion.div>
+          )}
+
           {tab === 'friends' && (
             <motion.div
               key="friends"
@@ -144,7 +236,6 @@ export function Friends() {
               transition={{ duration: 0.18 }}
               className="space-y-4"
             >
-              {/* Incoming requests */}
               {friends.incomingRequests.length > 0 && (
                 <div className="card p-4">
                   <div className="section-label mb-3">
@@ -165,7 +256,6 @@ export function Friends() {
                 </div>
               )}
 
-              {/* Friends list */}
               <div className="card p-4">
                 <div className="section-label mb-3">
                   👥 {t('friends.list.title', { count: friends.accepted.length })}
@@ -186,14 +276,18 @@ export function Friends() {
                   <div className="space-y-2">
                     <AnimatePresence>
                       {friends.accepted.map((f) => (
-                        <FriendCard key={f.id} friendship={f} myUid={myUid!} />
+                        <FriendCard
+                          key={f.id}
+                          friendship={f}
+                          myUid={myUid!}
+                          onOpenProfile={openProfile}
+                        />
                       ))}
                     </AnimatePresence>
                   </div>
                 )}
               </div>
 
-              {/* Outgoing requests */}
               {friends.outgoingRequests.length > 0 && (
                 <div className="card p-4">
                   <div className="section-label mb-3">
@@ -214,7 +308,6 @@ export function Friends() {
                 </div>
               )}
 
-              {/* My handle info */}
               <div
                 className="card p-4 flex items-center gap-3"
                 style={{ background: 'linear-gradient(135deg, var(--card), var(--primary-soft))' }}
@@ -281,6 +374,17 @@ export function Friends() {
       </ScreenContainer>
 
       <AddFriendDialog open={addOpen} onClose={() => setAddOpen(false)} />
+
+      <FriendProfileModal
+        open={profileUid !== null}
+        uid={profileUid}
+        friendshipId={profileFriendshipId}
+        myProfile={myProfile}
+        onClose={() => {
+          setProfileUid(null);
+          setProfileFriendshipId(null);
+        }}
+      />
     </>
   );
 }

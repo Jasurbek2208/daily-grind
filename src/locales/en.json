@@ -319,12 +319,16 @@
     "tabs": {
       "leaderboard": "Leaderboard",
       "friends": "Friends",
-      "activity": "Activity"
+      "activity": "Activity",
+      "challenges": "Duels"
     },
     "leaderboard": {
       "sortStreak": "Streak",
       "sortReps": "Reps",
       "sortDays": "Days",
+      "periodWeek": "Week",
+      "periodMonth": "Month",
+      "periodAll": "All-time",
       "empty": "No friends yet",
       "emptyHint": "Add friends and compete together",
       "you": "You",
@@ -379,7 +383,83 @@
         "achievement_unlocked": "unlocked a new achievement"
       }
     },
-    "remove_confirm": "Remove {{name}} from friends?"
+    "remove_confirm": "Remove {{name}} from friends?",
+    "profile": {
+      "level": "L{{level}}",
+      "level_short": "Level",
+      "streak": "Streak",
+      "best": "Best",
+      "days": "Days",
+      "reps": "Reps",
+      "xp": "XP",
+      "topExercises": "Top exercises",
+      "bestDay": "Best day: {{value}}",
+      "daysDone": "{{value}} days",
+      "challenge": "Challenge",
+      "compare": "Compare",
+      "remove": "Remove friend"
+    },
+    "compare": {
+      "title": "Head-to-head",
+      "subtitle": "You vs Them",
+      "youSuffix": "(you)",
+      "youLead": "You lead in {{wins}}/{{total}}",
+      "theyLead": "They lead in {{wins}}/{{total}}",
+      "tied": "Dead even — push harder!"
+    }
+  },
+  "challenges": {
+    "section": { "title": "Duels ({{count}})" },
+    "empty": {
+      "title": "No duels yet",
+      "hint": "Open a friend's profile and tap \"Challenge\""
+    },
+    "metric": {
+      "totalReps": "All reps",
+      "pushup": "Push-up",
+      "squat": "Squat",
+      "situp": "Sit-up",
+      "burpee": "Burpee"
+    },
+    "dialog": {
+      "label": "New duel",
+      "title": "Challenge a friend",
+      "versus": "Opponent",
+      "metricLabel": "Exercise",
+      "targetLabel": "Target",
+      "durationLabel": "Duration",
+      "days": "{{count}} days",
+      "send": "Send duel",
+      "sent": "Duel sent!",
+      "hint": "Timer starts when they accept. First to reach the target wins."
+    },
+    "summary": "{{metric}} · {{target}} reps · {{days}}d",
+    "activeHeader": "Race to {{target}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "awaitingAccept": "Awaiting accept",
+    "refresh": "Refresh",
+    "sentToast": "Duel sent to {{name}}",
+    "status": {
+      "leading": "+{{by}} ahead",
+      "behind": "−{{by}} behind",
+      "tied": "All tied"
+    },
+    "outcome": {
+      "won": "You beat {{name}}! 👑",
+      "lost": "{{name}} edged you out",
+      "tied": "Tied with {{name}}",
+      "declined": "{{name}} declined the duel"
+    },
+    "toast": {
+      "accepted": "Duel started — good luck!",
+      "refreshed": "Progress synced"
+    },
+    "cta": {
+      "title": "Throw down a challenge",
+      "hint": "Open a friend's profile and hit \"Challenge\"",
+      "button": "Friends"
+    }
   },
   "coach": {
     "title": "AI Coach",

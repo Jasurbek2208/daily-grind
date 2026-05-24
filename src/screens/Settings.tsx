@@ -216,7 +216,7 @@ export function Settings() {
       </Button>
 
       <div className="text-center text-xs text-faint pt-1">
-        {t('settings.version', { version: '0.1.4' })}
+        {t('settings.version', { version: '0.1.5' })}
       </div>
 
       <EditProfileDialog
@@ -284,7 +284,6 @@ function LanguageSwitcher() {
 // ─────────────────────────────────────────
 function CoachKeyCard() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { hasKey, setApiKey } = useAiKey();
   const [dialogOpen, setDialogOpen] = useState(false);
   const pushToast = useUIStore((s) => s.pushToast);
@@ -339,7 +338,7 @@ function CoachKeyCard() {
           </button>
         ) : (
           <button
-            onClick={() => navigate('/coach')}
+            onClick={() => setDialogOpen(true)}
             className="text-xs font-bold px-3 py-1.5 rounded-lg active:scale-95"
             style={{
               background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',

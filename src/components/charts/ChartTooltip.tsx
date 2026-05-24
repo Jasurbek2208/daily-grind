@@ -1,6 +1,6 @@
-import type { TooltipProps } from 'recharts';
+import type { TooltipContentProps } from 'recharts';
 
-interface Props extends TooltipProps<number, string> {
+interface Props extends Partial<TooltipContentProps<number, string>> {
   unit?: string;
   /** Override the label color */
   labelColor?: string;

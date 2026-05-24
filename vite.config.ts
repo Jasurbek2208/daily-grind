@@ -201,10 +201,16 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'firebase-vendor': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'charts-vendor': ['recharts']
+        manualChunks(id) {
+          if (id.includes('node_modules/firebase')) return 'firebase-vendor';
+          if (
+            id.includes('node_modules/react-router') ||
+            id.match(/node_modules[\\/]react(-dom)?[\\/]/)
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/recharts')) return 'charts-vendor';
+          return undefined;
         }
       }
     }

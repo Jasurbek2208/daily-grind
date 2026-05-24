@@ -48,5 +48,6 @@ export const COLLECTIONS = {
   chatMessages: (uid: string) => `users/${uid}/chatMessages`,
   friendships: 'friendships',
   activities: 'activities',
-  leaderboards: 'leaderboards'
+  leaderboards: 'leaderboards',
+  challenges: 'challenges'
 } as const;

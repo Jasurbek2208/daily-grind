@@ -317,12 +317,16 @@
     "tabs": {
       "leaderboard": "Reyting",
       "friends": "Do'stlar",
-      "activity": "Yangiliklar"
+      "activity": "Yangiliklar",
+      "challenges": "Duellar"
     },
     "leaderboard": {
       "sortStreak": "Streak",
       "sortReps": "Reps",
       "sortDays": "Tugagan",
+      "periodWeek": "Hafta",
+      "periodMonth": "Oy",
+      "periodAll": "Hammasi",
       "empty": "Hali do'stlar yo'q",
       "emptyHint": "Do'stlar qo'shing va birgalikda raqobatlashing",
       "you": "Siz",
@@ -334,6 +338,29 @@
       "banner_second": "1-o'ringa juda yaqin — yana bir kuch bering!",
       "banner_behind": "{{name}}'dan {{gap}} {{unit}} orqadasiz — ko'proq harakat!",
       "banner_solo": "Raqobat uchun do'stlar qo'shing"
+    },
+    "profile": {
+      "level": "L{{level}}",
+      "level_short": "Level",
+      "streak": "Streak",
+      "best": "Eng yaxshi",
+      "days": "Kunlar",
+      "reps": "Reps",
+      "xp": "XP",
+      "topExercises": "Eng kuchli mashqlari",
+      "bestDay": "Eng yaxshi kun: {{value}}",
+      "daysDone": "{{value}} kun",
+      "challenge": "Duel tashlash",
+      "compare": "Taqqoslash",
+      "remove": "Do'stlardan chiqarish"
+    },
+    "compare": {
+      "title": "Taqqoslash",
+      "subtitle": "Siz vs U",
+      "youSuffix": "(siz)",
+      "youLead": "Siz {{wins}}/{{total}} bo'yicha oldindasiz",
+      "theyLead": "U {{wins}}/{{total}} bo'yicha oldinda",
+      "tied": "Teng-teng — har biringizda kuch bor"
     },
     "list": {
       "title": "Do'stlar ({{count}})",
@@ -378,6 +405,61 @@
       }
     },
     "remove_confirm": "{{name}}ni do'stlardan o'chirasizmi?"
+  },
+  "challenges": {
+    "section": {
+      "title": "Duellar ({{count}})"
+    },
+    "empty": {
+      "title": "Hech qanday duel yo'q",
+      "hint": "Do'stning profilini oching va \"Duel tashlash\" tugmasini bosing"
+    },
+    "metric": {
+      "totalReps": "Hammasi",
+      "pushup": "Push-up",
+      "squat": "Squat",
+      "situp": "Sit-up",
+      "burpee": "Burpee"
+    },
+    "dialog": {
+      "label": "Yangi duel",
+      "title": "Do'stga challenge",
+      "versus": "Raqib",
+      "metricLabel": "Mashq",
+      "targetLabel": "Maqsad",
+      "durationLabel": "Davomiyligi",
+      "days": "{{count}} kun",
+      "send": "Duel yuborish",
+      "sent": "Duel yuborildi!",
+      "hint": "Do'stingiz qabul qilgach taymer boshlanadi. Maqsadga birinchi yetgan g'olib bo'ladi."
+    },
+    "summary": "{{metric}} · {{target}} ta · {{days}} kun",
+    "activeHeader": "{{target}} ta'gacha",
+    "accept": "Qabul qilish",
+    "decline": "Rad etish",
+    "awaitingAccept": "Qabul kutilmoqda",
+    "refresh": "Yangilash",
+    "sentToast": "{{name}}'ga duel yuborildi",
+    "status": {
+      "leading": "+{{by}} oldinda",
+      "behind": "−{{by}} orqada",
+      "tied": "Teng-teng"
+    },
+    "outcome": {
+      "won": "{{name}}'ni mag'lub qildingiz! 👑",
+      "lost": "{{name}} sizdan o'zib ketdi",
+      "tied": "{{name}} bilan teng",
+      "declined": "{{name}} duelni rad etdi"
+    },
+    "toast": {
+      "accepted": "Duel boshlandi — omad!",
+      "refreshed": "Progress yangilandi"
+    },
+    "cta": {
+      "title": "Do'stga challenge tashlang",
+      "hint": "Profilni oching va \"Duel\" tugmasini bosing",
+      "button": "Do'stlar"
+    }
   },
   "coach": {
     "title": "AI Murabbiy",
