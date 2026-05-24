@@ -51,6 +51,7 @@ export function LevelBadge({
             strokeWidth="5"
             strokeLinecap="round"
             strokeDasharray={2 * Math.PI * 22}
+            initial={{ strokeDashoffset: 2 * Math.PI * 22 }}
             animate={{ strokeDashoffset: 2 * Math.PI * 22 * (1 - levelProgress) }}
             transition={{ duration: 0.6 }}
             transform="rotate(-90 28 28)"

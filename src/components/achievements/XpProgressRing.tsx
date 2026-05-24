@@ -54,6 +54,7 @@ export function XpProgressRing({
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: offset }}
           transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}

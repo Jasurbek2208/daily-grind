@@ -41,6 +41,7 @@ export function MacroOverview({ macros, targets }: Props) {
               strokeWidth="11"
               strokeLinecap="round"
               strokeDasharray={circumference}
+              initial={{ strokeDashoffset: circumference }}
               animate={{ strokeDashoffset: dashOffset }}
               transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
               transform="rotate(-90 70 70)"

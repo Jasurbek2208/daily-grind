@@ -18,7 +18,7 @@ interface UsePWAInstallReturn {
   /** Update available */
   updateAvailable: boolean;
   /** Apply pending update (reload page) */
-  applyUpdate: (() => void) | null;
+  applyUpdate: (() => void | Promise<void>) | null;
   /** Trigger native install prompt */
   install: () => Promise<'accepted' | 'dismissed' | 'unavailable'>;
 }
@@ -27,7 +27,7 @@ export function usePWAInstall(): UsePWAInstallReturn {
   const [installable, setInstallable] = useState(isInstallable());
   const [installed] = useState(isStandalone());
   const [iosSafari] = useState(isIosSafari());
-  const [applyUpdate, setApplyUpdate] = useState<(() => void) | null>(null);
+  const [applyUpdate, setApplyUpdate] = useState<(() => void | Promise<void>) | null>(null);
 
   useEffect(() => {
     const unsub1 = onInstallAvailable((v) => setInstallable(v));
