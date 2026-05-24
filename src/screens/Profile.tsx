@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Pencil, Trophy } from 'lucide-react';
+import { ChevronDown, ChevronLeft, Pencil, Trophy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/userStore';
 import { useLayoutContext } from '@/components/layout/AppLayout';
@@ -22,6 +22,13 @@ export function Profile() {
 
   const [editOpen, setEditOpen] = useState(false);
   const [category, setCategory] = useState<AchievementCategory | 'all'>('all');
+  const PAGE_SIZE = 8;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Reset pagination when switching category
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [category]);
 
   const filtered = useMemo(() => {
     if (category === 'all') return achievements.statuses;
@@ -77,7 +84,7 @@ export function Profile() {
       </header>
 
       {/* Scroll content */}
-      <div className="flex-1 overflow-y-auto pb-6">
+      <div className="flex-1 overflow-y-auto pb-24">
         <div className="max-w-md mx-auto px-4 py-4 space-y-4">
           {/* Avatar + identity */}
           <div className="flex flex-col items-center text-center pt-2 pb-1">
@@ -151,10 +158,27 @@ export function Profile() {
 
           {/* Achievement cards */}
           <div className="space-y-2">
-            {sorted.map((s, i) => (
+            {sorted.slice(0, visibleCount).map((s, i) => (
               <AchievementCard key={s.def.id} status={s} index={i} />
             ))}
           </div>
+
+          {visibleCount < sorted.length && (
+            <button
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+              className="w-full mt-1 py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform"
+              style={{
+                background: 'var(--card)',
+                border: '1.5px solid var(--border)',
+                color: 'var(--text)'
+              }}
+            >
+              <ChevronDown size={16} />
+              {t('profile.achievements.showMore', {
+                count: Math.min(PAGE_SIZE, sorted.length - visibleCount)
+              })}
+            </button>
+          )}
         </div>
       </div>
 
