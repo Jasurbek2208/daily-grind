@@ -1,4 +1,4 @@
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db, COLLECTIONS } from '@/config/firebase';
 import { ACHIEVEMENTS, type AchievementContext, type AchievementDef } from '@/config/achievements';
 import { EXERCISES } from '@/config/exercises';
@@ -38,9 +38,12 @@ export function detectNewUnlocks(statuses: AchievementStatus[]): AchievementStat
   return statuses.filter((s) => s.available && !s.unlocked);
 }
 
-/** Persist a new unlock to Firestore */
+/** Persist a new unlock to Firestore. No-op if the doc already exists,
+ * so we never overwrite `unlockedAt` for a previously earned achievement. */
 export async function persistUnlock(uid: string, def: AchievementDef): Promise<void> {
   const ref = doc(db, COLLECTIONS.achievements(uid), def.id);
+  const existing = await getDoc(ref);
+  if (existing.exists()) return;
   await setDoc(ref, {
     id: def.id,
     title: def.title,

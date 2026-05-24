@@ -68,6 +68,7 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
   const { uid, profile, stats, todayLog, friendsCount } = input;
 
   const [saved, setSaved] = useState<Record<string, Achievement>>({});
+  const [savedLoaded, setSavedLoaded] = useState(false);
   const [acknowledged, setAcknowledged] = useState<Set<string>>(() => loadAcknowledged(uid));
 
   // Reload acknowledged set when user changes
@@ -79,8 +80,10 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
   useEffect(() => {
     if (!uid) {
       setSaved({});
+      setSavedLoaded(false);
       return;
     }
+    setSavedLoaded(false);
     const unsub = onSnapshot(
       collection(db, COLLECTIONS.achievements(uid)),
       (snap) => {
@@ -90,8 +93,12 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
           map[data.id] = data;
         });
         setSaved(map);
+        setSavedLoaded(true);
       },
-      (err) => console.warn('useAchievements err:', err)
+      (err) => {
+        console.warn('useAchievements err:', err);
+        setSavedLoaded(true);
+      }
     );
     return unsub;
   }, [uid]);
@@ -128,16 +135,18 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
     );
   }, [profile, stats, todayLog?.foodEntries, friendsCount, saved]);
 
-  // Auto-persist new unlocks
+  // Auto-persist new unlocks (only after Firestore snapshot has loaded,
+  // otherwise we'd re-persist existing achievements with today's date on
+  // a fresh device / cleared cache).
   useEffect(() => {
-    if (!uid || statuses.length === 0) return;
+    if (!uid || !savedLoaded || statuses.length === 0) return;
     const newOnes = detectNewUnlocks(statuses);
     newOnes.forEach((s) => {
       persistUnlock(uid, s.def).catch((err) =>
         console.warn('persistUnlock err:', s.def.id, err)
       );
     });
-  }, [uid, statuses]);
+  }, [uid, savedLoaded, statuses]);
 
   // Compute XP / level
   const unlockedArr = useMemo(() => Object.values(saved), [saved]);
