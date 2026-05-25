@@ -378,7 +378,7 @@ export interface Achievement {
   description: string;
   emoji: string;
   xp: number;
-  category: "streak" | "reps" | "days" | "exercise" | "social" | "misc";
+  category: "streak" | "reps" | "days" | "exercise" | "social" | "misc" | "referral" | "duel";
   unlockedAt: number;
 }
 

@@ -292,3 +292,59 @@ export function onUpdateProgress(cb: ProgressListener): () => void {
   cb(lastProgress);
   return () => progressListeners.delete(cb);
 }
+
+// ─────────────────────────────────────────
+// BACKGROUND SYNC + PERIODIC SYNC
+// ─────────────────────────────────────────
+
+type SyncRegistration = ServiceWorkerRegistration & {
+  sync?: { register: (tag: string) => Promise<void> };
+  periodicSync?: {
+    register: (tag: string, opts: { minInterval: number }) => Promise<void>;
+    getTags: () => Promise<string[]>;
+  };
+};
+
+/**
+ * Register a one-shot Background Sync. Used to defer uploads (e.g. workout
+ * logs, meal entries) when the user is offline — the SW retries once the
+ * device is online again. No-op on browsers without the API.
+ */
+export async function requestBackgroundSync(tag: string): Promise<boolean> {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
+  try {
+    const reg = (await navigator.serviceWorker.ready) as SyncRegistration;
+    if (!reg.sync) return false;
+    await reg.sync.register(tag);
+    return true;
+  } catch (err) {
+    console.warn('[PWA] Background sync registration failed:', err);
+    return false;
+  }
+}
+
+/**
+ * Register a Periodic Background Sync (Chromium-only, requires permission).
+ * Used to refresh streak / leaderboard data in the background so launches
+ * are instant even when offline. `minInterval` is in milliseconds.
+ */
+export async function requestPeriodicSync(
+  tag: string,
+  minIntervalMs = 24 * 60 * 60 * 1000
+): Promise<boolean> {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
+  try {
+    // @ts-expect-error - permissions.query for periodic-background-sync is not in lib.dom yet
+    const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
+    if (status.state !== 'granted') return false;
+    const reg = (await navigator.serviceWorker.ready) as SyncRegistration;
+    if (!reg.periodicSync) return false;
+    const tags = await reg.periodicSync.getTags();
+    if (tags.includes(tag)) return true;
+    await reg.periodicSync.register(tag, { minInterval: minIntervalMs });
+    return true;
+  } catch (err) {
+    console.warn('[PWA] Periodic sync registration failed:', err);
+    return false;
+  }
+}

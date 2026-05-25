@@ -1,7 +1,15 @@
 import type { ExerciseId, UserProfile } from '@/types';
 import type { TFunction } from 'i18next';
 
-export type AchievementCategory = 'streak' | 'reps' | 'days' | 'exercise' | 'social' | 'misc';
+export type AchievementCategory =
+  | 'streak'
+  | 'reps'
+  | 'days'
+  | 'exercise'
+  | 'social'
+  | 'referral'
+  | 'duel'
+  | 'misc';
 
 export interface AchievementDef {
   id: string;
@@ -27,6 +35,32 @@ export interface AchievementContext {
   /** Whether user has set a custom food entry */
   hasCustomFood: boolean;
   profile: UserProfile;
+
+  // ── Referral ──────────────────────────────
+  /** How many people the user has referred (credited referrals) */
+  referralCount: number;
+  /** Whether the user joined via someone else's referral link */
+  hasJoinedViaReferral: boolean;
+
+  // ── Duels / Challenges ────────────────────
+  /** Total completed duels (status === 'completed') */
+  duelTotal: number;
+  /** Total duel wins */
+  duelWins: number;
+  /** Current consecutive win streak (most-recent completed first) */
+  duelWinStreak: number;
+
+  // ── Interactive / Misc ────────────────────
+  /** Completed any day before 08:00 local time */
+  hasEarlyBird: boolean;
+  /** Completed any day at or after 22:00 local time */
+  hasNightOwl: boolean;
+  /** Any day with ≥ 2× default target for pushup, squat AND situp */
+  hasDoubleDown: boolean;
+  /** Any gap of ≥ 7 days between consecutive active days (comeback) */
+  hasComeback: boolean;
+  /** Lifetime points earned (from profile) */
+  totalPointsEarned: number;
 }
 
 // Helper to safely read per-exercise stat
@@ -191,12 +225,62 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     progress: (c) => ({ current: c.friendsCount, target: 10 }) },
   { id: 'friends_25', title: 'Influencer', description: '25 friends', emoji: '🌐', xp: 900, category: 'social',
     progress: (c) => ({ current: c.friendsCount, target: 25 }) },
+  { id: 'social_butterfly', title: 'Social Butterfly', description: '3+ friends and 1+ referral', emoji: '🦋', xp: 300, category: 'social',
+    progress: (c) => ({ current: (c.friendsCount >= 3 && c.referralCount >= 1) ? 1 : Math.min(c.friendsCount / 3, 0.9), target: 1 }) },
+
+  // ─── REFERRAL ───
+  { id: 'referral_joined', title: 'Welcome Bonus', description: 'Joined via a referral link', emoji: '🎁', xp: 50, category: 'referral',
+    progress: (c) => ({ current: c.hasJoinedViaReferral ? 1 : 0, target: 1 }) },
+  { id: 'referral_1', title: 'First Recruit', description: 'Referred your first friend', emoji: '📨', xp: 100, category: 'referral',
+    progress: (c) => ({ current: c.referralCount, target: 1 }) },
+  { id: 'referral_3', title: 'Recruiter', description: 'Referred 3 friends', emoji: '📬', xp: 250, category: 'referral',
+    progress: (c) => ({ current: c.referralCount, target: 3 }) },
+  { id: 'referral_5', title: 'Talent Scout', description: 'Referred 5 friends', emoji: '🔍', xp: 500, category: 'referral',
+    progress: (c) => ({ current: c.referralCount, target: 5 }) },
+  { id: 'referral_10', title: 'Ambassador', description: 'Referred 10 friends', emoji: '🌟', xp: 1000, category: 'referral',
+    progress: (c) => ({ current: c.referralCount, target: 10 }) },
+  { id: 'referral_25', title: 'Legend Recruiter', description: 'Referred 25 friends', emoji: '👑', xp: 2500, category: 'referral',
+    progress: (c) => ({ current: c.referralCount, target: 25 }) },
+  { id: 'points_250', title: 'Point Hunter', description: 'Earned 250 total points', emoji: '💰', xp: 100, category: 'referral',
+    progress: (c) => ({ current: c.totalPointsEarned, target: 250 }) },
+  { id: 'points_1000', title: 'Point Master', description: 'Earned 1,000 total points', emoji: '💎', xp: 400, category: 'referral',
+    progress: (c) => ({ current: c.totalPointsEarned, target: 1000 }) },
+  { id: 'points_5000', title: 'Point Legend', description: 'Earned 5,000 total points', emoji: '🪙', xp: 1500, category: 'referral',
+    progress: (c) => ({ current: c.totalPointsEarned, target: 5000 }) },
+
+  // ─── DUEL ───
+  { id: 'duel_first', title: 'Into the Arena', description: 'Played your first duel', emoji: '⚔️', xp: 100, category: 'duel',
+    progress: (c) => ({ current: c.duelTotal, target: 1 }) },
+  { id: 'duel_win_1', title: 'First Victory', description: 'Won your first duel', emoji: '🏅', xp: 150, category: 'duel',
+    progress: (c) => ({ current: c.duelWins, target: 1 }) },
+  { id: 'duel_win_3', title: 'Hat-trick', description: 'Won 3 duels', emoji: '🎯', xp: 300, category: 'duel',
+    progress: (c) => ({ current: c.duelWins, target: 3 }) },
+  { id: 'duel_5', title: 'Battle Tested', description: 'Played 5 duels', emoji: '🛡️', xp: 400, category: 'duel',
+    progress: (c) => ({ current: c.duelTotal, target: 5 }) },
+  { id: 'duel_win_10', title: 'Gladiator', description: 'Won 10 duels', emoji: '⚡', xp: 750, category: 'duel',
+    progress: (c) => ({ current: c.duelWins, target: 10 }) },
+  { id: 'duel_10', title: 'Arena Veteran', description: 'Played 10 duels', emoji: '🗡️', xp: 700, category: 'duel',
+    progress: (c) => ({ current: c.duelTotal, target: 10 }) },
+  { id: 'duel_win_streak_3', title: 'On Fire', description: '3 duel wins in a row', emoji: '🔥', xp: 500, category: 'duel',
+    progress: (c) => ({ current: c.duelWinStreak, target: 3 }) },
+  { id: 'duel_win_25', title: 'Champion', description: 'Won 25 duels', emoji: '🏆', xp: 1500, category: 'duel',
+    progress: (c) => ({ current: c.duelWins, target: 25 }) },
+  { id: 'duel_25', title: 'Warrior', description: 'Played 25 duels', emoji: '⚔️', xp: 1200, category: 'duel',
+    progress: (c) => ({ current: c.duelTotal, target: 25 }) },
 
   // ─── MISC ───
   { id: 'custom_food', title: 'Home Cook', description: 'Added a custom food entry', emoji: '🍳', xp: 50, category: 'misc',
     progress: (c) => ({ current: c.hasCustomFood ? 1 : 0, target: 1 }) },
   { id: 'profile_complete', title: 'Identified', description: 'Filled in all body stats', emoji: '🪪', xp: 80, category: 'misc',
-    progress: (c) => ({ current: (c.profile.weight > 0 && c.profile.height > 0 && (c.profile.age ?? 0) > 0) ? 1 : 0, target: 1 }) }
+    progress: (c) => ({ current: (c.profile.weight > 0 && c.profile.height > 0 && (c.profile.age ?? 0) > 0) ? 1 : 0, target: 1 }) },
+  { id: 'early_bird', title: 'Early Bird', description: 'Completed a workout before 8 AM', emoji: '🌅', xp: 150, category: 'misc',
+    progress: (c) => ({ current: c.hasEarlyBird ? 1 : 0, target: 1 }) },
+  { id: 'night_owl', title: 'Night Owl', description: 'Completed a workout after 10 PM', emoji: '🦉', xp: 150, category: 'misc',
+    progress: (c) => ({ current: c.hasNightOwl ? 1 : 0, target: 1 }) },
+  { id: 'double_down', title: 'Overachiever', description: '2× daily target for push-ups, squats & sit-ups', emoji: '🚀', xp: 300, category: 'misc',
+    progress: (c) => ({ current: c.hasDoubleDown ? 1 : 0, target: 1 }) },
+  { id: 'comeback_kid', title: 'Comeback Kid', description: 'Returned after 7+ days off', emoji: '💫', xp: 250, category: 'misc',
+    progress: (c) => ({ current: c.hasComeback ? 1 : 0, target: 1 }) },
 ];
 
 export const ACHIEVEMENT_CATEGORIES: { id: AchievementCategory; emoji: string }[] = [
@@ -205,6 +289,8 @@ export const ACHIEVEMENT_CATEGORIES: { id: AchievementCategory; emoji: string }[
   { id: 'days',     emoji: '📅' },
   { id: 'exercise', emoji: '🏋️' },
   { id: 'social',   emoji: '👥' },
+  { id: 'referral', emoji: '📨' },
+  { id: 'duel',     emoji: '⚔️' },
   { id: 'misc',     emoji: '✨' }
 ];
 

@@ -10,6 +10,10 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: [
         'icons/apple-touch-icon.svg',
+        'icons/apple-touch-icon.png',
+        'icons/pwa-192x192.png',
+        'icons/pwa-512x512.png',
+        'icons/maskable-icon-512x512.png',
         'favicon.svg',
         'robots.txt',
         'sitemap.xml'
@@ -30,6 +34,8 @@ export default defineConfig({
         lang: 'en',
         dir: 'ltr',
         categories: ['fitness', 'health', 'lifestyle', 'sports', 'productivity'],
+        // IARC general-audience rating — fitness tracker, no age-restricted content
+        iarc_rating_id: 'e84b072d-71b3-4d3e-86ae-31a8ce4e53b7',
         prefer_related_applications: false,
         related_applications: [
           {
@@ -38,7 +44,45 @@ export default defineConfig({
             id: 'app.web.daily_grind_f3ad6.twa'
           }
         ],
+        // Focus existing window when the app is re-opened from a shortcut/notification
+        launch_handler: {
+          client_mode: ['navigate-existing', 'auto']
+        },
+        // Microsoft Edge sidebar support — handy as a companion while training
+        edge_side_panel: {
+          preferred_width: 420
+        },
+        // Allow OAuth/auth redirects on the same registered scope
+        scope_extensions: [
+          { origin: 'https://daily-grind-f3ad6.web.app' },
+          { origin: 'https://daily-grind-f3ad6.firebaseapp.com' }
+        ],
+        // web+dailygrind:// deep links — used by friend invites / referral links
+        protocol_handlers: [
+          {
+            protocol: 'web+dailygrind',
+            url: '/?protocol=%s'
+          }
+        ],
         icons: [
+          {
+            src: '/icons/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any'
+          },
+          {
+            src: '/icons/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any'
+          },
+          {
+            src: '/icons/maskable-icon-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable'
+          },
           {
             src: '/icons/pwa-192x192.svg',
             sizes: '192x192',
@@ -58,9 +102,9 @@ export default defineConfig({
             purpose: 'maskable'
           },
           {
-            src: '/icons/apple-touch-icon.svg',
+            src: '/icons/apple-touch-icon.png',
             sizes: '180x180',
-            type: 'image/svg+xml',
+            type: 'image/png',
             purpose: 'any'
           }
         ],
@@ -70,49 +114,49 @@ export default defineConfig({
             short_name: 'Today',
             description: 'Open today’s workout log',
             url: '/?screen=today&source=shortcut',
-            icons: [{ src: '/icons/pwa-192x192.svg', sizes: '192x192', type: 'image/svg+xml' }]
+            icons: [{ src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
           },
           {
             name: 'Stats',
             short_name: 'Stats',
             description: 'View your weekly stats and streak',
             url: '/stats?source=shortcut',
-            icons: [{ src: '/icons/pwa-192x192.svg', sizes: '192x192', type: 'image/svg+xml' }]
+            icons: [{ src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
           },
           {
             name: 'Nutrition',
             short_name: 'Food',
             description: 'Log meals and track macros',
             url: '/nutrition?source=shortcut',
-            icons: [{ src: '/icons/pwa-192x192.svg', sizes: '192x192', type: 'image/svg+xml' }]
+            icons: [{ src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
           },
           {
             name: 'AI Coach',
             short_name: 'Coach',
             description: 'Chat with your AI fitness coach',
             url: '/coach?source=shortcut',
-            icons: [{ src: '/icons/pwa-192x192.svg', sizes: '192x192', type: 'image/svg+xml' }]
+            icons: [{ src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
           },
           {
             name: 'Friends',
             short_name: 'Friends',
             description: 'See friends activity & leaderboard',
             url: '/friends?source=shortcut',
-            icons: [{ src: '/icons/pwa-192x192.svg', sizes: '192x192', type: 'image/svg+xml' }]
+            icons: [{ src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' }]
           }
         ],
         screenshots: [
           {
-            src: '/icons/pwa-512x512.svg',
+            src: '/icons/pwa-512x512.png',
             sizes: '512x512',
-            type: 'image/svg+xml',
+            type: 'image/png',
             form_factor: 'narrow',
             label: 'Daily Grind home screen — workout streak and progress'
           },
           {
-            src: '/icons/pwa-512x512.svg',
+            src: '/icons/pwa-512x512.png',
             sizes: '512x512',
-            type: 'image/svg+xml',
+            type: 'image/png',
             form_factor: 'wide',
             label: 'Daily Grind desktop dashboard — workouts, macros and AI coach'
           }

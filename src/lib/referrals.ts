@@ -158,57 +158,78 @@ export async function redeemReferralCode(
   const referralId = `${referrerUid}_${newUser.uid}`;
   const referralRef = doc(db, COLLECTIONS.referrals, referralId);
 
-  try {
-    await runTransaction(db, async (tx) => {
-      const existing = await tx.get(referralRef);
-      if (existing.exists()) throw new Error('already');
+  const refDoc: Referral = {
+    id: referralId,
+    referrerUid,
+    referredUid: newUser.uid,
+    referredName: newUser.displayName,
+    referredPhoto: newUser.photoURL,
+    referredHandle: newUser.handle,
+    referrerReward: REFERRER_REWARD,
+    referredReward: REFERRED_REWARD,
+    referrerCredited: false,
+    createdAt: Date.now()
+  };
 
-      const refDoc: Referral = {
-        id: referralId,
-        referrerUid,
-        referredUid: newUser.uid,
-        referredName: newUser.displayName,
-        referredPhoto: newUser.photoURL,
-        referredHandle: newUser.handle,
-        referrerReward: REFERRER_REWARD,
-        referredReward: REFERRED_REWARD,
-        referrerCredited: false,
-        createdAt: Date.now()
-      };
-      tx.set(referralRef, { ...refDoc, _serverCreatedAt: serverTimestamp() });
-
-      // Credit ONLY the new user (we own this doc).
-      tx.update(referredRef, {
-        points: increment(REFERRED_REWARD),
-        totalPointsEarned: increment(REFERRED_REWARD),
-        referredBy: referrerUid,
-        referralRewardClaimed: true
-      });
-    });
-
-    // Best-effort ledger entry — non-critical.
-    setDoc(
-      doc(db, COLLECTIONS.pointsTxns(newUser.uid), `referral_${referrerUid}`),
-      {
-        id: `referral_${referrerUid}`,
-        uid: newUser.uid,
-        amount: REFERRED_REWARD,
-        reason: 'referral_referred',
-        ref: referralId,
-        createdAt: Date.now(),
-        _serverCreatedAt: serverTimestamp()
-      }
-    ).catch(() => {
-      /* noop — ledger is informational */
-    });
-
-    return { ok: true, referrerUid };
-  } catch (e) {
-    if (e instanceof Error && e.message === 'already') {
-      return { ok: false, reason: 'already' };
+  // With persistentLocalCache, setDoc resolves after the local IndexedDB
+  // write — not after server confirmation. The transaction always hits the
+  // server, so the user doc may not exist there yet. Retry with backoff.
+  //
+  // We do NOT read referralRef inside the transaction: the Firestore rule only
+  // allows the referrer to read it, not the new user. Idempotency is handled
+  // by checking referralRewardClaimed on the user's own profile (server-side).
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) {
+      await new Promise<void>((r) => setTimeout(r, 400 * attempt));
     }
-    throw e;
+    try {
+      await runTransaction(db, async (tx) => {
+        const userSnap = await tx.get(referredRef);
+
+        if (!userSnap.exists()) throw new Error('user_pending');
+        const userData = userSnap.data() as UserProfile;
+        if (userData.referralRewardClaimed) throw new Error('already');
+
+        tx.set(referralRef, { ...refDoc, _serverCreatedAt: serverTimestamp() });
+        // Credit ONLY the new user (we own this doc).
+        tx.update(referredRef, {
+          points: increment(REFERRED_REWARD),
+          totalPointsEarned: increment(REFERRED_REWARD),
+          referredBy: referrerUid,
+          referralRewardClaimed: true
+        });
+      });
+      lastErr = null;
+      break;
+    } catch (e) {
+      if (e instanceof Error && e.message === 'already') {
+        return { ok: false, reason: 'already' };
+      }
+      if (e instanceof Error && e.message === 'user_pending') {
+        lastErr = e;
+        continue;
+      }
+      throw e;
+    }
   }
+  if (lastErr) throw lastErr;
+
+  // Best-effort ledger entry — non-critical.
+  setDoc(
+    doc(db, COLLECTIONS.pointsTxns(newUser.uid), `referral_${referrerUid}`),
+    {
+      id: `referral_${referrerUid}`,
+      uid: newUser.uid,
+      amount: REFERRED_REWARD,
+      reason: 'referral_referred',
+      ref: referralId,
+      createdAt: Date.now(),
+      _serverCreatedAt: serverTimestamp()
+    }
+  ).catch(() => { /* noop — ledger is informational */ });
+
+  return { ok: true, referrerUid };
 }
 
 // ─── Pending-credit processor (referrer side) ────────────

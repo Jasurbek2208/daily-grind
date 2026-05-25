@@ -17,7 +17,7 @@ interface UserState {
     uid: string,
     initial: Pick<UserProfile, 'displayName' | 'email' | 'photoURL' | 'weight' | 'height'> &
       Partial<Pick<UserProfile, 'age' | 'goal'>>
-  ) => Promise<void>;
+  ) => Promise<{ referralApplied: boolean }>;
 
   /** Persist partial profile updates with optimistic UI */
   update: (updates: Partial<UserProfile>) => Promise<void>;
@@ -37,8 +37,8 @@ export const useUserStore = create<UserState>((set, get) => ({
   create: async (uid, initial) => {
     set({ loading: true, error: null });
     try {
-      // Profile will arrive via real-time subscription after creation
-      await createUserProfile(uid, initial);
+      const result = await createUserProfile(uid, initial);
+      return { referralApplied: result.referralApplied };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Profile yaratish xatosi";
       set({ error: message, loading: false });
