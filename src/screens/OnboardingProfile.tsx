@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { useUserStore } from '@/store/userStore';
 import { useUIStore } from '@/store/uiStore';
 import { cn } from '@/lib/utils';
+import { getPendingReferralCode } from '@/lib/referrals';
 
 interface Props {
   user: FirebaseUser;
@@ -35,6 +36,7 @@ export function OnboardingProfile({ user }: Props) {
   const [height, setHeight] = useState('');
   const [age, setAge] = useState('');
   const [goal, setGoal] = useState<FitnessGoal>('general');
+  const [refCode, setRefCode] = useState(() => getPendingReferralCode() ?? '');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,10 +46,9 @@ export function OnboardingProfile({ user }: Props) {
     if (!w || w < 30 || w > 300) return t('onboarding.errors.weightRange');
     const h = parseFloat(height);
     if (!h || h < 100 || h > 250) return t('onboarding.errors.heightRange');
-    if (age) {
-      const a = parseInt(age);
-      if (a < 10 || a > 100) return t('onboarding.errors.ageRange');
-    }
+    if (!age) return t('onboarding.errors.ageRequired');
+    const a = parseInt(age);
+    if (a < 10 || a > 100) return t('onboarding.errors.ageRange');
     return null;
   }
 
@@ -57,17 +58,32 @@ export function OnboardingProfile({ user }: Props) {
     if (err) { setError(err); return; }
     setError(null);
     setSubmitting(true);
+
+    // If user typed a referral code manually, stash it in localStorage so
+    // createUserProfile can pick it up (same slot as the URL-captured code).
+    const trimmedCode = refCode.trim().toUpperCase();
+    if (trimmedCode) {
+      localStorage.setItem('dg_pending_referral', trimmedCode);
+    }
+
     try {
-      await create(user.uid, {
+      const result = await create(user.uid, {
         displayName: name.trim(),
         email: user.email,
         photoURL: user.photoURL,
         weight: parseFloat(weight),
         height: parseFloat(height),
-        age: age ? parseInt(age) : undefined,
+        age: parseInt(age),
         goal
       });
       pushToast({ message: t('common.welcome'), type: 'celebrate', emoji: '🎉' });
+      if (trimmedCode) {
+        if (result.referralApplied) {
+          pushToast({ message: t('referrals.code.applied'), type: 'success' });
+        } else {
+          pushToast({ message: t('referrals.code.notApplied'), type: 'error' });
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : t('common.saveError'));
     } finally {
@@ -124,12 +140,13 @@ export function OnboardingProfile({ user }: Props) {
           </div>
 
           <Input
-            label={t('onboarding.ageOptional')}
+            label={t('onboarding.age')}
             type="number"
             inputMode="numeric"
             value={age}
             onChange={(e) => setAge(e.target.value)}
             placeholder={t('onboarding.agePlaceholder')}
+            required
           />
 
           <div>
@@ -156,6 +173,13 @@ export function OnboardingProfile({ user }: Props) {
               ))}
             </div>
           </div>
+
+          <Input
+            label={t('onboarding.referralCode')}
+            value={refCode}
+            onChange={(e) => setRefCode(e.target.value)}
+            placeholder={t('onboarding.referralCodePlaceholder')}
+          />
 
           {error && (
             <div className="text-sm px-3 py-2 rounded-lg" style={{ background: '#ef444422', color: '#ef4444' }}>

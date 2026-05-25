@@ -111,8 +111,11 @@
       "nameRequired": "Ismingizni kiriting",
       "weightRange": "Og'irlikni 30–300 kg oralig'ida kiriting",
       "heightRange": "Bo'yni 100–250 cm oralig'ida kiriting",
-      "ageRange": "Yoshni 10–100 oralig'ida kiriting"
-    }
+      "ageRange": "Yoshni 10–100 oralig'ida kiriting",
+      "ageRequired": "Yoshingizni kiriting"
+    },
+    "referralCode": "Referal kod (ixtiyoriy)",
+    "referralCodePlaceholder": "Masalan: ABCD1234"
   },
   "today": {
     "title": "Bugun",
@@ -423,7 +426,9 @@
       "short": "Kod",
       "link": "Havola",
       "shareBtn": "Ulashish",
-      "error": "Kod yaratib bo'lmadi. Internetni tekshiring va sahifani yangilang."
+      "error": "Kod yaratib bo'lmadi. Internetni tekshiring va sahifani yangilang.",
+      "applied": "Referal kod qo'llandi! +50 ball",
+      "notApplied": "Referal kod qo'llanmadi (noto'g'ri yoki allaqachon ishlatilgan)"
     },
     "list": {
       "title": "Taklif qilganlaringiz ({{count}})",
@@ -568,6 +573,8 @@
         "days": "Kunlar",
         "exercise": "Mashqlar",
         "social": "Do'stlar",
+        "referral": "Referal",
+        "duel": "Duel",
         "misc": "Boshqa"
       },
       "unlocked": "✓ {{date}}",
@@ -813,6 +820,8 @@
       "days": "Tugatilgan kunlar",
       "exercise": "Mashq yutuqlari",
       "social": "Ijtimoiy",
+      "referral": "Referal",
+      "duel": "Duel",
       "misc": "Boshqa"
     },
     "items": {
@@ -880,7 +889,30 @@
       "friends_10": { "title": "Hamjamiyat", "desc": "10 ta do'st" },
       "friends_25": { "title": "Mashhur", "desc": "25 ta do'st" },
       "custom_food": { "title": "Oshpaz", "desc": "Maxsus ovqat qo'shildi" },
-      "profile_complete": { "title": "Aniqlangan", "desc": "Barcha tana ko'rsatkichlari to'ldirildi" }
+      "profile_complete": { "title": "Aniqlangan", "desc": "Barcha tana ko'rsatkichlari to'ldirildi" },
+      "social_butterfly": { "title": "Ijtimoiy kapalak", "desc": "3+ do'st va 1+ referal" },
+      "early_bird": { "title": "Erta turuvchi", "desc": "Soat 8 dan oldin mashq bajarildi" },
+      "night_owl": { "title": "Tungi boyqush", "desc": "Soat 22 dan keyin mashq bajarildi" },
+      "double_down": { "title": "Norma oshiruvchi", "desc": "Pushup, squat va sit-up da 2× me'yor" },
+      "comeback_kid": { "title": "Qaytish", "desc": "7+ kunlik tanaffusdan keyin qaytdi" },
+      "referral_joined": { "title": "Kirish bonusi", "desc": "Referal havolasi orqali qo'shildi" },
+      "referral_1": { "title": "Birinchi do'st taklif", "desc": "Birinchi do'stingizni taklif qildingiz" },
+      "referral_3": { "title": "Yollovchi", "desc": "3 ta do'st taklif qilindi" },
+      "referral_5": { "title": "Talent izlovchi", "desc": "5 ta do'st taklif qilindi" },
+      "referral_10": { "title": "Elchi", "desc": "10 ta do'st taklif qilindi" },
+      "referral_25": { "title": "Afsonaviy yollovchi", "desc": "25 ta do'st taklif qilindi" },
+      "points_250": { "title": "Ball ovchisi", "desc": "Jami 250 ball topildi" },
+      "points_1000": { "title": "Ball ustasi", "desc": "Jami 1,000 ball topildi" },
+      "points_5000": { "title": "Ball afsonasi", "desc": "Jami 5,000 ball topildi" },
+      "duel_first": { "title": "Maydon sari", "desc": "Birinchi duelingiz o'ynaldi" },
+      "duel_win_1": { "title": "Birinchi g'alaba", "desc": "Birinchi duelda g'olib bo'ldingiz" },
+      "duel_win_3": { "title": "Hat-trik", "desc": "3 ta duel g'alabasi" },
+      "duel_5": { "title": "Jang sinovi", "desc": "5 ta duel o'ynaldi" },
+      "duel_win_10": { "title": "Gladiator", "desc": "10 ta duel g'alabasi" },
+      "duel_10": { "title": "Maydon veterani", "desc": "10 ta duel o'ynaldi" },
+      "duel_win_streak_3": { "title": "Olovda", "desc": "Ketma-ket 3 ta duel g'alabasi" },
+      "duel_win_25": { "title": "Chempion", "desc": "25 ta duel g'alabasi" },
+      "duel_25": { "title": "Jangchi", "desc": "25 ta duel o'ynaldi" }
     },
     "newUnlock": "Yangi yutuq!",
     "xpBonus": "+{{xp}} XP"

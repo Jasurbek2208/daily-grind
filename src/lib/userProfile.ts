@@ -26,7 +26,7 @@ interface CreateProfileInput {
 export async function createUserProfile(
   uid: string,
   input: CreateProfileInput
-): Promise<UserProfile> {
+): Promise<UserProfile & { referralApplied: boolean }> {
   const now = Date.now();
 
   // Generate a human-friendly handle from display name + random suffix
@@ -78,6 +78,7 @@ export async function createUserProfile(
   });
 
   // Best-effort referral redemption — never block profile creation on it.
+  let referralApplied = false;
   try {
     const { getPendingReferralCode, clearPendingReferralCode, redeemReferralCode } =
       await import('./referrals');
@@ -87,16 +88,18 @@ export async function createUserProfile(
       // Clear regardless of outcome so we don't retry an invalid code on every signup.
       clearPendingReferralCode();
       if (res.ok) {
-        // Update local copy so onboarding screen sees points immediately.
         profile.points = (profile.points ?? 0) + 50; // REFERRED_REWARD
         profile.referralRewardClaimed = true;
+        referralApplied = true;
+      } else {
+        console.error('referral redemption rejected:', res.reason);
       }
     }
   } catch (err) {
-    console.warn('referral redemption skipped:', err);
+    console.error('referral redemption failed:', err);
   }
 
-  return profile;
+  return { ...profile, referralApplied };
 }
 
 /** Partial profile update */

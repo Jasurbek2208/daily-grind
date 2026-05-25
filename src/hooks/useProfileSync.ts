@@ -32,15 +32,11 @@ export function useProfileSync(): void {
     setLoading(true);
     const ref = doc(db, COLLECTIONS.users, user.uid);
 
-    let firstSnapshot = true;
     const unsub = onSnapshot(
       ref,
       (snap) => {
         setProfile(snap.exists() ? (snap.data() as UserProfile) : null);
-        if (firstSnapshot) {
-          setLoading(false);
-          firstSnapshot = false;
-        }
+        setLoading(false);
       },
       (err) => {
         console.error('useProfileSync error:', err);

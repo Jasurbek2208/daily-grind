@@ -10,7 +10,7 @@ import {
   type AchievementStatus
 } from '@/lib/achievements';
 import { levelFromXp, xpForLevel } from '@/lib/utils';
-import type { Achievement, DayLog, UserProfile } from '@/types';
+import type { Achievement, Challenge, DayLog, Referral, UserProfile } from '@/types';
 import type { UseStatsReturn } from './useStats';
 
 interface UseAchievementsInput {
@@ -19,6 +19,8 @@ interface UseAchievementsInput {
   stats: UseStatsReturn;
   todayLog: DayLog | null;
   friendsCount: number;
+  referrals: Referral[];
+  challenges: Challenge[];
 }
 
 export interface UseAchievementsReturn {
@@ -64,8 +66,21 @@ function saveAcknowledged(uid: string | null, ids: Set<string>): void {
   }
 }
 
+/** Compute consecutive win streak from most-recent completed challenges */
+function computeDuelWinStreak(challenges: Challenge[], uid: string): number {
+  const completed = challenges
+    .filter((c) => c.status === 'completed' && c.endsAt !== null)
+    .sort((a, b) => (b.endsAt ?? 0) - (a.endsAt ?? 0));
+  let streak = 0;
+  for (const c of completed) {
+    if (c.winnerUid === uid) streak++;
+    else break;
+  }
+  return streak;
+}
+
 export function useAchievements(input: UseAchievementsInput): UseAchievementsReturn {
-  const { uid, profile, stats, todayLog, friendsCount } = input;
+  const { uid, profile, stats, todayLog, friendsCount, referrals, challenges } = input;
 
   const [saved, setSaved] = useState<Record<string, Achievement>>({});
   const [savedLoaded, setSavedLoaded] = useState(false);
@@ -107,7 +122,7 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
   const statuses = useMemo<AchievementStatus[]>(() => {
     if (!profile) return [];
 
-    // Find best-day "all seven" by scanning logs (cheap: O(days * 7))
+    // Find best-day "all seven" by scanning logs
     let hasAllSeven = false;
     for (const log of Object.values(stats.logs)) {
       if (dayHasAllSeven(log)) {
@@ -117,6 +132,55 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
     }
 
     const hasCustomFood = (todayLog?.foodEntries ?? []).some((e) => !e.foodId);
+
+    // ── Early bird / night owl ──
+    let hasEarlyBird = false;
+    let hasNightOwl = false;
+    for (const log of Object.values(stats.logs)) {
+      if (log.completedAt) {
+        const hour = new Date(log.completedAt).getHours();
+        if (hour < 8) hasEarlyBird = true;
+        if (hour >= 22) hasNightOwl = true;
+      }
+      if (hasEarlyBird && hasNightOwl) break;
+    }
+
+    // ── Double down (2× default targets in one day for pushup + squat + situp) ──
+    let hasDoubleDown = false;
+    for (const log of Object.values(stats.logs)) {
+      if (
+        (log.exercises?.pushup ?? 0) >= 200 &&
+        (log.exercises?.squat ?? 0) >= 200 &&
+        (log.exercises?.situp ?? 0) >= 200
+      ) {
+        hasDoubleDown = true;
+        break;
+      }
+    }
+
+    // ── Comeback: any gap ≥ 7 days between consecutive active days ──
+    let hasComeback = false;
+    const activeDates = Object.keys(stats.logs)
+      .filter((d) => Object.values(stats.logs[d]?.exercises ?? {}).some((v) => (v ?? 0) > 0))
+      .sort();
+    for (let i = 1; i < activeDates.length; i++) {
+      const prev = new Date(activeDates[i - 1]!).getTime();
+      const curr = new Date(activeDates[i]!).getTime();
+      if ((curr - prev) / (1000 * 60 * 60 * 24) >= 7) {
+        hasComeback = true;
+        break;
+      }
+    }
+
+    // ── Referral context ──
+    const referralCount = referrals.filter((r) => r.referrerCredited).length;
+    const hasJoinedViaReferral = !!(profile.referralRewardClaimed && profile.referredBy);
+
+    // ── Duel context ──
+    const completedChallenges = challenges.filter((c) => c.status === 'completed');
+    const duelTotal = completedChallenges.length;
+    const duelWins = completedChallenges.filter((c) => c.winnerUid === uid).length;
+    const duelWinStreak = uid ? computeDuelWinStreak(challenges, uid) : 0;
 
     return buildAchievementStatuses(
       {
@@ -129,15 +193,23 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
         friendsCount,
         hasAllSeven,
         hasCustomFood,
-        profile
+        profile,
+        referralCount,
+        hasJoinedViaReferral,
+        duelTotal,
+        duelWins,
+        duelWinStreak,
+        hasEarlyBird,
+        hasNightOwl,
+        hasDoubleDown,
+        hasComeback,
+        totalPointsEarned: profile.totalPointsEarned ?? 0
       },
       saved
     );
-  }, [profile, stats, todayLog?.foodEntries, friendsCount, saved]);
+  }, [profile, stats, todayLog?.foodEntries, friendsCount, referrals, challenges, uid, saved]);
 
-  // Auto-persist new unlocks (only after Firestore snapshot has loaded,
-  // otherwise we'd re-persist existing achievements with today's date on
-  // a fresh device / cleared cache).
+  // Auto-persist new unlocks (only after Firestore snapshot has loaded)
   useEffect(() => {
     if (!uid || !savedLoaded || statuses.length === 0) return;
     const newOnes = detectNewUnlocks(statuses);
@@ -176,7 +248,6 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
       (s) =>
         s.unlocked !== null &&
         !acknowledged.has(s.def.id) &&
-        // Only show if unlocked recently (within last 24h)
         Date.now() - (s.unlocked?.unlockedAt ?? 0) < 24 * 60 * 60 * 1000
     );
   }, [statuses, acknowledged]);

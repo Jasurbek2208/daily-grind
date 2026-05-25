@@ -111,8 +111,11 @@
       "nameRequired": "Enter your name",
       "weightRange": "Enter weight between 30-300 kg",
       "heightRange": "Enter height between 100-250 cm",
-      "ageRange": "Enter age between 10-100"
-    }
+      "ageRange": "Enter age between 10-100",
+      "ageRequired": "Enter your age"
+    },
+    "referralCode": "Referral code (optional)",
+    "referralCodePlaceholder": "e.g. ABCD1234"
   },
   "today": {
     "title": "Today",
@@ -425,7 +428,9 @@
       "short": "Code",
       "link": "Link",
       "shareBtn": "Share",
-      "error": "Couldn't generate a code. Check your connection and refresh."
+      "error": "Couldn't generate a code. Check your connection and refresh.",
+      "applied": "Referral code applied! +50 pts",
+      "notApplied": "Referral code not applied (invalid or already used)"
     },
     "list": {
       "title": "People you invited ({{count}})",
@@ -568,6 +573,8 @@
         "days": "Days",
         "exercise": "Exercises",
         "social": "Social",
+        "referral": "Referral",
+        "duel": "Duel",
         "misc": "Misc"
       },
       "unlocked": "✓ {{date}}",
@@ -813,6 +820,8 @@
       "days": "Completed days",
       "exercise": "Exercise milestones",
       "social": "Social",
+      "referral": "Referral",
+      "duel": "Duel",
       "misc": "Misc"
     },
     "items": {
@@ -880,7 +889,30 @@
       "friends_10": { "title": "Community", "desc": "10 friends" },
       "friends_25": { "title": "Influencer", "desc": "25 friends" },
       "custom_food": { "title": "Home Cook", "desc": "Added a custom food entry" },
-      "profile_complete": { "title": "Identified", "desc": "Filled in all body stats" }
+      "profile_complete": { "title": "Identified", "desc": "Filled in all body stats" },
+      "social_butterfly": { "title": "Social Butterfly", "desc": "3+ friends and 1+ referral" },
+      "early_bird": { "title": "Early Bird", "desc": "Completed a workout before 8 AM" },
+      "night_owl": { "title": "Night Owl", "desc": "Completed a workout after 10 PM" },
+      "double_down": { "title": "Overachiever", "desc": "2× daily target for push-ups, squats & sit-ups" },
+      "comeback_kid": { "title": "Comeback Kid", "desc": "Returned after 7+ days off" },
+      "referral_joined": { "title": "Welcome Bonus", "desc": "Joined via a referral link" },
+      "referral_1": { "title": "First Recruit", "desc": "Referred your first friend" },
+      "referral_3": { "title": "Recruiter", "desc": "Referred 3 friends" },
+      "referral_5": { "title": "Talent Scout", "desc": "Referred 5 friends" },
+      "referral_10": { "title": "Ambassador", "desc": "Referred 10 friends" },
+      "referral_25": { "title": "Legend Recruiter", "desc": "Referred 25 friends" },
+      "points_250": { "title": "Point Hunter", "desc": "Earned 250 total points" },
+      "points_1000": { "title": "Point Master", "desc": "Earned 1,000 total points" },
+      "points_5000": { "title": "Point Legend", "desc": "Earned 5,000 total points" },
+      "duel_first": { "title": "Into the Arena", "desc": "Played your first duel" },
+      "duel_win_1": { "title": "First Victory", "desc": "Won your first duel" },
+      "duel_win_3": { "title": "Hat-trick", "desc": "Won 3 duels" },
+      "duel_5": { "title": "Battle Tested", "desc": "Played 5 duels" },
+      "duel_win_10": { "title": "Gladiator", "desc": "Won 10 duels" },
+      "duel_10": { "title": "Arena Veteran", "desc": "Played 10 duels" },
+      "duel_win_streak_3": { "title": "On Fire", "desc": "3 duel wins in a row" },
+      "duel_win_25": { "title": "Champion", "desc": "Won 25 duels" },
+      "duel_25": { "title": "Warrior", "desc": "Played 25 duels" }
     },
     "newUnlock": "New achievement!",
     "xpBonus": "+{{xp}} XP"

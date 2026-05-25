@@ -6,6 +6,8 @@ import { useTodayLog, type UseTodayLogReturn } from '@/hooks/useTodayLog';
 import { useStats, type UseStatsReturn } from '@/hooks/useStats';
 import { useAchievements, type UseAchievementsReturn } from '@/hooks/useAchievements';
 import { useFriends } from '@/hooks/useFriends';
+import { useReferrals } from '@/hooks/useReferrals';
+import { useChallenges } from '@/hooks/useChallenges';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
 import { AchievementUnlockCelebration } from '@/components/achievements/AchievementUnlockCelebration';
@@ -29,12 +31,16 @@ export function AppLayout() {
   const today = useTodayLog(uid);
   const stats = useStats(uid, profile, 90);
   const friends = useFriends(uid);
+  const { referrals } = useReferrals(uid);
+  const { all: challenges } = useChallenges(uid);
   const achievements = useAchievements({
     uid,
     profile,
     stats,
     todayLog: today.log,
-    friendsCount: friends.accepted.length
+    friendsCount: friends.accepted.length,
+    referrals,
+    challenges
   });
 
   // ── Stats sync to profile (for leaderboard) ──
