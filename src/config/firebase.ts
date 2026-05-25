@@ -46,8 +46,12 @@ export const COLLECTIONS = {
   foodEntries: (uid: string) => `users/${uid}/foodEntries`,
   achievements: (uid: string) => `users/${uid}/achievements`,
   chatMessages: (uid: string) => `users/${uid}/chatMessages`,
+  pointsTxns: (uid: string) => `users/${uid}/pointsTxns`,
   friendships: 'friendships',
   activities: 'activities',
   leaderboards: 'leaderboards',
-  challenges: 'challenges'
+  challenges: 'challenges',
+  referrals: 'referrals',
+  /** referralCodes/{code} → { uid } — reverse lookup for redemption */
+  referralCodes: 'referralCodes'
 } as const;

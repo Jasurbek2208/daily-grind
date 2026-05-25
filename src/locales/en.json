@@ -319,6 +319,7 @@
     "tabs": {
       "leaderboard": "Leaderboard",
       "friends": "Friends",
+      "referrals": "Referrals",
       "activity": "Activity",
       "challenges": "Duels"
     },
@@ -407,6 +408,39 @@
       "theyLead": "They lead in {{wins}}/{{total}}",
       "tied": "Dead even — push harder!"
     }
+  },
+  "referrals": {
+    "points": {
+      "label": "Your points",
+      "hint": "Virtual currency earned from referrals and other rewards"
+    },
+    "how": {
+      "title": "How it works",
+      "step1": "Share the link below with your friends.",
+      "step2": "Each friend who joins through your link gets {{reward}} points.",
+      "step3": "You earn {{reward}} points for every invite — more invites, more rewards!"
+    },
+    "code": {
+      "label": "Your referral code",
+      "short": "Code",
+      "link": "Link",
+      "shareBtn": "Share",
+      "error": "Couldn't generate a code. Check your connection and refresh."
+    },
+    "list": {
+      "title": "People you invited ({{count}})",
+      "empty": "Nobody has joined yet",
+      "emptyHint": "Share your link — your first referral nets you a big point bonus!"
+    },
+    "card": {
+      "addFriend": "Add friend",
+      "friend": "Friend"
+    },
+    "share": {
+      "title": "Join me on Daily Grind",
+      "text": "Daily Grind — daily workout and healthy-habits tracker. Sign up with my link and get {{reward}} bonus points!"
+    },
+    "footer": "You'll soon be able to spend points on special items and Pro access."
   },
   "challenges": {
     "section": { "title": "Duels ({{count}})" },

@@ -317,6 +317,7 @@
     "tabs": {
       "leaderboard": "Reyting",
       "friends": "Do'stlar",
+      "referrals": "Referrallar",
       "activity": "Yangiliklar",
       "challenges": "Duellar"
     },
@@ -405,6 +406,39 @@
       }
     },
     "remove_confirm": "{{name}}ni do'stlardan o'chirasizmi?"
+  },
+  "referrals": {
+    "points": {
+      "label": "Sizning ballaringiz",
+      "hint": "Referal va boshqa mukofotlardan to'plangan virtual valyuta"
+    },
+    "how": {
+      "title": "Qanday ishlaydi",
+      "step1": "Quyidagi havolani do'stlaringizga ulashing.",
+      "step2": "Havola orqali ro'yxatdan o'tgan har bir do'st {{reward}} ball oladi.",
+      "step3": "Siz esa har bir taklif uchun {{reward}} ball olasiz — ko'p taklif qiling, ko'p yutishing!"
+    },
+    "code": {
+      "label": "Sizning referal kodingiz",
+      "short": "Kod",
+      "link": "Havola",
+      "shareBtn": "Ulashish",
+      "error": "Kod yaratib bo'lmadi. Internetni tekshiring va sahifani yangilang."
+    },
+    "list": {
+      "title": "Taklif qilganlaringiz ({{count}})",
+      "empty": "Hali hech kim qo'shilmagan",
+      "emptyHint": "Havolangizni ulashing — birinchi referal sizni ko'p ballga yetkazadi!"
+    },
+    "card": {
+      "addFriend": "Do'st qil",
+      "friend": "Do'st"
+    },
+    "share": {
+      "title": "Daily Grind'ga qo'shiling",
+      "text": "Daily Grind — kunlik mashq va sog'lom hayot dasturi. Mening havolam orqali kiring va {{reward}} ball bonus oling!"
+    },
+    "footer": "Ballarni keyinchalik maxsus itemlar va Pro xizmatga sarflashingiz mumkin bo'ladi."
   },
   "challenges": {
     "section": {

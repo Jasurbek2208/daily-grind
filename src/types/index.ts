@@ -60,6 +60,17 @@ export interface UserProfile {
   stats: UserStats;
   /** Unique searchable handle (for friend search) */
   handle: string;
+  /** Short unique referral code (used in invite link) — stable for the lifetime of the account */
+  referralCode?: string;
+  /** Virtual currency balance — earned via referrals and other rewards */
+  points?: number;
+  /** Lifetime points earned (never decreases) — for analytics/levels */
+  totalPointsEarned?: number;
+  /** If this user signed up via someone's referral link, store the referrer's UID.
+   *  IMPORTANT: never exposed in the UI to the referred user. Backend-only attribution. */
+  referredBy?: string | null;
+  /** Whether the referral reward has already been credited for this user */
+  referralRewardClaimed?: boolean;
 }
 
 export type FitnessGoal = "strength" | "endurance" | "weight_loss" | "general";
@@ -94,6 +105,55 @@ export interface ExerciseStats {
   bestDay: number;
   daysCompleted: number;
   daysActive: number;
+}
+
+// ═══════════════════════════════════════
+// REFERRALS
+// ═══════════════════════════════════════
+/**
+ * A referral relationship document. One per (referrer → referred) edge.
+ * Doc id = `${referrerUid}_${referredUid}` so it's idempotent.
+ * Created when a new user signs up with someone's referral code.
+ *
+ * Visibility rules (enforced by Firestore rules):
+ *  - The referrer CAN read the doc (sees who they invited).
+ *  - The referred user CANNOT read it (they should never learn they're someone's referral).
+ */
+export interface Referral {
+  id: string;
+  /** UID of the person who shared the link */
+  referrerUid: string;
+  /** UID of the person who joined via the link */
+  referredUid: string;
+  /** Denormalized for cheap UI rendering on the referrer side */
+  referredName: string;
+  referredPhoto: string | null;
+  referredHandle: string;
+  /** Points awarded to the referrer when this relationship is processed */
+  referrerReward: number;
+  /** Points awarded to the referred user when they joined */
+  referredReward: number;
+  /** Has the referrer already self-credited their reward?
+   *  Flipped to true by the referrer's client once they've incremented their own points. */
+  referrerCredited: boolean;
+  /** Server timestamp (ms) */
+  createdAt: number;
+}
+
+export type PointsTxnReason =
+  | "referral_referrer" // I invited someone
+  | "referral_referred" // I joined via someone's link
+  | "spend" // purchase in points shop (future)
+  | "bonus"; // admin/manual grant (future)
+
+export interface PointsTransaction {
+  id: string;
+  uid: string;
+  amount: number; // positive = credit, negative = debit
+  reason: PointsTxnReason;
+  /** Optional related entity (e.g. referral id, item id) */
+  ref?: string;
+  createdAt: number;
 }
 
 // ═══════════════════════════════════════

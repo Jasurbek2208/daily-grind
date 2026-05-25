@@ -47,6 +47,10 @@ export async function createUserProfile(
     goal: input.goal ?? 'general',
     createdAt: now,
     handle,
+    points: 0,
+    totalPointsEarned: 0,
+    referredBy: null,
+    referralRewardClaimed: false,
     settings: {
       theme: 'dark',
       notifications: false,
@@ -72,6 +76,25 @@ export async function createUserProfile(
     // serverTimestamp is more reliable for ordering
     _serverCreatedAt: serverTimestamp()
   });
+
+  // Best-effort referral redemption — never block profile creation on it.
+  try {
+    const { getPendingReferralCode, clearPendingReferralCode, redeemReferralCode } =
+      await import('./referrals');
+    const pending = getPendingReferralCode();
+    if (pending) {
+      const res = await redeemReferralCode(profile, pending);
+      // Clear regardless of outcome so we don't retry an invalid code on every signup.
+      clearPendingReferralCode();
+      if (res.ok) {
+        // Update local copy so onboarding screen sees points immediately.
+        profile.points = (profile.points ?? 0) + 50; // REFERRED_REWARD
+        profile.referralRewardClaimed = true;
+      }
+    }
+  } catch (err) {
+    console.warn('referral redemption skipped:', err);
+  }
 
   return profile;
 }
