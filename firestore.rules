@@ -76,6 +76,44 @@ service cloud.firestore {
     }
 
     // ═══════════════════════════════════════
+    // REFERRALS
+    // ═══════════════════════════════════════
+    // referralCodes/{code} : reverse lookup for a code → uid
+    //   - any authed user can read (needed to redeem a code at signup time)
+    //   - any authed user can create their own (uid must match request.auth.uid)
+    //   - no updates / deletes from clients
+    match /referralCodes/{code} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // referrals/{referrerUid_referredUid} : one doc per referral edge
+    //   - ONLY the referrer can read the doc
+    //     (the referred user must never learn they were referred)
+    //   - create: caller must be the referred user (the new account)
+    //   - update: ONLY the referrer can flip the `referrerCredited` flag
+    //     once they've self-credited their reward on their own profile
+    //   - delete: never from clients
+    match /referrals/{referralId} {
+      allow read: if request.auth != null
+        && request.auth.uid == resource.data.referrerUid;
+
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.referredUid
+        && request.auth.uid != request.resource.data.referrerUid
+        && request.resource.data.referrerCredited == false;
+
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.referrerUid
+        && request.resource.data.referrerUid == resource.data.referrerUid
+        && request.resource.data.referredUid == resource.data.referredUid;
+
+      allow delete: if false;
+    }
+
+    // ═══════════════════════════════════════
     // CHALLENGES (1v1 friend duels)
     // ═══════════════════════════════════════
     match /challenges/{challengeId} {

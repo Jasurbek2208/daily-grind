@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { UserPlus, Trophy, Users, Newspaper, Swords } from 'lucide-react';
+import { UserPlus, Trophy, Users, Newspaper, Swords, Gift } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
@@ -23,8 +23,9 @@ import { LeaderboardList } from '@/components/friends/LeaderboardList';
 import { ActivityItem } from '@/components/friends/ActivityItem';
 import { ChallengesSection } from '@/components/friends/ChallengesSection';
 import { FriendProfileModal } from '@/components/friends/FriendProfileModal';
+import { ReferralsTab } from '@/components/referrals/ReferralsTab';
 
-type Tab = 'leaderboard' | 'friends' | 'activity' | 'challenges';
+type Tab = 'leaderboard' | 'friends' | 'referrals' | 'activity' | 'challenges';
 
 export function Friends() {
   const { t } = useTranslation();
@@ -72,6 +73,7 @@ export function Friends() {
     { id: 'leaderboard', label: t('friends.tabs.leaderboard'), Icon: Trophy },
     { id: 'challenges',  label: t('friends.tabs.challenges'),  Icon: Swords, badge: challengeBadge },
     { id: 'friends',     label: t('friends.tabs.friends'),     Icon: Users,    badge: friends.incomingRequests.length },
+    { id: 'referrals',   label: t('friends.tabs.referrals'),   Icon: Gift },
     { id: 'activity',    label: t('friends.tabs.activity'),    Icon: Newspaper }
   ];
 
@@ -331,6 +333,18 @@ export function Friends() {
                   {t('friends.list.copyHandle')}
                 </button>
               </div>
+            </motion.div>
+          )}
+
+          {tab === 'referrals' && (
+            <motion.div
+              key="referrals"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+            >
+              <ReferralsTab myUid={myUid} onOpenProfile={(uid) => openProfile(uid)} />
             </motion.div>
           )}
 
