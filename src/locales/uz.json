@@ -861,7 +861,12 @@
     "update": {
       "title": "Yangi versiya tayyor",
       "subtitle": "Yangilash uchun bosing",
-      "apply": "Yangilash"
+      "apply": "Yangilash",
+      "updatingTitle": "Yangilanmoqda",
+      "downloading": "Yuklab olinmoqda",
+      "installing": "O'rnatilmoqda",
+      "finalizing": "Yakunlanmoqda",
+      "refreshing": "Yangilandi · qayta yuklanmoqda"
     },
     "ios": {
       "title": "Ilovani o'rnating",

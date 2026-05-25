@@ -216,7 +216,7 @@ export function Settings() {
       </Button>
 
       <div className="text-center text-xs text-faint pt-1">
-        {t('settings.version', { version: '0.1.5' })}
+        {t('settings.version', { version: '0.1.6' })}
       </div>
 
       <EditProfileDialog
