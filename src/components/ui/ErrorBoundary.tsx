@@ -1,4 +1,5 @@
-import { Component, type ReactNode, type ErrorInfo } from 'react';
+import { Component, type ReactNode, type ErrorInfo } from "react";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   children: ReactNode;
@@ -17,7 +18,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('[ErrorBoundary]', error, info.componentStack);
+    console.error("[ErrorBoundary]", error, info.componentStack);
   }
 
   reset = () => {
@@ -36,47 +37,40 @@ export class ErrorBoundary extends Component<Props, State> {
 }
 
 function DefaultFallback({ error, reset }: { error: Error; reset: () => void }) {
+  const { t } = useTranslation();
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-6"
-      style={{ background: 'var(--bg)', color: 'var(--text)' }}
-    >
-      <div className="max-w-sm w-full text-center space-y-4">
-        <div className="text-6xl">💥</div>
-        <div className="font-display text-2xl">Nimadir noto'g'ri ketdi</div>
-        <p className="text-sm" style={{ color: 'var(--text-dim)' }}>
-          Ilovada kutilmagan xato yuz berdi. Sahifani yangilashga urinib ko'ring.
+    <div className='antialiased min-h-screen flex items-center justify-center p-6' style={{ background: "var(--bg)", color: "var(--text)" }} translate='no'>
+      <div className='max-w-sm w-full text-center space-y-4'>
+        <div className='text-6xl'>💥</div>
+        <div className='font-display text-2xl'>{t("errorBoundary.title")}</div>
+        <p className='text-sm' style={{ color: "var(--text-dim)" }}>
+          {t("errorBoundary.description")}
         </p>
-        <details
-          className="text-left text-xs rounded-lg p-3"
-          style={{ background: 'var(--card)', color: 'var(--text-faint)' }}
-        >
-          <summary className="cursor-pointer font-bold">Texnik tafsilotlar</summary>
-          <pre className="mt-2 whitespace-pre-wrap break-words overflow-auto max-h-32">
-            {error.message}
-          </pre>
+        <details className='text-left text-xs rounded-lg p-3' style={{ background: "var(--card)", color: "var(--text-faint)" }}>
+          <summary className='cursor-pointer font-bold'>{t("errorBoundary.technical")}</summary>
+          <pre className='mt-2 whitespace-pre-wrap wrap-break-word overflow-auto max-h-32'>{error.message}</pre>
         </details>
-        <div className="flex gap-2 justify-center pt-2">
+        <div className='flex gap-2 justify-center pt-2'>
           <button
             onClick={() => {
               reset();
-              window.location.href = '/';
+              window.location.href = "/";
             }}
-            className="px-4 py-2.5 rounded-xl text-sm font-bold active:scale-95"
-            style={{ background: 'var(--primary)', color: '#000' }}
+            className='px-4 py-2.5 rounded-xl text-sm font-bold active:scale-95'
+            style={{ background: "var(--primary)", color: "#000" }}
           >
-            Bosh sahifaga
+            {t("errorBoundary.goHome")}
           </button>
           <button
             onClick={() => window.location.reload()}
-            className="px-4 py-2.5 rounded-xl text-sm font-bold active:scale-95"
+            className='px-4 py-2.5 rounded-xl text-sm font-bold active:scale-95'
             style={{
-              background: 'var(--card-elev)',
-              color: 'var(--text)',
-              border: '1.5px solid var(--border)'
+              background: "var(--card-elev)",
+              color: "var(--text)",
+              border: "1.5px solid var(--border)",
             }}
           >
-            Yangilash
+            {t("errorBoundary.reload")}
           </button>
         </div>
       </div>
