@@ -243,6 +243,8 @@ export default defineConfig({
   build: {
     target: 'es2020',
     sourcemap: false,
+    cssCodeSplit: true,
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

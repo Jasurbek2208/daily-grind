@@ -33,7 +33,7 @@ export function AuthGate({ children }: Props) {
   // 0) Language picker — shown only before first language is chosen
   if (!languageChosen) {
     return (
-      <div className="min-h-screen bg-app">
+      <div className="antialiased min-h-screen bg-app">
         <LanguagePicker
           open={true}
           onSelect={() => setLanguageChosen(true)}

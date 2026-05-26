@@ -111,10 +111,10 @@ export function AppLayout() {
   const context: LayoutContext = { today, stats, achievements };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)' }}>
+    <div className="antialiased min-h-screen flex flex-col" style={{ background: 'var(--bg)' }} translate='no'>
       <Header pendingWrites={today.hasPendingWrites} />
 
-      <main className="flex-1 max-w-md w-full mx-auto px-4 pt-3 pb-24">
+      <main className="flex-1 max-w-md w-full mx-auto px-4 pt-3 pb-24" translate='no'>
         <Outlet context={context} />
       </main>
 

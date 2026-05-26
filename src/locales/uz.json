@@ -977,5 +977,12 @@
     "minutesAgo": "{{count}} daqiqa oldin",
     "hoursAgo": "{{count}} soat oldin",
     "daysAgo": "{{count}} kun oldin"
+  },
+  "errorBoundary": {
+    "title": "Nimadir noto'g'ri ketdi",
+    "description": "Ilovada kutilmagan xato yuz berdi. Sahifani yangilashga urinib ko'ring.",
+    "technical": "Texnik tafsilotlar",
+    "goHome": "Bosh sahifaga",
+    "reload": "Yangilash"
   }
 }
