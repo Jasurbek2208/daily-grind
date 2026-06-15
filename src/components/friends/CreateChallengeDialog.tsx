@@ -12,6 +12,7 @@ import {
   createChallenge
 } from '@/lib/challenges';
 import { useUIStore } from '@/store/uiStore';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 
 interface Props {
   open: boolean;
