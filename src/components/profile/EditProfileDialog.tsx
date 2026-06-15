@@ -12,6 +12,7 @@ import {
   isImageFile
 } from '@/lib/image';
 import { useUIStore } from '@/store/uiStore';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 import type { UserProfile } from '@/types';
 
 interface Props {
@@ -32,6 +33,7 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
   const { t } = useTranslation();
   const pushToast = useUIStore((s) => s.pushToast);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { dragProps, startDrag } = useSheetDrag(onClose);
 
   const [displayName, setDisplayName] = useState(profile.displayName);
   const [weight, setWeight] = useState(String(profile.weight));
@@ -121,10 +123,15 @@ export function EditProfileDialog({ open, onClose, profile, onSave }: Props) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[160] rounded-t-3xl pb-safe"
             style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
           >
-            <div className="flex justify-center pt-3 pb-1">
+            <div
+              className="flex justify-center pt-3 pb-2 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ touchAction: 'none' }}
+            >
               <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
             </div>
 

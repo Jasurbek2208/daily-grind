@@ -23,6 +23,7 @@ interface Props {
 export function CreateChallengeDialog({ open, myProfile, opponent, onClose }: Props) {
   const { t } = useTranslation();
   const pushToast = useUIStore((s) => s.pushToast);
+  const { dragProps, startDrag } = useSheetDrag(onClose);
   const [metric, setMetric] = useState<ChallengeMetric>('totalReps');
   const [target, setTarget] = useState<number>(CHALLENGE_TARGETS[1]);
   const [duration, setDuration] = useState<number>(CHALLENGE_DURATIONS[1]);
@@ -83,10 +84,15 @@ export function CreateChallengeDialog({ open, myProfile, opponent, onClose }: Pr
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[190] rounded-t-3xl pb-safe max-h-[90vh] overflow-y-auto"
             style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
           >
-            <div className="flex justify-center pt-3 pb-1 sticky top-0" style={{ background: 'var(--card)' }}>
+            <div
+              className="flex justify-center pt-3 pb-2 sticky top-0 z-10 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ background: 'var(--card)', touchAction: 'none' }}
+            >
               <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
             </div>
 

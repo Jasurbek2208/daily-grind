@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ResponsiveContainer,
   BarChart,
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function ProteinTrendChart({ logs, targetProtein, height = 160 }: Props) {
+  const { t } = useTranslation();
   const data = useMemo(() => {
     return lastNDays(7).map((d) => {
       const protein = Math.round(sumMacros(logs[d]?.foodEntries).protein);
@@ -42,7 +44,7 @@ export function ProteinTrendChart({ logs, targetProtein, height = 160 }: Props) 
         className="text-center py-6 text-xs"
         style={{ color: 'var(--text-faint)' }}
       >
-        Hali ma'lumot to'planmadi
+        {t('stats.noData')}
       </div>
     );
   }
@@ -63,7 +65,7 @@ export function ProteinTrendChart({ logs, targetProtein, height = 160 }: Props) 
           tick={{ fontSize: 10, fill: 'var(--text-faint)' }}
           width={36}
         />
-        <Tooltip content={<ChartTooltip unit="g" />} cursor={{ fill: 'var(--dim)' }} />
+        <Tooltip content={<ChartTooltip unit={t('common.grams')} />} cursor={{ fill: 'var(--dim)' }} />
         <ReferenceLine
           y={targetProtein}
           stroke="#8b5cf6"

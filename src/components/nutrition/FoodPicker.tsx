@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Search, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FOODS, FOOD_CATEGORY_IDS, getFoodName, getFoodServing, getFoodCategoryLabel } from '@/config/foods';
+import { ServingPicker } from './ServingPicker';
 import type { Food, FoodCategory } from '@/types';
 
 interface Props {
@@ -13,6 +14,7 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FoodCategory | 'all'>('all');
+  const [selected, setSelected] = useState<Food | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -74,7 +76,7 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
             🤷 {t('nutrition.picker.notFound')}
           </div>
         ) : (
-          filtered.map((food) => <FoodCard key={food.id} food={food} onPick={onPick} />)
+          filtered.map((food) => <FoodCard key={food.id} food={food} onSelect={setSelected} />)
         )}
       </div>
 
@@ -86,15 +88,22 @@ export function FoodPicker({ onPick, onAddCustom }: Props) {
       >
         <Plus size={16} /> {t('nutrition.picker.addCustom')}
       </button>
+
+      {/* Portion selector */}
+      <ServingPicker
+        food={selected}
+        onClose={() => setSelected(null)}
+        onConfirm={onPick}
+      />
     </div>
   );
 }
 
-function FoodCard({ food, onPick }: { food: Food; onPick: (food: Food, servings: number) => void }) {
+function FoodCard({ food, onSelect }: { food: Food; onSelect: (food: Food) => void }) {
   const { t } = useTranslation();
   return (
     <button
-      onClick={() => onPick(food, 1)}
+      onClick={() => onSelect(food)}
       className="text-left rounded-xl p-2.5 active:scale-[0.97] transition-transform"
       style={{
         background: 'var(--dim)',

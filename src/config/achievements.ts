@@ -6,6 +6,7 @@ export type AchievementCategory =
   | 'reps'
   | 'days'
   | 'exercise'
+  | 'nutrition'
   | 'social'
   | 'referral'
   | 'duel'
@@ -20,6 +21,8 @@ export interface AchievementDef {
   category: AchievementCategory;
   /** Predicate returns the CURRENT value vs target — used for progress bars */
   progress: (ctx: AchievementContext) => { current: number; target: number };
+  /** Hidden achievement — title/description/progress are masked until unlocked */
+  secret?: boolean;
 }
 
 export interface AchievementContext {
@@ -61,6 +64,26 @@ export interface AchievementContext {
   hasComeback: boolean;
   /** Lifetime points earned (from profile) */
   totalPointsEarned: number;
+
+  // ── Nutrition ─────────────────────────────
+  /** Total days the protein target was reached */
+  proteinDaysMet: number;
+  /** Consecutive days protein target met (ending today/yesterday) */
+  proteinStreak: number;
+  /** Highest single-day protein (g) */
+  bestProteinDay: number;
+  /** Days with at least one food entry logged */
+  nutritionDaysLogged: number;
+  /** Days where the workout was completed AND protein target met */
+  perfectDays: number;
+
+  // ── Secret / hidden ───────────────────────
+  /** Completed a workout between 00:00 and 00:59 local time */
+  hasMidnight: boolean;
+  /** Completed both Saturday and Sunday in the same week */
+  hasWeekendWarrior: boolean;
+  /** Highest single-day total reps across all exercises */
+  maxRepsInDay: number;
 }
 
 // Helper to safely read per-exercise stat
@@ -216,6 +239,34 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'all_seven', title: 'Seven Stars', description: 'All 7 exercises in one day', emoji: '⭐', xp: 200, category: 'exercise',
     progress: (c) => ({ current: c.hasAllSeven ? 1 : 0, target: 1 }) },
 
+  // ─── NUTRITION ───
+  { id: 'protein_day_1', title: 'Protein Day', description: 'Hit your protein target for a day', emoji: '🥩', xp: 60, category: 'nutrition',
+    progress: (c) => ({ current: c.proteinDaysMet, target: 1 }) },
+  { id: 'protein_days_10', title: 'Protein Habit', description: 'Hit protein target on 10 days', emoji: '🍗', xp: 150, category: 'nutrition',
+    progress: (c) => ({ current: c.proteinDaysMet, target: 10 }) },
+  { id: 'protein_days_30', title: 'Macro Master', description: 'Hit protein target on 30 days', emoji: '🥛', xp: 500, category: 'nutrition',
+    progress: (c) => ({ current: c.proteinDaysMet, target: 30 }) },
+  { id: 'protein_week', title: 'Protein Streak', description: '7 days in a row hitting protein', emoji: '🔥', xp: 250, category: 'nutrition',
+    progress: (c) => ({ current: c.proteinStreak, target: 7 }) },
+  { id: 'big_protein', title: 'Big Eater', description: '200g protein in one day', emoji: '💪', xp: 200, category: 'nutrition',
+    progress: (c) => ({ current: c.bestProteinDay, target: 200 }) },
+  { id: 'food_logged_30', title: 'Food Diary', description: 'Logged food on 30 days', emoji: '📒', xp: 300, category: 'nutrition',
+    progress: (c) => ({ current: c.nutritionDaysLogged, target: 30 }) },
+  { id: 'perfect_week', title: 'Perfect Week', description: '7 perfect days (workout + protein)', emoji: '🌟', xp: 600, category: 'nutrition',
+    progress: (c) => ({ current: c.perfectDays, target: 7 }) },
+
+  // ─── SECRET (hidden until unlocked) ───
+  { id: 'secret_perfect_day', title: 'In Sync', description: 'Completed your workout AND hit protein in one day', emoji: '✨', xp: 300, category: 'nutrition', secret: true,
+    progress: (c) => ({ current: c.perfectDays > 0 ? 1 : 0, target: 1 }) },
+  { id: 'secret_protein_beast', title: 'Protein Beast', description: '300g protein in a single day', emoji: '🦾', xp: 500, category: 'nutrition', secret: true,
+    progress: (c) => ({ current: c.bestProteinDay, target: 300 }) },
+  { id: 'secret_midnight', title: 'Midnight Grind', description: 'Completed a workout between midnight and 1 AM', emoji: '🌌', xp: 200, category: 'misc', secret: true,
+    progress: (c) => ({ current: c.hasMidnight ? 1 : 0, target: 1 }) },
+  { id: 'secret_weekend', title: 'Weekend Warrior', description: 'Completed both Saturday and Sunday in one week', emoji: '🏖️', xp: 250, category: 'days', secret: true,
+    progress: (c) => ({ current: c.hasWeekendWarrior ? 1 : 0, target: 1 }) },
+  { id: 'secret_marathon', title: 'Marathoner', description: '1,000 total reps in a single day', emoji: '🏃', xp: 800, category: 'reps', secret: true,
+    progress: (c) => ({ current: c.maxRepsInDay, target: 1000 }) },
+
   // ─── SOCIAL ───
   { id: 'first_friend', title: 'First Friend', description: 'Added your first friend', emoji: '🤝', xp: 100, category: 'social',
     progress: (c) => ({ current: c.friendsCount, target: 1 }) },
@@ -284,14 +335,15 @@ export const ACHIEVEMENTS: AchievementDef[] = [
 ];
 
 export const ACHIEVEMENT_CATEGORIES: { id: AchievementCategory; emoji: string }[] = [
-  { id: 'streak',   emoji: '🔥' },
-  { id: 'reps',     emoji: '💪' },
-  { id: 'days',     emoji: '📅' },
-  { id: 'exercise', emoji: '🏋️' },
-  { id: 'social',   emoji: '👥' },
-  { id: 'referral', emoji: '📨' },
-  { id: 'duel',     emoji: '⚔️' },
-  { id: 'misc',     emoji: '✨' }
+  { id: 'streak',    emoji: '🔥' },
+  { id: 'reps',      emoji: '💪' },
+  { id: 'days',      emoji: '📅' },
+  { id: 'exercise',  emoji: '🏋️' },
+  { id: 'nutrition', emoji: '🍽️' },
+  { id: 'social',    emoji: '👥' },
+  { id: 'referral',  emoji: '📨' },
+  { id: 'duel',      emoji: '⚔️' },
+  { id: 'misc',      emoji: '✨' }
 ];
 
 // ─────────────────────────────────────────

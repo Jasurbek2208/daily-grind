@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { validateApiKey } from '@/lib/deepseek';
 import { useUIStore } from '@/store/uiStore';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 
 interface Props {
   open: boolean;
@@ -19,6 +20,7 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
   const [validating, setValidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pushToast = useUIStore((s) => s.pushToast);
+  const { dragProps, startDrag } = useSheetDrag(onClose);
 
   async function handleSave() {
     const cleaned = key.trim();
@@ -67,10 +69,15 @@ export function ApiKeyDialog({ open, onClose, onSave }: Props) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[160] rounded-t-3xl pb-safe"
             style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
           >
-            <div className="flex justify-center pt-3 pb-1">
+            <div
+              className="flex justify-center pt-3 pb-2 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ touchAction: 'none' }}
+            >
               <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
             </div>
 

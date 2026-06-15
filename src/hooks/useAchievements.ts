@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { collection, onSnapshot } from 'firebase/firestore';
+import { subDays, addDays } from 'date-fns';
 import { db, COLLECTIONS } from '@/config/firebase';
 import {
   buildAchievementStatuses,
@@ -9,6 +10,9 @@ import {
   persistUnlock,
   type AchievementStatus
 } from '@/lib/achievements';
+import { sumMacros } from '@/lib/macros';
+import { isDayCompleted, totalRepsForDay } from '@/lib/stats';
+import { toDateKey, fromDateKey } from '@/lib/dates';
 import { levelFromXp, xpForLevel } from '@/lib/utils';
 import type { Achievement, Challenge, DayLog, Referral, UserProfile } from '@/types';
 import type { UseStatsReturn } from './useStats';
@@ -133,16 +137,45 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
 
     const hasCustomFood = (todayLog?.foodEntries ?? []).some((e) => !e.foodId);
 
-    // ── Early bird / night owl ──
+    // ── Early bird / night owl / midnight ──
     let hasEarlyBird = false;
     let hasNightOwl = false;
+    let hasMidnight = false;
     for (const log of Object.values(stats.logs)) {
       if (log.completedAt) {
         const hour = new Date(log.completedAt).getHours();
+        if (hour === 0) hasMidnight = true;
         if (hour < 8) hasEarlyBird = true;
         if (hour >= 22) hasNightOwl = true;
       }
-      if (hasEarlyBird && hasNightOwl) break;
+      if (hasEarlyBird && hasNightOwl && hasMidnight) break;
+    }
+
+    // ── Max single-day reps + weekend warrior ──
+    let maxRepsInDay = 0;
+    let hasWeekendWarrior = false;
+    for (const key of Object.keys(stats.logs)) {
+      const log = stats.logs[key];
+      maxRepsInDay = Math.max(maxRepsInDay, totalRepsForDay(log));
+      // Weekend warrior: a completed Saturday followed by a completed Sunday
+      const d = fromDateKey(key);
+      if (d.getDay() === 6 && isDayCompleted(log)) {
+        const sundayKey = toDateKey(addDays(d, 1));
+        if (isDayCompleted(stats.logs[sundayKey])) hasWeekendWarrior = true;
+      }
+    }
+
+    // ── Protein streak (consecutive days protein target met) ──
+    const targetProtein = stats.macroTargets?.protein ?? 0;
+    let proteinStreak = 0;
+    if (targetProtein > 0) {
+      for (let i = 0; i < 365; i++) {
+        const key = toDateKey(subDays(new Date(), i));
+        const p = sumMacros(stats.logs[key]?.foodEntries).protein;
+        if (p >= targetProtein) proteinStreak++;
+        else if (i === 0) continue; // today not logged yet — don't reset
+        else break;
+      }
     }
 
     // ── Double down (2× default targets in one day for pushup + squat + situp) ──
@@ -203,7 +236,15 @@ export function useAchievements(input: UseAchievementsInput): UseAchievementsRet
         hasNightOwl,
         hasDoubleDown,
         hasComeback,
-        totalPointsEarned: profile.totalPointsEarned ?? 0
+        totalPointsEarned: profile.totalPointsEarned ?? 0,
+        proteinDaysMet: stats.nutrition.daysProteinMet,
+        proteinStreak,
+        bestProteinDay: stats.nutrition.bestProteinDay,
+        nutritionDaysLogged: stats.nutrition.daysLogged,
+        perfectDays: stats.nutrition.perfectDays,
+        hasMidnight,
+        hasWeekendWarrior,
+        maxRepsInDay
       },
       saved
     );

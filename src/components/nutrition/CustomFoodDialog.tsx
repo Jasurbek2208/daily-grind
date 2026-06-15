@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 
 interface Props {
   open: boolean;
@@ -29,6 +30,7 @@ export function CustomFoodDialog({ open, onClose, onAdd }: Props) {
   const [kcal, setKcal] = useState('');
   const [emoji, setEmoji] = useState(EMOJIS[0]!);
   const [submitting, setSubmitting] = useState(false);
+  const { dragProps, startDrag } = useSheetDrag(onClose);
 
   function reset() {
     setName('');
@@ -76,10 +78,15 @@ export function CustomFoodDialog({ open, onClose, onAdd }: Props) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[160] rounded-t-3xl pb-safe"
             style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
           >
-            <div className="flex justify-center pt-3 pb-1">
+            <div
+              className="flex justify-center pt-3 pb-2 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ touchAction: 'none' }}
+            >
               <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
             </div>
 

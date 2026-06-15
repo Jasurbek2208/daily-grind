@@ -7,6 +7,8 @@ import {
   totalRepsForDay,
   dayOfWeekDistribution
 } from './stats';
+import { calculateNutritionStats } from './nutritionStats';
+import { calculateMacroTargets } from './macros';
 import { toDateKey, fullDay, lastNDays } from './dates';
 import i18n from './i18n';
 
@@ -16,7 +18,7 @@ import i18n from './i18n';
  */
 export function generateInsights(
   logs: Record<string, DayLog>,
-  _profile: UserProfile
+  profile: UserProfile
 ): Insight[] {
   const t = i18n.t.bind(i18n);
   const insights: Insight[] = [];
@@ -141,6 +143,43 @@ export function generateInsights(
       priority: 60,
       tone: 'positive'
     });
+  }
+
+  // ── Nutrition + training combined ──
+  const targetProtein = calculateMacroTargets(profile).protein;
+  const nut = calculateNutritionStats(logs, targetProtein);
+  if (nut.daysLogged >= 3) {
+    if (nut.perfectDays >= 3) {
+      insights.push({
+        id: 'perfect_days',
+        icon: '🌟',
+        title: t('stats.insights.perfectDays.title'),
+        body: t('stats.insights.perfectDays.body', { count: nut.perfectDays }),
+        priority: 78,
+        tone: 'celebrate'
+      });
+    } else if (nut.proteinMetRate >= 0.6) {
+      insights.push({
+        id: 'protein_good',
+        icon: '🥩',
+        title: t('stats.insights.proteinGood.title'),
+        body: t('stats.insights.proteinGood.body', { rate: Math.round(nut.proteinMetRate * 100) }),
+        priority: 55,
+        tone: 'positive'
+      });
+    } else if (nut.avgProtein > 0) {
+      insights.push({
+        id: 'protein_low',
+        icon: '🍗',
+        title: t('stats.insights.proteinLow.title'),
+        body: t('stats.insights.proteinLow.body', {
+          avg: nut.avgProtein,
+          target: targetProtein
+        }),
+        priority: 52,
+        tone: 'warning'
+      });
+    }
   }
 
   // ── Best day of week ──

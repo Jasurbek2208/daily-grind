@@ -110,7 +110,7 @@ export function Nutrition() {
                 variant="secondary"
                 size="sm"
                 onClick={() =>
-                  today.addQuickProtein(g).then(() =>
+                  today.addQuickProtein(g, t('nutrition.quickAdd.entryLabel'), '⚡').then(() =>
                     pushToast({ message: `+${g}g ${t('nutrition.macro.protein').toLowerCase()}`, type: 'success', emoji: '⚡' })
                   )
                 }

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ResponsiveContainer,
   RadarChart,
@@ -15,18 +16,20 @@ interface Props {
   height?: number;
 }
 
-const DAY_LABELS = ['Yak', 'Du', 'Se', 'Cho', 'Pay', 'Ju', 'Sha'];
+// Index matches JS getDay(): 0=Sunday … 6=Saturday
+const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
 export function DayOfWeekChart({ logs, height = 220 }: Props) {
+  const { t } = useTranslation();
   const data = useMemo(() => {
     const { averages, totals, counts } = dayOfWeekDistribution(logs);
-    return DAY_LABELS.map((day, i) => ({
-      day,
+    return DAY_KEYS.map((key, i) => ({
+      day: t(`stats.days.${key}`),
       avg: Math.round(averages[i] ?? 0),
       total: totals[i] ?? 0,
       count: counts[i] ?? 0
     }));
-  }, [logs]);
+  }, [logs, t]);
 
   const hasData = data.some((d) => d.avg > 0);
   if (!hasData) {
@@ -36,7 +39,7 @@ export function DayOfWeekChart({ logs, height = 220 }: Props) {
         style={{ color: 'var(--text-faint)' }}
       >
         <div className="text-3xl mb-2">📅</div>
-        <div className="text-xs">Yetarli ma'lumot to'planmadi</div>
+        <div className="text-xs">{t('stats.noData')}</div>
       </div>
     );
   }
@@ -54,7 +57,7 @@ export function DayOfWeekChart({ logs, height = 220 }: Props) {
           axisLine={false}
         />
         <Radar
-          name="O'rtacha"
+          name={t('stats.dayOfWeek.average')}
           dataKey="avg"
           stroke="#00e5a0"
           fill="#00e5a0"

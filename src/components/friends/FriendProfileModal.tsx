@@ -8,7 +8,8 @@ import {
   Swords,
   UserMinus,
   X,
-  GitCompare
+  GitCompare,
+  MessageCircle
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { UserProfile } from '@/types';
@@ -19,6 +20,8 @@ import { Button } from '@/components/ui/Button';
 import { formatNumber, levelFromXp } from '@/lib/utils';
 import { EXERCISES } from '@/config/exercises';
 import { removeFriend } from '@/lib/friends';
+import { conversationHasMessages, deleteConversation, conversationId } from '@/lib/chat';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 import { useUIStore } from '@/store/uiStore';
 import { CreateChallengeDialog } from './CreateChallengeDialog';
 import { CompareModal } from './CompareModal';
@@ -29,15 +32,17 @@ interface Props {
   friendshipId: string | null;
   myProfile: UserProfile | null;
   onClose: () => void;
+  onOpenChat?: (uid: string, name: string, photo: string | null) => void;
 }
 
-export function FriendProfileModal({ open, uid, friendshipId, myProfile, onClose }: Props) {
+export function FriendProfileModal({ open, uid, friendshipId, myProfile, onClose, onOpenChat }: Props) {
   const { t } = useTranslation();
   const { profile, loading } = useFriendProfile(open ? uid : null);
   const pushToast = useUIStore((s) => s.pushToast);
   const [challengeOpen, setChallengeOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const { dragProps, startDrag } = useSheetDrag(onClose);
 
   const stats = profile?.stats;
   const level = useMemo(() => (stats ? levelFromXp(stats.xp ?? 0) : 0), [stats]);
@@ -52,10 +57,18 @@ export function FriendProfileModal({ open, uid, friendshipId, myProfile, onClose
   }, [stats]);
 
   async function handleRemove() {
-    if (!friendshipId || !profile) return;
-    if (!confirm(t('friends.remove_confirm', { name: profile.displayName }))) return;
+    if (!friendshipId || !profile || !myProfile) return;
     setRemoving(true);
     try {
+      const hadChat = await conversationHasMessages(myProfile.uid, profile.uid);
+      const message = hadChat
+        ? t('friends.remove_confirm_chat', { name: profile.displayName })
+        : t('friends.remove_confirm', { name: profile.displayName });
+      if (!confirm(message)) {
+        setRemoving(false);
+        return;
+      }
+      if (hadChat) await deleteConversation(conversationId(myProfile.uid, profile.uid), myProfile.uid);
       await removeFriend(friendshipId);
       pushToast({ message: t('toast.friend_removed'), type: 'info' });
       onClose();
@@ -85,10 +98,15 @@ export function FriendProfileModal({ open, uid, friendshipId, myProfile, onClose
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              {...dragProps}
               className="fixed inset-x-0 bottom-0 z-[150] rounded-t-3xl pb-safe max-h-[92vh] overflow-y-auto"
               style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
             >
-              <div className="flex justify-center pt-3 pb-1 sticky top-0" style={{ background: 'var(--card)' }}>
+              <div
+                className="flex justify-center pt-3 pb-2 sticky top-0 z-10 cursor-grab"
+                onPointerDown={startDrag}
+                style={{ background: 'var(--card)', touchAction: 'none' }}
+              >
                 <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
               </div>
 
@@ -202,9 +220,25 @@ export function FriendProfileModal({ open, uid, friendshipId, myProfile, onClose
                       </div>
                     )}
 
+                    {/* Message (friends only) */}
+                    {friendshipId && onOpenChat && (
+                      <Button
+                        fullWidth
+                        leftIcon={<MessageCircle size={16} />}
+                        onClick={() => {
+                          onOpenChat(profile.uid, profile.displayName, profile.photoURL);
+                          onClose();
+                        }}
+                        className="mb-2"
+                      >
+                        {t('chat.message')}
+                      </Button>
+                    )}
+
                     {/* Actions */}
                     <div className="grid grid-cols-2 gap-2 mb-2">
                       <Button
+                        variant="secondary"
                         leftIcon={<Swords size={16} />}
                         onClick={() => setChallengeOpen(true)}
                         disabled={!myProfile || myProfile.uid === profile.uid}

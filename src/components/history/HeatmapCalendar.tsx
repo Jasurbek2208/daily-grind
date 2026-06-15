@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { startOfWeek, addDays, isSameDay, isFuture, format } from 'date-fns';
 import { toDateKey } from '@/lib/dates';
 import { totalRepsForDay } from '@/lib/stats';
@@ -12,13 +13,15 @@ interface Props {
   onDayClick: (date: string) => void;
 }
 
-const DAY_LABELS = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+// Calendar grid is Monday-first
+const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
 /**
  * 4-week calendar grid aligned to weekday columns.
  * Future days (after today, in current week) are shown faded and disabled.
  */
 export function HeatmapCalendar({ logs, onDayClick }: Props) {
+  const { t } = useTranslation();
   const today = new Date();
   const todayKey = toDateKey(today);
 
@@ -58,13 +61,13 @@ export function HeatmapCalendar({ logs, onDayClick }: Props) {
     <div>
       {/* Day-of-week header */}
       <div className="grid grid-cols-7 gap-1.5 mb-2">
-        {DAY_LABELS.map((d) => (
+        {DAY_KEYS.map((key) => (
           <div
-            key={d}
+            key={key}
             className="text-[10px] text-center font-bold"
             style={{ color: 'var(--text-faint)' }}
           >
-            {d}
+            {t(`stats.days.${key}`)}
           </div>
         ))}
       </div>
@@ -85,7 +88,7 @@ export function HeatmapCalendar({ logs, onDayClick }: Props) {
               whileTap={{ scale: cell.isFuture ? 1 : 0.9 }}
               onClick={() => !cell.isFuture && onDayClick(cell.key)}
               disabled={cell.isFuture}
-              aria-label={`${format(cell.date, 'd MMMM')}: ${total} ta mashq`}
+              aria-label={`${format(cell.date, 'd MMMM')}: ${t('history.heatmap.total', { count: total })}`}
               className="aspect-square rounded-md relative transition-transform"
               style={{
                 background: bg,
@@ -112,7 +115,7 @@ export function HeatmapCalendar({ logs, onDayClick }: Props) {
       {/* Legend */}
       <div className="flex items-center justify-end gap-1.5 mt-3">
         <span className="text-[10px]" style={{ color: 'var(--text-faint)' }}>
-          Kam
+          {t('history.heatmap.less')}
         </span>
         {['var(--dim)', '#00e5a022', '#00e5a055', '#00e5a0aa', '#00e5a0'].map((c) => (
           <div
@@ -122,7 +125,7 @@ export function HeatmapCalendar({ logs, onDayClick }: Props) {
           />
         ))}
         <span className="text-[10px]" style={{ color: 'var(--text-faint)' }}>
-          Ko'p
+          {t('history.heatmap.more')}
         </span>
       </div>
     </div>

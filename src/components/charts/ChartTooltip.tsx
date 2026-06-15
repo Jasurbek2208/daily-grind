@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { TooltipContentProps } from 'recharts';
 
 interface Props extends Partial<TooltipContentProps<number, string>> {
@@ -6,7 +7,9 @@ interface Props extends Partial<TooltipContentProps<number, string>> {
   labelColor?: string;
 }
 
-export function ChartTooltip({ active, payload, label, unit = 'ta', labelColor }: Props) {
+export function ChartTooltip({ active, payload, label, unit, labelColor }: Props) {
+  const { t } = useTranslation();
+  const resolvedUnit = unit ?? t('common.reps');
   if (!active || !payload || payload.length === 0) return null;
 
   return (
@@ -35,7 +38,7 @@ export function ChartTooltip({ active, payload, label, unit = 'ta', labelColor }
             style={{ background: p.color as string }}
           />
           <span>
-            {p.value} {unit}
+            {p.value} {resolvedUnit}
           </span>
         </div>
       ))}

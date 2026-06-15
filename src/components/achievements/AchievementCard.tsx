@@ -15,6 +15,8 @@ export function AchievementCard({ status, index = 0 }: Props) {
   const { t } = useTranslation();
   const { def, unlocked, current, target, ratio } = status;
   const isUnlocked = !!unlocked;
+  // Secret achievements stay masked (no title/desc/progress revealed) until earned
+  const masked = !!def.secret && !isUnlocked;
 
   return (
     <motion.div
@@ -37,7 +39,7 @@ export function AchievementCard({ status, index = 0 }: Props) {
           className="text-2xl shrink-0 leading-none mt-0.5 relative"
           style={{ filter: isUnlocked ? 'none' : 'grayscale(1)' }}
         >
-          {def.emoji}
+          {masked ? '❓' : def.emoji}
           {!isUnlocked && (
             <div
               className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center"
@@ -56,7 +58,7 @@ export function AchievementCard({ status, index = 0 }: Props) {
                 color: isUnlocked ? 'var(--text)' : 'var(--text-dim)'
               }}
             >
-              {getAchievementTitle(t, def.id)}
+              {masked ? t('achievement.secret.title') : getAchievementTitle(t, def.id)}
             </div>
             <div
               className="text-[10px] font-bold shrink-0 px-1.5 py-0.5 rounded-full"
@@ -70,11 +72,11 @@ export function AchievementCard({ status, index = 0 }: Props) {
           </div>
 
           <div className="text-[11px] mt-0.5 truncate" style={{ color: 'var(--text-faint)' }}>
-            {getAchievementDescription(t, def.id)}
+            {masked ? t('achievement.secret.desc') : getAchievementDescription(t, def.id)}
           </div>
 
-          {/* Progress bar */}
-          {!isUnlocked ? (
+          {/* Progress bar — hidden for masked secret achievements */}
+          {masked ? null : !isUnlocked ? (
             <div className="mt-2">
               <div
                 className="h-1.5 rounded-full overflow-hidden"

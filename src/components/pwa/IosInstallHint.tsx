@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Share, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 
 const DISMISS_KEY = 'dg_ios_hint_dismissed';
 const DISMISS_DAYS = 14;
@@ -17,6 +18,7 @@ export function IosInstallHint() {
   const { t } = useTranslation();
   const { iosSafari, installed } = usePWAInstall();
   const [open, setOpen] = useState(false);
+  const { dragProps, startDrag } = useSheetDrag(() => dismiss());
 
   // Show after 30 seconds on iOS Safari if not yet dismissed/installed
   useEffect(() => {
@@ -47,10 +49,15 @@ export function IosInstallHint() {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[160] rounded-t-3xl pb-safe"
             style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
           >
-            <div className="flex justify-center pt-3 pb-1">
+            <div
+              className="flex justify-center pt-3 pb-2 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ touchAction: 'none' }}
+            >
               <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
             </div>
 
