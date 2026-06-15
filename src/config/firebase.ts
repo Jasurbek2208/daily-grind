@@ -47,6 +47,10 @@ export const COLLECTIONS = {
   achievements: (uid: string) => `users/${uid}/achievements`,
   chatMessages: (uid: string) => `users/${uid}/chatMessages`,
   pointsTxns: (uid: string) => `users/${uid}/pointsTxns`,
+  /** E2E friend conversations (doc id = sorted uid pair) */
+  conversations: 'conversations',
+  /** Encrypted messages under a conversation */
+  conversationMessages: (cid: string) => `conversations/${cid}/messages`,
   friendships: 'friendships',
   activities: 'activities',
   leaderboards: 'leaderboards',

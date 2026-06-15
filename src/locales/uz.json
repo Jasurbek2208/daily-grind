@@ -171,13 +171,24 @@
       "more": "Ko'p"
     },
     "lastDays": "Oxirgi 7 kun",
+    "allDays": "Oxirgi {{count}} kun",
+    "showMore": "Ko'proq ko'rsatish",
+    "showLess": "Kamroq ko'rsatish",
     "today": "Bugun",
     "noActivity": "Mashq yo'q",
     "dayLabel": "{{day}}-kun",
     "totalShort": "jami",
+    "month": {
+      "title": "30 kunlik xulosa",
+      "reps": "Jami takror",
+      "completed": "Bajarilgan",
+      "active": "Aktiv kun",
+      "avgProtein": "O'rt. protein"
+    },
     "dayDetail": {
       "total": "{{count}} ta mashq",
       "completed": "BAJARILDI",
+      "nutrition": "Ovqatlanish",
       "noActivity": "Bu kuni hech narsa qilinmadi",
       "note": "Eslatma"
     },
@@ -206,9 +217,28 @@
         "month": "30k"
       }
     },
+    "combined": {
+      "title": "Mashq + Ovqat balansi",
+      "subtitle": "Hamma narsa bir joyda (oxirgi 90 kun)",
+      "workoutDays": "Bajarilgan kun",
+      "nutritionDays": "Ovqat yozilgan",
+      "avgProtein": "O'rtacha protein",
+      "avgKcal": "O'rtacha kkal",
+      "perfectDays": {
+        "title": "Mukammal kunlar",
+        "hint": "Mashq bajarilgan + protein maqsadiga yetilgan"
+      }
+    },
+    "proteinTrend": {
+      "title": "Protein trendi",
+      "subtitle": "7 kunlik · maqsad {{value}}g/kun"
+    },
     "insights": {
       "title": "Aqlli tahlil",
       "welcome": { "title": "Boshlash vaqti", "body": "Hali ma'lumot yo'q. Bugun birinchi mashqni boshlang!" },
+      "perfectDays": { "title": "Mukammal kunlar!", "body": "**{{count}} kun** mashqni ham, proteinni ham bajardingiz. Aynan shunday!" },
+      "proteinGood": { "title": "Protein nazoratda", "body": "Kunlarning **{{rate}}%** ida protein maqsadiga yetdingiz. Zo'r!" },
+      "proteinLow": { "title": "Ko'proq protein", "body": "O'rtacha **{{avg}}g** — maqsad **{{target}}g**. Ovqatga e'tibor bering." },
       "bestExercise": { "title": "Eng kuchli mashqingiz", "body": "**{{name}}** — {{rate}}% muvaffaqiyat" },
       "worstExercise": { "title": "E'tibor bering", "body": "**{{name}}** ko'proq mashq talab qiladi ({{rate}}%)" },
       "trendUp": { "title": "Ko'tarilish trendi", "body": "O'tgan haftaga nisbatan **+{{change}}%** ko'proq mashq! Zo'r ish!" },
@@ -238,7 +268,8 @@
     },
     "dayOfWeek": {
       "title": "Hafta kunlari bo'yicha",
-      "subtitle": "Qaysi kun ko'p mashq qilasiz"
+      "subtitle": "Qaysi kun ko'p mashq qilasiz",
+      "average": "O'rtacha"
     },
     "days": {
       "mon": "Du",
@@ -302,7 +333,14 @@
     },
     "quickAdd": {
       "title": "Tezkor qo'shish",
-      "hint": "Ovqat nomi noma'lum bo'lsa, protein gramini to'g'ridan-to'g'ri qo'shing"
+      "hint": "Ovqat nomi noma'lum bo'lsa, protein gramini to'g'ridan-to'g'ri qo'shing",
+      "entryLabel": "Tezkor protein"
+    },
+    "serving": {
+      "per": "1 porsiya = {{serving}}",
+      "amount": "Qancha porsiya?",
+      "servings": "porsiya",
+      "confirm": "Qo'shish · {{protein}}{{unit}} protein"
     },
     "infoCard": {
       "title": "Maslahat",
@@ -408,7 +446,23 @@
         "achievement_unlocked": "yangi yutuq oldi"
       }
     },
-    "remove_confirm": "{{name}}ni do'stlardan o'chirasizmi?"
+    "remove_confirm": "{{name}}ni do'stlardan o'chirasizmi?",
+    "remove_confirm_chat": "{{name}}ni o'chirsangiz, u bilan barcha yozishmalar ham butunlay o'chiriladi. Davom etasizmi?"
+  },
+  "chat": {
+    "message": "Xabar yozish",
+    "open": "Chat",
+    "typing": "yozmoqda...",
+    "encrypted": "Uchma-uch shifrlangan",
+    "placeholder": "Xabar yozing...",
+    "disabled": "Chat hozircha mavjud emas",
+    "emptyTitle": "Hali xabarlar yo'q",
+    "emptyHint": "Birinchi xabarni yozing — barchasi uchma-uch shifrlangan 🔒",
+    "awaitingKey": "Do'st chatni hali yoqmagan",
+    "awaitingKeyHint": "U ilovani keyingi marta ochganda chat avtomatik tayyor bo'ladi",
+    "keyError": "Bu qurilmada xabarlarni ochib bo'lmadi (kalit boshqa qurilmada yaratilgan)",
+    "cantDecrypt": "Ochib bo'lmadi",
+    "loadMore": "Oldingilarni yuklash"
   },
   "referrals": {
     "points": {
@@ -572,6 +626,7 @@
         "reps": "Reps",
         "days": "Kunlar",
         "exercise": "Mashqlar",
+        "nutrition": "Ovqat",
         "social": "Do'stlar",
         "referral": "Referal",
         "duel": "Duel",
@@ -819,6 +874,7 @@
       "reps": "Jami mashq",
       "days": "Tugatilgan kunlar",
       "exercise": "Mashq yutuqlari",
+      "nutrition": "Ovqatlanish",
       "social": "Ijtimoiy",
       "referral": "Referal",
       "duel": "Duel",
@@ -912,8 +968,21 @@
       "duel_10": { "title": "Maydon veterani", "desc": "10 ta duel o'ynaldi" },
       "duel_win_streak_3": { "title": "Olovda", "desc": "Ketma-ket 3 ta duel g'alabasi" },
       "duel_win_25": { "title": "Chempion", "desc": "25 ta duel g'alabasi" },
-      "duel_25": { "title": "Jangchi", "desc": "25 ta duel o'ynaldi" }
+      "duel_25": { "title": "Jangchi", "desc": "25 ta duel o'ynaldi" },
+      "protein_day_1": { "title": "Protein kuni", "desc": "Bir kun protein maqsadiga yetdingiz" },
+      "protein_days_10": { "title": "Protein odati", "desc": "10 kun protein maqsadiga yetildi" },
+      "protein_days_30": { "title": "Makro ustasi", "desc": "30 kun protein maqsadiga yetildi" },
+      "protein_week": { "title": "Protein streak", "desc": "Ketma-ket 7 kun protein" },
+      "big_protein": { "title": "Katta yegulik", "desc": "Bir kunda 200g protein" },
+      "food_logged_30": { "title": "Ovqat kundaligi", "desc": "30 kun ovqat yozildi" },
+      "perfect_week": { "title": "Mukammal hafta", "desc": "7 ta mukammal kun (mashq + protein)" },
+      "secret_perfect_day": { "title": "Uygunlik", "desc": "Bir kunda mashqni ham, proteinni ham bajardingiz" },
+      "secret_protein_beast": { "title": "Protein yirtqichi", "desc": "Bir kunda 300g protein" },
+      "secret_midnight": { "title": "Yarim tun mashqi", "desc": "Yarim tun bilan soat 1 orasida mashq bajarildi" },
+      "secret_weekend": { "title": "Dam olish jangchisi", "desc": "Bir haftada shanba va yakshanbani bajardingiz" },
+      "secret_marathon": { "title": "Marafonchi", "desc": "Bir kunda 1,000 ta takror" }
     },
+    "secret": { "title": "Sirli yutuq", "desc": "Ochilmagan sirli yutuq — uni qanday ochishni o'zingiz toping!" },
     "newUnlock": "Yangi yutuq!",
     "xpBonus": "+{{xp}} XP"
   },

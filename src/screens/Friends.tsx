@@ -4,7 +4,10 @@ import { UserPlus, Trophy, Users, Newspaper, Swords, Gift } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
+import { useLayoutContext } from '@/components/layout/AppLayout';
 import { useFriends } from '@/hooks/useFriends';
+import { useConversations } from '@/hooks/useConversations';
+import { otherUid } from '@/lib/friends';
 import { useLeaderboard, type LeaderboardSort } from '@/hooks/useLeaderboard';
 import {
   usePeriodLeaderboard,
@@ -23,6 +26,7 @@ import { LeaderboardList } from '@/components/friends/LeaderboardList';
 import { ActivityItem } from '@/components/friends/ActivityItem';
 import { ChallengesSection } from '@/components/friends/ChallengesSection';
 import { FriendProfileModal } from '@/components/friends/FriendProfileModal';
+import { ChatModal } from '@/components/chat/ChatModal';
 import { ReferralsTab } from '@/components/referrals/ReferralsTab';
 
 type Tab = 'leaderboard' | 'friends' | 'referrals' | 'activity' | 'challenges';
@@ -31,9 +35,15 @@ export function Friends() {
   const { t } = useTranslation();
   const myUid = useAuthStore((s) => s.user?.uid ?? null);
   const myProfile = useUserStore((s) => s.profile);
+  const { chatIdentity } = useLayoutContext();
   const friends = useFriends(myUid);
+  const { unreadByUid } = useConversations(myUid);
   const challenges = useChallenges(myUid);
   const [tab, setTab] = useState<Tab>('leaderboard');
+  const [chatTarget, setChatTarget] = useState<{ uid: string; name: string; photo: string | null } | null>(null);
+
+  const openChat = (uid: string, name: string, photo: string | null) =>
+    setChatTarget({ uid, name, photo });
   const [sortBy, setSortBy] = useState<LeaderboardSort>('streak');
   const [period, setPeriod] = useState<LeaderboardPeriod>('all');
   const [addOpen, setAddOpen] = useState(false);
@@ -282,7 +292,9 @@ export function Friends() {
                           key={f.id}
                           friendship={f}
                           myUid={myUid!}
+                          unread={unreadByUid[otherUid(f, myUid!)] ?? 0}
                           onOpenProfile={openProfile}
+                          onOpenChat={openChat}
                         />
                       ))}
                     </AnimatePresence>
@@ -394,10 +406,21 @@ export function Friends() {
         uid={profileUid}
         friendshipId={profileFriendshipId}
         myProfile={myProfile}
+        onOpenChat={openChat}
         onClose={() => {
           setProfileUid(null);
           setProfileFriendshipId(null);
         }}
+      />
+
+      <ChatModal
+        open={chatTarget !== null}
+        myUid={myUid}
+        friendUid={chatTarget?.uid ?? null}
+        friendName={chatTarget?.name ?? ''}
+        friendPhoto={chatTarget?.photo ?? null}
+        identity={chatIdentity}
+        onClose={() => setChatTarget(null)}
       />
     </>
   );

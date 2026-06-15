@@ -172,13 +172,24 @@
       "more": "More"
     },
     "lastDays": "Last 7 days",
+    "allDays": "Last {{count}} days",
+    "showMore": "Show more",
+    "showLess": "Show less",
     "today": "Today",
     "noActivity": "No activity",
     "dayLabel": "{{day}}-day",
     "totalShort": "total",
+    "month": {
+      "title": "30-day summary",
+      "reps": "Total reps",
+      "completed": "Completed",
+      "active": "Active days",
+      "avgProtein": "Avg protein"
+    },
     "dayDetail": {
       "total": "{{count}} reps",
       "completed": "COMPLETED",
+      "nutrition": "Nutrition",
       "noActivity": "No workouts done",
       "note": "Note"
     },
@@ -207,9 +218,28 @@
         "month": "30d"
       }
     },
+    "combined": {
+      "title": "Workout + Nutrition balance",
+      "subtitle": "Everything in one place (last 90 days)",
+      "workoutDays": "Completed days",
+      "nutritionDays": "Food logged",
+      "avgProtein": "Avg protein",
+      "avgKcal": "Avg kcal",
+      "perfectDays": {
+        "title": "Perfect days",
+        "hint": "Workout done + protein target hit"
+      }
+    },
+    "proteinTrend": {
+      "title": "Protein trend",
+      "subtitle": "7 days · target {{value}}g/day"
+    },
     "insights": {
       "title": "Smart insights",
       "welcome": { "title": "Time to start", "body": "No data yet. Start your first exercise today!" },
+      "perfectDays": { "title": "Perfect days!", "body": "You nailed both workout and protein on **{{count}} days**. That's the way!" },
+      "proteinGood": { "title": "Protein on track", "body": "You hit your protein target on **{{rate}}%** of days. Great!" },
+      "proteinLow": { "title": "More protein", "body": "Average **{{avg}}g** — target **{{target}}g**. Pay attention to nutrition." },
       "bestExercise": { "title": "Your strongest exercise", "body": "**{{name}}** — {{rate}}% success rate" },
       "worstExercise": { "title": "Pay attention", "body": "**{{name}}** needs more practice ({{rate}}%)" },
       "trendUp": { "title": "Upward trend", "body": "**+{{change}}%** more reps than last week! Great work!" },
@@ -239,7 +269,8 @@
     },
     "dayOfWeek": {
       "title": "By day of week",
-      "subtitle": "Which day do you work out most?"
+      "subtitle": "Which day do you work out most?",
+      "average": "Average"
     },
     "days": {
       "mon": "Mon",
@@ -304,7 +335,14 @@
     },
     "quickAdd": {
       "title": "Quick add",
-      "hint": "When you know the grams but not the full macros"
+      "hint": "When you know the grams but not the full macros",
+      "entryLabel": "Quick protein"
+    },
+    "serving": {
+      "per": "1 serving = {{serving}}",
+      "amount": "How many servings?",
+      "servings": "servings",
+      "confirm": "Add · {{protein}}{{unit}} protein"
     },
     "infoCard": {
       "title": "Info",
@@ -313,6 +351,21 @@
       "change": "Change multiplier in Settings"
     },
     "reset_confirm": "Reset all today's food entries?"
+  },
+  "chat": {
+    "message": "Message",
+    "open": "Chat",
+    "typing": "typing...",
+    "encrypted": "End-to-end encrypted",
+    "placeholder": "Message...",
+    "disabled": "Chat not available yet",
+    "emptyTitle": "No messages yet",
+    "emptyHint": "Send the first message — everything is end-to-end encrypted 🔒",
+    "awaitingKey": "Friend hasn't enabled chat yet",
+    "awaitingKeyHint": "It will be ready automatically the next time they open the app",
+    "keyError": "Can't decrypt messages on this device (the key was created elsewhere)",
+    "cantDecrypt": "Can't decrypt",
+    "loadMore": "Load earlier"
   },
   "friends": {
     "title": "Friends",
@@ -388,6 +441,7 @@
       }
     },
     "remove_confirm": "Remove {{name}} from friends?",
+    "remove_confirm_chat": "Removing {{name}} will permanently delete your entire chat with them. Continue?",
     "profile": {
       "level": "L{{level}}",
       "level_short": "Level",
@@ -572,6 +626,7 @@
         "reps": "Reps",
         "days": "Days",
         "exercise": "Exercises",
+        "nutrition": "Nutrition",
         "social": "Social",
         "referral": "Referral",
         "duel": "Duel",
@@ -819,6 +874,7 @@
       "reps": "Total reps",
       "days": "Completed days",
       "exercise": "Exercise milestones",
+      "nutrition": "Nutrition",
       "social": "Social",
       "referral": "Referral",
       "duel": "Duel",
@@ -912,8 +968,21 @@
       "duel_10": { "title": "Arena Veteran", "desc": "Played 10 duels" },
       "duel_win_streak_3": { "title": "On Fire", "desc": "3 duel wins in a row" },
       "duel_win_25": { "title": "Champion", "desc": "Won 25 duels" },
-      "duel_25": { "title": "Warrior", "desc": "Played 25 duels" }
+      "duel_25": { "title": "Warrior", "desc": "Played 25 duels" },
+      "protein_day_1": { "title": "Protein Day", "desc": "Hit your protein target for a day" },
+      "protein_days_10": { "title": "Protein Habit", "desc": "Hit protein target on 10 days" },
+      "protein_days_30": { "title": "Macro Master", "desc": "Hit protein target on 30 days" },
+      "protein_week": { "title": "Protein Streak", "desc": "7 days in a row hitting protein" },
+      "big_protein": { "title": "Big Eater", "desc": "200g protein in one day" },
+      "food_logged_30": { "title": "Food Diary", "desc": "Logged food on 30 days" },
+      "perfect_week": { "title": "Perfect Week", "desc": "7 perfect days (workout + protein)" },
+      "secret_perfect_day": { "title": "In Sync", "desc": "Completed your workout AND hit protein in one day" },
+      "secret_protein_beast": { "title": "Protein Beast", "desc": "300g protein in a single day" },
+      "secret_midnight": { "title": "Midnight Grind", "desc": "Completed a workout between midnight and 1 AM" },
+      "secret_weekend": { "title": "Weekend Warrior", "desc": "Completed both Saturday and Sunday in one week" },
+      "secret_marathon": { "title": "Marathoner", "desc": "1,000 total reps in a single day" }
     },
+    "secret": { "title": "Secret achievement", "desc": "A hidden achievement — figure out how to unlock it!" },
     "newUnlock": "New achievement!",
     "xpBonus": "+{{xp}} XP"
   },

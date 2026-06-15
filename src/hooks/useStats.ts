@@ -9,6 +9,8 @@ import {
   totalRepsForDay
 } from '@/lib/stats';
 import { generateInsights } from '@/lib/insights';
+import { calculateNutritionStats, type NutritionStats } from '@/lib/nutritionStats';
+import { calculateMacroTargets, type MacroTargets } from '@/lib/macros';
 import { EXERCISES } from '@/config/exercises';
 import type {
   DayLog,
@@ -33,6 +35,10 @@ export interface UseStatsReturn {
 
   // Per exercise
   perExercise: Record<ExerciseId, ExerciseStats>;
+
+  // Nutrition (combined analysis)
+  nutrition: NutritionStats;
+  macroTargets: MacroTargets | null;
 
   // Smart text insights
   insights: Insight[];
@@ -67,6 +73,8 @@ export function useStats(
     );
 
     const rate = completionRate(logs);
+    const macroTargets = profile ? calculateMacroTargets(profile) : null;
+    const nutrition = calculateNutritionStats(logs, macroTargets?.protein ?? 0);
     const insights = profile ? generateInsights(logs, profile) : [];
 
     return {
@@ -80,6 +88,8 @@ export function useStats(
       completedDays: rate.completed,
       completionRate: rate.rate,
       perExercise,
+      nutrition,
+      macroTargets,
       insights
     };
     // totalRepsForDay imported to satisfy linter when not used directly here

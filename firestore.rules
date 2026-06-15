@@ -114,6 +114,45 @@ service cloud.firestore {
     }
 
     // ═══════════════════════════════════════
+    // CONVERSATIONS (1:1 E2E friend chat)
+    // ═══════════════════════════════════════
+    // Doc id = sorted "uidA_uidB". Bodies are end-to-end encrypted; the server
+    // only ever stores ciphertext. Access is limited to the two participants.
+    match /conversations/{conversationId} {
+      allow read: if request.auth != null
+        && request.auth.uid in resource.data.users;
+
+      // Create: caller must be one of the two members
+      allow create: if request.auth != null
+        && request.auth.uid in request.resource.data.users
+        && request.resource.data.users.size() == 2;
+
+      // Update: only the two members (preview, unread, typing, etc.)
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.users
+        && request.auth.uid in request.resource.data.users;
+
+      // Delete: either member (used to wipe the chat when unfriending)
+      allow delete: if request.auth != null
+        && request.auth.uid in resource.data.users;
+
+      // Encrypted messages. Each message carries a denormalized `users` pair so
+      // access can be checked without a parent lookup. Queries MUST filter by
+      // `users array-contains uid` (the client does), which the rule guarantees.
+      match /messages/{messageId} {
+        allow read: if request.auth != null
+          && request.auth.uid in resource.data.users;
+        allow create: if request.auth != null
+          && request.resource.data.senderUid == request.auth.uid
+          && request.auth.uid in request.resource.data.users
+          && request.resource.data.users.size() == 2;
+        allow update: if false; // messages are immutable
+        allow delete: if request.auth != null
+          && request.auth.uid in resource.data.users;
+      }
+    }
+
+    // ═══════════════════════════════════════
     // CHALLENGES (1v1 friend duels)
     // ═══════════════════════════════════════
     match /challenges/{challengeId} {

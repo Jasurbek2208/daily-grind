@@ -1,19 +1,22 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MoreVertical, UserMinus, ChevronRight } from 'lucide-react';
+import { MoreVertical, UserMinus, ChevronRight, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Friendship } from '@/types';
 import { otherUserInfo, removeFriend, otherUid } from '@/lib/friends';
+import { conversationHasMessages, deleteConversation, conversationId } from '@/lib/chat';
 import { Avatar } from '@/components/ui/Avatar';
 import { useUIStore } from '@/store/uiStore';
 
 interface Props {
   friendship: Friendship;
   myUid: string;
+  unread?: number;
   onOpenProfile?: (uid: string, friendshipId: string) => void;
+  onOpenChat?: (uid: string, name: string, photo: string | null) => void;
 }
 
-export function FriendCard({ friendship, myUid, onOpenProfile }: Props) {
+export function FriendCard({ friendship, myUid, unread = 0, onOpenProfile, onOpenChat }: Props) {
   const { t } = useTranslation();
   const info = otherUserInfo(friendship, myUid);
   const oUid = otherUid(friendship, myUid);
@@ -22,9 +25,18 @@ export function FriendCard({ friendship, myUid, onOpenProfile }: Props) {
   const pushToast = useUIStore((s) => s.pushToast);
 
   async function handleRemove() {
-    if (!confirm(t('friends.remove_confirm', { name: info.name }))) return;
     setRemoving(true);
     try {
+      // Warn that the chat will be wiped too — only if they've actually chatted
+      const hadChat = await conversationHasMessages(myUid, oUid);
+      const message = hadChat
+        ? t('friends.remove_confirm_chat', { name: info.name })
+        : t('friends.remove_confirm', { name: info.name });
+      if (!confirm(message)) {
+        setRemoving(false);
+        return;
+      }
+      if (hadChat) await deleteConversation(conversationId(myUid, oUid), myUid);
       await removeFriend(friendship.id);
       pushToast({ message: t('toast.friend_removed'), type: 'info' });
     } catch {
@@ -52,6 +64,28 @@ export function FriendCard({ friendship, myUid, onOpenProfile }: Props) {
         </div>
         <ChevronRight size={14} className="text-faint shrink-0" />
       </button>
+
+      {/* Chat button with unread badge */}
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenChat?.(oUid, info.name, info.photo);
+        }}
+        className="relative w-9 h-9 rounded-lg flex items-center justify-center active:scale-90 transition-transform shrink-0"
+        style={{ background: 'var(--card-elev)', color: unread > 0 ? 'var(--primary)' : 'var(--text-faint)' }}
+        aria-label={t('chat.open')}
+      >
+        <MessageCircle size={16} />
+        {unread > 0 && (
+          <span
+            className="absolute -top-1 -right-1 min-w-[16px] h-[16px] rounded-full text-[9px] font-bold flex items-center justify-center px-1"
+            style={{ background: '#ef4444', color: '#fff' }}
+          >
+            {unread > 9 ? '9+' : unread}
+          </span>
+        )}
+      </button>
+
       <div className="relative">
         <button
           onClick={(e) => {

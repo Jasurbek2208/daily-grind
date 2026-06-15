@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ResponsiveContainer,
   BarChart,
@@ -20,10 +21,16 @@ interface Props {
   height?: number;
 }
 
-const LABELS = ['3 hafta oldin', '2 hafta oldin', "O'tgan hafta", 'Bu hafta'];
+const LABEL_KEYS = [
+  'stats.weekComparison.labels.threeWeeksAgo',
+  'stats.weekComparison.labels.twoWeeksAgo',
+  'stats.weekComparison.labels.lastWeek',
+  'stats.weekComparison.labels.thisWeek'
+] as const;
 const COLORS = ['#5a5a80', '#7a7aa0', '#00c98a', '#00e5a0'];
 
 export function WeekComparisonChart({ logs, height = 180 }: Props) {
+  const { t } = useTranslation();
   const data = useMemo(() => {
     const weeks: { label: string; reps: number; color: string }[] = [];
     for (let w = 3; w >= 0; w--) {
@@ -33,13 +40,13 @@ export function WeekComparisonChart({ logs, height = 180 }: Props) {
         total += totalRepsForDay(logs[key]);
       }
       weeks.push({
-        label: LABELS[3 - w]!,
+        label: t(LABEL_KEYS[3 - w]!),
         reps: total,
         color: COLORS[3 - w]!
       });
     }
     return weeks;
-  }, [logs]);
+  }, [logs, t]);
 
   return (
     <ResponsiveContainer width="100%" height={height}>
@@ -61,7 +68,7 @@ export function WeekComparisonChart({ logs, height = 180 }: Props) {
           width={36}
         />
         <Tooltip
-          content={<ChartTooltip unit="ta" />}
+          content={<ChartTooltip unit={t('common.reps')} />}
           cursor={{ fill: 'var(--dim)' }}
         />
         <Bar dataKey="reps" radius={[6, 6, 0, 0]}>

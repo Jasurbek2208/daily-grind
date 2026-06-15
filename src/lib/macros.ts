@@ -30,23 +30,43 @@ export function sumMacros(entries: FoodEntry[] | undefined): MacroTotals {
   );
 }
 
-/** Approximate daily macro targets from user profile */
+/**
+ * Estimate daily macro targets from the user profile.
+ *
+ * Calories use the Mifflin-St Jeor equation (the modern clinical standard),
+ * which factors in weight, height AND age — far more accurate than the old
+ * crude `weight × 30`. We use the gender-neutral form (average of the
+ * male/female constants, ≈ −78) because the profile has no sex field, then
+ * apply an activity factor and a goal-based adjustment.
+ */
 export function calculateMacroTargets(profile: UserProfile): MacroTargets {
   const weight = profile.weight;
+  const height = profile.height || 170; // cm fallback
+  const age = profile.age && profile.age > 0 ? profile.age : 30; // years fallback
+
   const protein = Math.round(weight * profile.settings.proteinMultiplier);
 
-  // Rough TDEE estimate: weight × 30 kcal (sedentary-light active baseline)
-  // Adjusts up/down depending on goal
-  const goalMultiplier =
-    profile.goal === 'weight_loss' ? 26 :
-    profile.goal === 'strength' ? 33 :
-    profile.goal === 'endurance' ? 32 : 30;
+  // BMR (kcal/day), gender-neutral Mifflin-St Jeor
+  const bmr = 10 * weight + 6.25 * height - 5 * age - 78;
 
-  const kcal = Math.round(weight * goalMultiplier);
+  // Daily workout app → light/moderate activity baseline
+  const ACTIVITY_FACTOR = 1.45;
+  const maintenance = bmr * ACTIVITY_FACTOR;
+
+  // Goal adjustment: deficit for fat loss, surplus for strength/mass
+  const goalFactor =
+    profile.goal === 'weight_loss' ? 0.82 :
+    profile.goal === 'strength' ? 1.12 :
+    profile.goal === 'endurance' ? 1.0 : 1.0;
+
+  // Round to nearest 10 kcal; never recommend below a safe floor
+  const kcal = Math.max(1200, Math.round((maintenance * goalFactor) / 10) * 10);
+
   const proteinKcal = protein * 4;
   const fat = Math.round((kcal * 0.25) / 9); // 25% of calories from fat
   const fatKcal = fat * 9;
-  const carbs = Math.round((kcal - proteinKcal - fatKcal) / 4);
+  // Remaining calories go to carbs; clamp at 0 in case protein target is very high
+  const carbs = Math.max(0, Math.round((kcal - proteinKcal - fatKcal) / 4));
 
   return { protein, carbs, fat, kcal };
 }

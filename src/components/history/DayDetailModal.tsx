@@ -3,13 +3,16 @@ import { X, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { EXERCISES, getExerciseName } from '@/config/exercises';
+import { getFoodName } from '@/config/foods';
 import { fromDateKey, fullDay, getDateFnsLocale } from '@/lib/dates';
 import { isDayCompleted, totalRepsForDay } from '@/lib/stats';
+import { sumMacros } from '@/lib/macros';
 import type { DayLog } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { deleteDay } from '@/lib/workout';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 
 interface Props {
   open: boolean;
@@ -22,6 +25,7 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
   const { t } = useTranslation();
   const uid = useAuthStore((s) => s.user?.uid ?? null);
   const pushToast = useUIStore((s) => s.pushToast);
+  const { dragProps, startDrag } = useSheetDrag(onClose);
 
   if (!date) return null;
 
@@ -29,6 +33,8 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
   const dayName = fullDay(dateObj);
   const totalReps = totalRepsForDay(log);
   const completed = isDayCompleted(log);
+  const foodEntries = log?.foodEntries ?? [];
+  const macros = sumMacros(foodEntries);
 
   async function handleDelete() {
     if (!uid || !date) return;
@@ -64,12 +70,7 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-            drag="y"
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.5 }}
-            onDragEnd={(_, info) => {
-              if (info.offset.y > 100 || info.velocity.y > 500) onClose();
-            }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[160] rounded-t-3xl pb-safe"
             style={{
               background: 'var(--card)',
@@ -78,7 +79,11 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
             }}
           >
             {/* Drag handle */}
-            <div className="flex justify-center pt-3 pb-1">
+            <div
+              className="flex justify-center pt-3 pb-2 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ touchAction: 'none' }}
+            >
               <div
                 className="w-10 h-1.5 rounded-full"
                 style={{ background: 'var(--border)' }}
@@ -189,6 +194,40 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
                 </div>
               )}
 
+              {/* Nutrition for the day */}
+              {foodEntries.length > 0 && (
+                <div className="mb-5">
+                  <div className="section-label mb-2">🍽️ {t('history.dayDetail.nutrition')}</div>
+                  <div className="grid grid-cols-4 gap-2 mb-2">
+                    <DayMacro label={t('nutrition.macro.protein')} value={`${Math.round(macros.protein)}${t('common.grams')}`} color="#8b5cf6" />
+                    <DayMacro label={t('common.kcal')} value={`${Math.round(macros.kcal)}`} color="#f59e0b" />
+                    <DayMacro label={t('nutrition.macro.carbs')} value={`${Math.round(macros.carbs)}${t('common.grams')}`} color="#0ea5e9" />
+                    <DayMacro label={t('nutrition.macro.fat')} value={`${Math.round(macros.fat)}${t('common.grams')}`} color="#84cc16" />
+                  </div>
+                  <div className="space-y-1.5">
+                    {foodEntries
+                      .slice()
+                      .sort((a, b) => b.timestamp - a.timestamp)
+                      .map((e) => (
+                        <div
+                          key={e.id}
+                          className="flex items-center gap-2 p-2 rounded-lg text-sm"
+                          style={{ background: 'var(--dim)' }}
+                        >
+                          <span className="text-base shrink-0">{e.emoji ?? '🍽️'}</span>
+                          <span className="flex-1 min-w-0 truncate">
+                            {e.foodId ? getFoodName(t, e.foodId) : e.name}
+                            {e.servings !== 1 && <span className="text-faint"> ×{e.servings}</span>}
+                          </span>
+                          <span className="font-display shrink-0" style={{ color: '#8b5cf6' }}>
+                            {Math.round(e.protein)}{t('common.grams')}
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+
               {/* Note (if any) */}
               {log?.notes && (
                 <div
@@ -219,5 +258,18 @@ export function DayDetailModal({ open, date, log, onClose }: Props) {
         </>
       )}
     </AnimatePresence>
+  );
+}
+
+function DayMacro({ label, value, color }: { label: string; value: string; color: string }) {
+  return (
+    <div className="rounded-lg p-2 text-center" style={{ background: 'var(--dim)' }}>
+      <div className="font-display text-base leading-none" style={{ color }}>
+        {value}
+      </div>
+      <div className="text-[9px] font-bold uppercase tracking-wide text-faint mt-1 truncate">
+        {label}
+      </div>
+    </div>
   );
 }

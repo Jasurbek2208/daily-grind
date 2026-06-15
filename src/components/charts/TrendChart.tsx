@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function TrendChart({ logs, days = 30, height = 180 }: Props) {
+  const { t } = useTranslation();
   const data = useMemo(() => {
     return lastNDays(days).map((d) => {
       const date = fromDateKey(d);
@@ -40,7 +42,7 @@ export function TrendChart({ logs, days = 30, height = 180 }: Props) {
         style={{ color: 'var(--text-faint)' }}
       >
         <div className="text-3xl mb-2">📊</div>
-        <div className="text-xs">Hali ma'lumot to'planmadi</div>
+        <div className="text-xs">{t('stats.noData')}</div>
       </div>
     );
   }
@@ -76,7 +78,7 @@ export function TrendChart({ logs, days = 30, height = 180 }: Props) {
           width={36}
         />
         <Tooltip
-          content={<ChartTooltip unit="ta" />}
+          content={<ChartTooltip unit={t('common.reps')} />}
           cursor={{ stroke: 'var(--primary)', strokeWidth: 1, strokeDasharray: '3 3' }}
         />
         <Area

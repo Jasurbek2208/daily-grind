@@ -8,14 +8,18 @@ import { useAchievements, type UseAchievementsReturn } from '@/hooks/useAchievem
 import { useFriends } from '@/hooks/useFriends';
 import { useReferrals } from '@/hooks/useReferrals';
 import { useChallenges } from '@/hooks/useChallenges';
+import { useChatIdentity } from '@/hooks/useChatIdentity';
 import { useAuthStore } from '@/store/authStore';
 import { useUserStore } from '@/store/userStore';
 import { AchievementUnlockCelebration } from '@/components/achievements/AchievementUnlockCelebration';
+import type { ChatIdentity } from '@/lib/crypto';
 
 export interface LayoutContext {
   today: UseTodayLogReturn;
   stats: UseStatsReturn;
   achievements: UseAchievementsReturn;
+  /** This device's E2E chat identity (null until ready / unsupported) */
+  chatIdentity: ChatIdentity | null;
 }
 
 export function useLayoutContext(): LayoutContext {
@@ -33,6 +37,7 @@ export function AppLayout() {
   const friends = useFriends(uid);
   const { referrals } = useReferrals(uid);
   const { all: challenges } = useChallenges(uid);
+  const { identity: chatIdentity } = useChatIdentity(uid);
   const achievements = useAchievements({
     uid,
     profile,
@@ -108,7 +113,7 @@ export function AppLayout() {
     ? achievements.statuses.find((s) => s.def.id === celebrating) ?? null
     : null;
 
-  const context: LayoutContext = { today, stats, achievements };
+  const context: LayoutContext = { today, stats, achievements, chatIdentity };
 
   return (
     <div className="antialiased min-h-screen flex flex-col" style={{ background: 'var(--bg)' }} translate='no'>

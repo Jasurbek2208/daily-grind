@@ -5,6 +5,7 @@ import { ScreenContainer } from '@/components/layout/ScreenContainer';
 import { TrendChart } from '@/components/charts/TrendChart';
 import { WeekComparisonChart } from '@/components/charts/WeekComparisonChart';
 import { DayOfWeekChart } from '@/components/charts/DayOfWeekChart';
+import { ProteinTrendChart } from '@/components/charts/ProteinTrendChart';
 import { ExerciseSparkline } from '@/components/charts/ExerciseSparkline';
 import { EXERCISES, getExerciseName } from '@/config/exercises';
 import { clamp, formatNumber } from '@/lib/utils';
@@ -55,6 +56,61 @@ export function Stats() {
         <div className="text-xs text-faint mt-1">{t('stats.totalReps.sublabel')}</div>
       </div>
 
+      {/* Combined training + nutrition balance */}
+      <div
+        className="card p-4"
+        style={{
+          background: 'linear-gradient(135deg, var(--card), rgba(139, 92, 246, 0.06))',
+          borderColor: '#8b5cf644'
+        }}
+      >
+        <div className="section-label mb-1">⚖️ {t('stats.combined.title')}</div>
+        <div className="text-xs text-faint mb-3">{t('stats.combined.subtitle')}</div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <MiniStat
+            emoji="🏆"
+            value={stats.completedDays}
+            label={t('stats.combined.workoutDays')}
+            color="var(--primary)"
+          />
+          <MiniStat
+            emoji="🍽️"
+            value={stats.nutrition.daysLogged}
+            label={t('stats.combined.nutritionDays')}
+            color="#8b5cf6"
+          />
+          <MiniStat
+            emoji="🥩"
+            value={`${stats.nutrition.avgProtein}${t('common.grams')}`}
+            label={t('stats.combined.avgProtein')}
+            color="#8b5cf6"
+          />
+          <MiniStat
+            emoji="🔥"
+            value={formatNumber(stats.nutrition.avgKcal)}
+            label={t('stats.combined.avgKcal')}
+            color="#f59e0b"
+          />
+        </div>
+        {/* Perfect days = workout done + protein hit */}
+        <div
+          className="mt-2.5 flex items-center gap-3 p-3 rounded-xl"
+          style={{ background: stats.nutrition.perfectDays > 0 ? '#22c55e1a' : 'var(--dim)' }}
+        >
+          <span className="text-2xl shrink-0">🌟</span>
+          <div className="flex-1 min-w-0">
+            <div className="text-sm font-bold">{t('stats.combined.perfectDays.title')}</div>
+            <div className="text-[11px] text-faint">{t('stats.combined.perfectDays.hint')}</div>
+          </div>
+          <span
+            className="font-display text-3xl leading-none shrink-0"
+            style={{ color: stats.nutrition.perfectDays > 0 ? '#22c55e' : 'var(--text-faint)' }}
+          >
+            {stats.nutrition.perfectDays}
+          </span>
+        </div>
+      </div>
+
       {/* Trend chart with day selector */}
       <div className="card p-4">
         <div className="flex items-center justify-between mb-3">
@@ -83,6 +139,17 @@ export function Stats() {
         </div>
         <TrendChart logs={stats.logs} days={trendDays} />
       </div>
+
+      {/* Protein trend (nutrition side of the combined analysis) */}
+      {stats.macroTargets && (
+        <div className="card p-4">
+          <div className="section-label mb-1">🥩 {t('stats.proteinTrend.title')}</div>
+          <div className="text-xs text-faint mb-3">
+            {t('stats.proteinTrend.subtitle', { value: stats.macroTargets.protein })}
+          </div>
+          <ProteinTrendChart logs={stats.logs} targetProtein={stats.macroTargets.protein} />
+        </div>
+      )}
 
       {/* Smart insights */}
       {stats.insights.length > 0 && (
@@ -175,6 +242,28 @@ function StatCard({
     <div className="card p-4 text-center">
       <div className="text-2xl mb-1 leading-none">{emoji}</div>
       <div className="font-display text-2xl leading-none" style={{ color }}>
+        {value}
+      </div>
+      <div className="text-[10px] text-faint mt-1">{label}</div>
+    </div>
+  );
+}
+
+function MiniStat({
+  emoji,
+  value,
+  label,
+  color
+}: {
+  emoji: string;
+  value: string | number;
+  label: string;
+  color: string;
+}) {
+  return (
+    <div className="rounded-xl p-3 text-center" style={{ background: 'var(--dim)' }}>
+      <div className="text-lg mb-0.5 leading-none">{emoji}</div>
+      <div className="font-display text-xl leading-none" style={{ color }}>
         {value}
       </div>
       <div className="text-[10px] text-faint mt-1">{label}</div>

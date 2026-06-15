@@ -7,6 +7,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { findUserByHandle, sendFriendRequest } from '@/lib/friends';
 import { useUserStore } from '@/store/userStore';
 import { useUIStore } from '@/store/uiStore';
+import { useSheetDrag } from '@/hooks/useSheetDrag';
 import type { UserProfile } from '@/types';
 
 interface Props {
@@ -24,6 +25,10 @@ export function AddFriendDialog({ open, onClose }: Props) {
   const [result, setResult] = useState<UserProfile | null | 'not_found'>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const { dragProps, startDrag } = useSheetDrag(() => {
+    reset();
+    onClose();
+  });
 
   function reset() {
     setHandle('');
@@ -89,10 +94,15 @@ export function AddFriendDialog({ open, onClose }: Props) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            {...dragProps}
             className="fixed inset-x-0 bottom-0 z-[160] rounded-t-3xl pb-safe"
             style={{ background: 'var(--card)', borderTop: '1.5px solid var(--border)' }}
           >
-            <div className="flex justify-center pt-3 pb-1">
+            <div
+              className="flex justify-center pt-3 pb-2 cursor-grab"
+              onPointerDown={startDrag}
+              style={{ touchAction: 'none' }}
+            >
               <div className="w-10 h-1.5 rounded-full" style={{ background: 'var(--border)' }} />
             </div>
 

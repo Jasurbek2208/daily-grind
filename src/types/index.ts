@@ -71,6 +71,8 @@ export interface UserProfile {
   referredBy?: string | null;
   /** Whether the referral reward has already been credited for this user */
   referralRewardClaimed?: boolean;
+  /** Published ECDH P-256 public key (JWK JSON) for E2E chat. Private key stays on device. */
+  publicKey?: string;
 }
 
 export type FitnessGoal = "strength" | "endurance" | "weight_loss" | "general";
@@ -309,6 +311,52 @@ export interface FoodEntry {
   emoji?: string;
   /** When the food was logged */
   timestamp: number;
+}
+
+// ═══════════════════════════════════════
+// E2E CHAT (1:1 friend messaging)
+// ═══════════════════════════════════════
+/**
+ * A 1:1 conversation between two friends. Doc id = sorted UID pair (same shape
+ * as friendshipId). Stores only ENCRYPTED metadata; message bodies live in the
+ * `messages` subcollection. Firebase never sees plaintext.
+ */
+export interface Conversation {
+  /** Sorted `${uidA}_${uidB}` */
+  id: string;
+  users: [string, string];
+  /** Encrypted preview of the last message */
+  lastCiphertext?: string;
+  lastIv?: string;
+  lastSenderUid?: string;
+  lastMessageAt?: number;
+  /** Unread message count per uid */
+  unread?: Record<string, number>;
+  /** uid → timestamp(ms) of their last "typing" ping */
+  typing?: Record<string, number>;
+  createdAt: number;
+  updatedAt: number;
+}
+
+/** A single encrypted chat message (lives under conversations/{id}/messages). */
+export interface ConversationMessage {
+  id: string;
+  senderUid: string;
+  /** base64 AES-GCM ciphertext */
+  ciphertext: string;
+  /** base64 12-byte IV */
+  iv: string;
+  createdAt: number;
+}
+
+/** A message after local decryption (UI model). */
+export interface DecryptedMessage {
+  id: string;
+  senderUid: string;
+  text: string;
+  createdAt: number;
+  /** True when the ciphertext could not be decrypted on this device */
+  failed?: boolean;
 }
 
 // ═══════════════════════════════════════
